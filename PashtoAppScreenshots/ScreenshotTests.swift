@@ -1,7 +1,7 @@
 import XCTest
 
 /// Opens the home, the lower Home rows, a Numbers learn list and its cards,
-/// the Greetings and Travel learn lists, the Family screens, a quiz, the
+/// the Greetings, Travel, and Daily Routine learn lists, the Family screens, a quiz, the
 /// celebration, and the word of the day. Light also opens the Greetings list
 /// with Bold Text. XL is five tests, so each stays under the runner's limit.
 /// The Time days list is part of XL lists. The shell is tabs, Speak, Profile, and reset.
@@ -340,6 +340,11 @@ final class ScreenshotTests: XCTestCase {
         revealNewCategories(in: app)
         settle()
         shot("home-new-categories-\(variant)")
+        if variant == "xl" {
+            revealDailyRoutineOnHome(in: app)
+            settle()
+            shot("home-new-categories-xl-daily-routine")
+        }
 
         tap("u-cat-6", in: app)
         tap("l-numbers-learn-one-to-five", in: app)
@@ -412,6 +417,29 @@ final class ScreenshotTests: XCTestCase {
         revealLabel("ho-TAL", in: app)
         settle(1.0)
         shot("learn-list-travel-\(variant)")
+        XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
+        app.buttons["Pashto"].tap()
+        popToHome(app, basics: basics)
+
+        captureDailyRoutineLearn(app, variant: variant, basics: basics)
+    }
+
+    /// The Daily Routine word list, the same kind of shot as the Travel list.
+    private func captureDailyRoutineLearn(_ app: XCUIApplication, variant: String, basics: XCUIElement) {
+        tap("u-cat-11", in: app)
+        tap("l-c11-learn-1", in: app)
+        XCTAssertTrue(
+            app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+            "Daily Routine learn list did not open. buttons: \(buttonDump(app))"
+        )
+        XCTAssertTrue(app.staticTexts["Daily Routine words"].waitForExistence(timeout: 5))
+        XCTAssertTrue(
+            storedPronunciation("paa-tse-DAL", in: app).waitForExistence(timeout: 5),
+            "Daily Routine list has no stressed pronunciation"
+        )
+        revealLabel("paa-tse-DAL", in: app)
+        settle(1.0)
+        shot("learn-list-daily-routine-\(variant)")
         XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
         app.buttons["Pashto"].tap()
         popToHome(app, basics: basics)
@@ -772,6 +800,32 @@ final class ScreenshotTests: XCTestCase {
             arguments.append("-PashtoScreenshotLight")
         }
         return arguments
+    }
+
+    /// Scrolls the XL home until the Daily Routine title sits in the list,
+    /// below the large header and above the tab bar.
+    private func revealDailyRoutineOnHome(in app: XCUIApplication) {
+        let row = app.descendants(matching: .any)["u-cat-11"]
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "Daily Routine row is missing. buttons: \(buttonDump(app))")
+        let title = app.staticTexts["Daily Routine"]
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
+        for _ in 0..<36 {
+            if dailyRoutineTitleIsVisible(title, in: app) { return }
+            nudgeScroll(scroll, revealingLower: true, portion: 0.18)
+        }
+        XCTAssertTrue(
+            dailyRoutineTitleIsVisible(title, in: app),
+            "Daily Routine stayed below the fold. title \(title.frame) row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
+        )
+    }
+
+    private func dailyRoutineTitleIsVisible(_ title: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard title.exists else { return false }
+        let frame = title.frame
+        guard frame.width > 1, frame.height > 1 else { return false }
+        let mid = frame.midY
+        return mid > app.frame.height * 0.22 && mid < app.frame.height * 0.82 && app.frame.contains(frame)
     }
 
     /// Scrolls until Numbers, Food, Town, and Conversation are on screen together.
