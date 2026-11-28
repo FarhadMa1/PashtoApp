@@ -40,6 +40,8 @@ struct PashtoApp: App {
             CategoryCelebrationScreen(offer: offer, startsSettled: true, onContinue: {})
         } else if arguments.contains("-PashtoScreenshotDailyWord") {
             DailyWordScreenshotScreen()
+        } else if arguments.contains("-PashtoScreenshotCategoryOverview") {
+            CategoryOverviewScreenshotScreen()
         } else {
             RootView(model: model)
         }

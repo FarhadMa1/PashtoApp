@@ -9,6 +9,8 @@ name: Screenshots
 # XL is five tests. Lists include cha-haar-shan-BA. Quiz is the family
 # lesson, the celebration, and the daily word. The note tests open one card each.
 # The shell test is the tabs, Speak, Profile, and the reset dialog.
+# Category overview is captured again on iPhone SE (3rd generation) and an
+# iPhone Pro Max, in light, dark, and the largest accessibility text.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
 # maximum has to be at least 400 or Xcode clamps that request.
 # The app a learner launches is unchanged.
@@ -190,6 +192,104 @@ jobs:
           run_variant xl light accessibility-extra-extra-extra-large testXLLists testXLQuiz testXLNotes testXLPlainNote testXLShell
           echo "RESULTS=${results}" >> "$GITHUB_ENV"
           exit "$status"
+
+      - name: Capture category overview on SE and Pro Max
+        shell: bash
+        run: |
+          set -euo pipefail
+          derived="${RUNNER_TEMP}/PashtoDerived"
+          results="${RESULTS:-$RUNNER_TEMP/screenshot-results}"
+          mkdir -p "$results" "$GITHUB_WORKSPACE/simulator-shots"
+          picked="$(python3 - << 'PY'
+          import json, subprocess, sys
+          types = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devicetypes", "-j"]))
+          runtimes = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "runtimes", "-j"]))
+          ios = [r for r in runtimes.get("runtimes", []) if r.get("isAvailable") and "iOS" in r.get("name", "")]
+          if not ios:
+              sys.exit("no iOS runtime")
+          def version(runtime):
+              text = runtime.get("version") or "0"
+              return tuple(int(part) if part.isdigit() else 0 for part in text.split("."))
+          runtime = sorted(ios, key=version)[-1]["identifier"]
+          se = None
+          pro = []
+          for device in types.get("devicetypes", []):
+              name = device.get("name", "")
+              ident = device.get("identifier", "")
+              if "iPhone" not in name:
+                  continue
+              if name == "iPhone SE (3rd generation)":
+                  se = ident
+              if "Pro Max" in name:
+                  pro.append((name, ident))
+          if se is None:
+              sys.exit("iPhone SE (3rd generation) is not installed")
+          if not pro:
+              sys.exit("no iPhone Pro Max device type")
+          pro.sort()
+          print(f"{se}\t{pro[-1][1]}\t{runtime}\t{pro[-1][0]}")
+          PY
+          )"
+          SE_TYPE="${picked%%$'\t'*}"
+          rest="${picked#*$'\t'}"
+          PRO_TYPE="${rest%%$'\t'*}"
+          rest="${rest#*$'\t'}"
+          RUNTIME="${rest%%$'\t'*}"
+          PRO_NAME="${rest#*$'\t'}"
+          echo "SE type ${SE_TYPE}"
+          echo "Pro Max type ${PRO_TYPE} (${PRO_NAME})"
+          echo "Runtime ${RUNTIME}"
+          capture_device() {
+            local slug="$1" type="$2" name="$3"
+            local udid
+            udid="$(xcrun simctl create "$name" "$type" "$RUNTIME")"
+            echo "${slug}" > /tmp/pashto-screenshot-device.txt
+            xcrun simctl boot "$udid"
+            xcrun simctl bootstatus "$udid" -b
+            xcrun simctl status_bar "$udid" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularMode active --cellularBars 4 || true
+            xcrun simctl ui "$udid" appearance light || true
+            xcrun simctl ui "$udid" content_size large || true
+            local attempt code=1
+            for attempt in 1 2; do
+              rm -rf "${results}/category-${slug}.xcresult"
+              set +e
+              xcodebuild test \
+                -project PashtoApp.xcodeproj \
+                -scheme PashtoApp \
+                -destination "platform=iOS Simulator,id=${udid}" \
+                -derivedDataPath "$derived" \
+                -resultBundlePath "${results}/category-${slug}.xcresult" \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testCategoryOverview \
+                -parallel-testing-enabled NO \
+                -testLanguage en \
+                -testRegion en_US \
+                -test-timeouts-enabled YES \
+                -default-test-execution-time-allowance 180 \
+                -maximum-test-execution-time-allowance 400 \
+                CODE_SIGNING_ALLOWED=NO \
+                CODE_SIGNING_REQUIRED=NO \
+                CODE_SIGN_IDENTITY=""
+              code=$?
+              set -e
+              if [ "$code" -eq 0 ]; then
+                break
+              fi
+              echo "::warning::category overview ${slug} exited ${code} on attempt ${attempt}"
+              xcrun simctl terminate "$udid" com.mangallabs.pashto.screenshots.xctrunner >/dev/null 2>&1 || true
+              sleep 5
+            done
+            if [ -d "$HOME/Library/Developer/CoreSimulator/Devices/${udid}" ]; then
+              find "$HOME/Library/Developer/CoreSimulator/Devices/${udid}" \
+                -path '*pashto-screenshots*' -name '*.png' -print -exec cp -f {} "$GITHUB_WORKSPACE/simulator-shots/" \; || true
+            fi
+            xcrun simctl shutdown "$udid" || true
+            if [ "$code" -ne 0 ]; then
+              echo "::error::category overview ${slug} exited ${code}"
+              exit "$code"
+            fi
+          }
+          capture_device iphone-se "$SE_TYPE" "Pashto Category SE"
+          capture_device iphone-pro-max "$PRO_TYPE" "Pashto Category Pro Max"
 
       - name: Export screenshots
         if: always()

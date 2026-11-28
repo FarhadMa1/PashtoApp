@@ -69,6 +69,8 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
     public var colorFamily: String?
     public var level: Int?
     public var categoryNumber: Int?
+    /// Title, quiz progress, and rows for the category page.
+    public var overview: CategoryOverview
 
     public init(
         id: UnitID,
@@ -81,7 +83,8 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
         wordList: [FamilyWordList.Row] = [],
         colorFamily: String? = nil,
         level: Int? = nil,
-        categoryNumber: Int? = nil
+        categoryNumber: Int? = nil,
+        overview: CategoryOverview = .empty
     ) {
         self.id = id
         self.title = title
@@ -94,6 +97,7 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
         self.colorFamily = colorFamily
         self.level = level
         self.categoryNumber = categoryNumber
+        self.overview = overview
     }
 
     /// Completed practice lessons over the practice lessons in the unit. Empty is 0.
@@ -171,7 +175,9 @@ public struct MainMenu: Equatable, Sendable {
         finishedLessonIDs: Set<LessonID>,
         listedLessons: [ReleasedLesson],
         showsPronunciation: Bool = true,
-        learnedItemIDs: Set<ItemID>? = nil
+        learnedItemIDs: Set<ItemID>? = nil,
+        reviewCards: [ReviewCard] = [],
+        today: LocalDay? = nil
     ) -> MainMenu {
         if !bundle.categories.isEmpty {
             return categoryMenu(
@@ -180,7 +186,9 @@ public struct MainMenu: Equatable, Sendable {
                 finishedLessonIDs: finishedLessonIDs,
                 listedLessons: listedLessons,
                 showsPronunciation: showsPronunciation,
-                learnedItemIDs: learnedItemIDs
+                learnedItemIDs: learnedItemIDs,
+                reviewCards: reviewCards,
+                today: today
             )
         }
         let released = Set(releasedUnitIDs)
@@ -192,7 +200,9 @@ public struct MainMenu: Equatable, Sendable {
                 finishedLessonIDs: finishedLessonIDs,
                 listedLessons: listedLessons,
                 showsPronunciation: showsPronunciation,
-                learnedItemIDs: learnedItemIDs
+                learnedItemIDs: learnedItemIDs,
+                reviewCards: reviewCards,
+                today: today
             )
         }
         return MainMenu(
@@ -213,7 +223,9 @@ public struct MainMenu: Equatable, Sendable {
         finishedLessonIDs: Set<LessonID>,
         listedLessons: [ReleasedLesson],
         showsPronunciation: Bool,
-        learnedItemIDs: Set<ItemID>?
+        learnedItemIDs: Set<ItemID>?,
+        reviewCards: [ReviewCard],
+        today: LocalDay?
     ) -> MainMenu {
         let released = Set(releasedUnitIDs)
         var pairs: [Int: [(lesson: Lesson, unitID: UnitID)]] = [:]
@@ -238,7 +250,9 @@ public struct MainMenu: Equatable, Sendable {
                 finishedLessonIDs: finishedLessonIDs,
                 listedByID: listedByID,
                 showsPronunciation: showsPronunciation,
-                learnedItemIDs: learnedItemIDs
+                learnedItemIDs: learnedItemIDs,
+                reviewCards: reviewCards,
+                today: today
             )
         }
         return MainMenu(
@@ -259,7 +273,9 @@ public struct MainMenu: Equatable, Sendable {
         finishedLessonIDs: Set<LessonID>,
         listedByID: [LessonID: ReleasedLesson],
         showsPronunciation: Bool,
-        learnedItemIDs: Set<ItemID>?
+        learnedItemIDs: Set<ItemID>?,
+        reviewCards: [ReviewCard],
+        today: LocalDay?
     ) -> MainMenuCategory {
         let practice = pairs.map(\.lesson).filter { $0.kind == .practice }
         let completed = practice.filter {
@@ -294,7 +310,17 @@ public struct MainMenu: Equatable, Sendable {
             ),
             colorFamily: category.colorFamily,
             level: category.level,
-            categoryNumber: category.number
+            categoryNumber: category.number,
+            overview: overview(
+                title: category.title,
+                categoryNumber: category.number,
+                unitID: id,
+                lessons: lessons,
+                sources: Dictionary(uniqueKeysWithValues: pairs.map { ($0.lesson.id, $0.lesson) }),
+                items: Dictionary(uniqueKeysWithValues: bundle.items.map { ($0.id, $0) }),
+                cards: reviewCards,
+                today: today
+            )
         )
     }
 
@@ -342,7 +368,9 @@ public struct MainMenu: Equatable, Sendable {
         finishedLessonIDs: Set<LessonID>,
         listedLessons: [ReleasedLesson],
         showsPronunciation: Bool,
-        learnedItemIDs: Set<ItemID>?
+        learnedItemIDs: Set<ItemID>?,
+        reviewCards: [ReviewCard],
+        today: LocalDay?
     ) -> MainMenuCategory {
         let practice = practiceLessons(in: unit)
         let completed = practice.filter {
@@ -372,7 +400,55 @@ public struct MainMenu: Equatable, Sendable {
                 for: unit.id,
                 in: bundle,
                 showsPronunciation: showsPronunciation
+            ),
+            overview: overview(
+                title: unit.title,
+                categoryNumber: nil,
+                unitID: unit.id,
+                lessons: lessons,
+                sources: Dictionary(uniqueKeysWithValues: unit.lessons.map { ($0.id, $0) }),
+                items: Dictionary(uniqueKeysWithValues: bundle.items.map { ($0.id, $0) }),
+                cards: reviewCards,
+                today: today
             )
+        )
+    }
+
+    /// Display rows for the category page. Stored lesson titles stay on `lessons`.
+    private static func overview(
+        title: String,
+        categoryNumber: Int?,
+        unitID: UnitID,
+        lessons: [MainMenuLesson],
+        sources: [LessonID: Lesson],
+        items: [ItemID: ContentItem],
+        cards: [ReviewCard],
+        today: LocalDay?
+    ) -> CategoryOverview {
+        let inputs = lessons.map { lesson in
+            let pieces = (sources[lesson.id]?.items ?? []).map { ref in
+                let item = items[ref.item]
+                return LessonCountPiece(
+                    id: ref.item,
+                    kind: item?.kind ?? .word,
+                    role: ref.role,
+                    english: item?.en
+                )
+            }
+            return CategoryOverview.LessonInput(
+                id: lesson.id,
+                storedTitle: lesson.title,
+                kind: lesson.kind,
+                status: lesson.status,
+                pieces: pieces
+            )
+        }
+        return CategoryOverview.make(
+            title: title,
+            subtitle: CategoryOverviewCopy.subtitle(categoryNumber: categoryNumber, unitID: unitID),
+            lessons: inputs,
+            cards: cards,
+            today: today
         )
     }
 

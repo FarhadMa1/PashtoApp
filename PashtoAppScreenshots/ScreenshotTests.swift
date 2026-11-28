@@ -240,6 +240,46 @@ final class ScreenshotTests: XCTestCase {
         captureShell(variant: "xl")
     }
 
+    /// Category overview in light, dark, and accessibility large text.
+    /// The device slug is written by the screenshot job.
+    func testCategoryOverview() {
+        executionTimeAllowance = 400
+        let slug = screenshotDeviceSlug()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            app.launchArguments = launchArguments(for: variant) + ["-PashtoScreenshotCategoryOverview"]
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            app.launch()
+            XCTAssertTrue(
+                app.staticTexts["Introducing Yourself"].waitForExistence(timeout: 20),
+                "Category overview did not show Introducing Yourself"
+            )
+            XCTAssertTrue(app.staticTexts["In progress"].exists)
+            XCTAssertTrue(app.staticTexts["Not started"].exists)
+            XCTAssertTrue(app.staticTexts["Completed"].exists)
+            XCTAssertTrue(app.staticTexts["Needs review"].exists)
+            XCTAssertTrue(app.staticTexts["1 of 3 quizzes completed"].exists)
+            XCTAssertTrue(app.staticTexts["8 expressions"].exists)
+            XCTAssertTrue(app.staticTexts["Start speaking Pashto"].exists)
+            XCTAssertTrue(app.staticTexts["The Basics"].exists)
+            XCTAssertTrue(app.descendants(matching: .any)["category-back"].exists)
+            shot("category-overview-\(variant)-\(slug)")
+        }
+    }
+
+    private func screenshotDeviceSlug() -> String {
+        let file = (try? String(contentsOf: URL(fileURLWithPath: "/tmp/pashto-screenshot-device.txt"), encoding: .utf8)) ?? ""
+        let trimmed = file.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !trimmed.isEmpty { return trimmed }
+        if let env = ProcessInfo.processInfo.environment["PASHT_SCREENSHOT_DEVICE"], !env.isEmpty {
+            return env
+        }
+        return "iphone"
+    }
+
     private func capture(variant: String) {
         let app = XCUIApplication()
         let basics = showHome(app, variant: variant, failure: "home did not load. buttons: \(buttonDump(app))")
@@ -775,11 +815,16 @@ final class ScreenshotTests: XCTestCase {
         return rows.allSatisfy(\.isHittable)
     }
 
-    /// Leaves a category page for the home. The back control is the navigation chevron.
+    /// Leaves a category page for the home. The back control is Learn.
     private func popToHome(_ app: XCUIApplication, basics: XCUIElement) {
-        let back = app.navigationBars.buttons.firstMatch
-        if back.waitForExistence(timeout: 5) {
+        let back = app.descendants(matching: .any)["category-back"]
+        if back.waitForExistence(timeout: 2) {
             back.tap()
+        } else {
+            let bar = app.navigationBars.buttons.firstMatch
+            if bar.waitForExistence(timeout: 2) {
+                bar.tap()
+            }
         }
         if basics.waitForExistence(timeout: 8) { return }
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.01, dy: 0.5))

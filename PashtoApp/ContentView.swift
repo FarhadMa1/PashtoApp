@@ -59,6 +59,7 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
     @State private var celebration: CategoryCelebrationOffer?
     /// From-values first, then the live counts. Consuming the cue does not change these.
     @State private var playback = HomeMotionPlayback()
@@ -195,7 +196,7 @@ struct ContentView: View {
         QuizScreen(
             session: quiz,
             items: quizItems,
-            lessonTitle: lessons.first { $0.id == quiz.lessonID }?.title ?? "",
+            lessonTitle: quizDisplayTitle(quiz.lessonID),
             streakCount: streakCount,
             onClose: endSession,
             onAnswer: answerSession,
@@ -225,7 +226,11 @@ struct ContentView: View {
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: UnitID.self) { unitID in
                 if let category = menu.categories.first(where: { $0.id == unitID }) {
-                    categoryPage(category, rowsAreIdentifiable: rowsAreIdentifiable)
+                    categoryPage(category, rowsAreIdentifiable: rowsAreIdentifiable) {
+                        if !path.wrappedValue.isEmpty {
+                            path.wrappedValue.removeLast()
+                        }
+                    }
                 }
             }
         }
@@ -340,8 +345,21 @@ struct ContentView: View {
                         continueStrip(target)
                     }
                 }
-                ForEach(menu.categories) { category in
-                    categoryRow(category, path: path, rowsAreIdentifiable: rowsAreIdentifiable)
+                let sections = showsDashboard
+                    ? HomeCategoryGrouping.sections(in: menu.categories)
+                    : [HomeCategorySection(id: "all", heading: nil, categories: menu.categories)]
+                ForEach(sections) { section in
+                    if let heading = section.heading {
+                        Text(verbatim: heading)
+                            .font(.subheadline.weight(.semibold))
+                            .foregroundStyle(Lapis.secondaryText)
+                            .padding(.top, 8)
+                            .accessibilityAddTraits(.isHeader)
+                            .accessibilityIdentifier(heading == "Level 2" ? "home-level-2" : "")
+                    }
+                    ForEach(section.categories) { category in
+                        categoryRow(category, path: path, rowsAreIdentifiable: rowsAreIdentifiable)
+                    }
                 }
             }
             .padding(.horizontal, 16)
@@ -472,7 +490,20 @@ struct ContentView: View {
         } else {
             label = target.unitLabel
         }
-        return "\(label) · \(target.lessonTitle)"
+        let lesson = menu.categories.flatMap(\.lessons).first { $0.id == target.lessonID }
+        let lessonTitle: String
+        if let lesson, lesson.kind == .practice {
+            lessonTitle = LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: target.lessonTitle)
+        } else {
+            lessonTitle = target.lessonTitle
+        }
+        return "\(label) · \(lessonTitle)"
+    }
+
+    /// Quiz header and the Practice tab. Learn titles stay stored.
+    private func quizDisplayTitle(_ id: LessonID) -> String {
+        guard let lesson = lessons.first(where: { $0.id == id }) else { return "" }
+        return LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: lesson.title)
     }
 
     /// The stored category name. The row and VoiceOver use the same word.
@@ -521,9 +552,23 @@ struct ContentView: View {
         .accessibilityHidden(true)
     }
 
-    private func categoryPage(_ category: MainMenuCategory, rowsAreIdentifiable: Bool) -> some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+    private func categoryPage(
+        _ category: MainMenuCategory,
+        rowsAreIdentifiable: Bool,
+        onBack: @escaping () -> Void
+    ) -> some View {
+        let palette = CategoryOverviewPalette.resolve(colorScheme)
+        return ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                CategoryOverviewHeader(
+                    title: category.overview.title,
+                    subtitle: category.overview.subtitle,
+                    progressLabel: category.overview.progressLabel,
+                    fraction: category.overview.fraction,
+                    showsProgress: category.overview.totalQuizzes > 0,
+                    palette: palette,
+                    onBack: onBack
+                )
                 ForEach(categoryKinds, id: \.self) { kind in
                     categorySection(kind, in: category, rowsAreIdentifiable: rowsAreIdentifiable)
                 }
@@ -532,35 +577,14 @@ struct ContentView: View {
                 }
             }
             .padding(.horizontal, 16)
-            .padding(.top, 16)
+            .padding(.top, 8)
             .padding(.bottom, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .background(Lapis.background.ignoresSafeArea())
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Lapis.badge, for: .navigationBar)
-        .toolbarBackground(.visible, for: .navigationBar)
-        .toolbarColorScheme(.dark, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .principal) {
-                VStack(spacing: 2) {
-                    Text(verbatim: category.title)
-                        .font(.headline.weight(.bold))
-                        .foregroundStyle(Lapis.badgeInk)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.8)
-                        .multilineTextAlignment(.center)
-                    if category.practiceTotal > 0 {
-                        Text(verbatim: "\(category.practiceCompleted)/\(category.practiceTotal)")
-                            .font(.caption.weight(.semibold).monospacedDigit())
-                            .foregroundStyle(Lapis.badgeInk)
-                            .accessibilityLabel(Text(category.fraction, format: .percent.precision(.fractionLength(0))))
-                    }
-                }
-                .accessibilityElement(children: .combine)
-                .accessibilityAddTraits(.isHeader)
-            }
-        }
+        .background(palette.background.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarBackButtonHidden(true)
+        .accessibilityIdentifier("category-overview")
     }
 
     private var categoryKinds: [LessonKind] { [.learn, .phrases, .practice] }
@@ -571,47 +595,30 @@ struct ContentView: View {
         in category: MainMenuCategory,
         rowsAreIdentifiable: Bool
     ) -> some View {
-        let rows = category.lessons.filter { $0.kind == kind }
+        let rows = category.overview.sections.first { $0.kind == kind }?.rows ?? []
         if !rows.isEmpty {
-            VStack(alignment: .leading, spacing: 10) {
-                sectionHeading(kind, category: category)
-                ForEach(rows) { lesson in
-                    categoryLesson(lesson, identifiable: rowsAreIdentifiable)
-                }
-            }
-        }
-    }
-
-    @ViewBuilder
-    private func sectionHeading(_ kind: LessonKind, category: MainMenuCategory) -> some View {
-        if kind == .practice, category.practiceTotal > 0 {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(verbatim: sectionTitle(kind))
-                    .font(.subheadline.weight(.bold))
-                    .foregroundStyle(Lapis.secondaryText)
-                Text(verbatim: "\(category.practiceCompleted)/\(category.practiceTotal)")
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(Lapis.secondaryText)
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityLabel(Text(verbatim: sectionTitle(kind)))
-            .accessibilityValue(Text(category.fraction, format: .percent.precision(.fractionLength(0))))
-        } else {
-            Text(verbatim: sectionTitle(kind))
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(Lapis.secondaryText)
-                .accessibilityAddTraits(.isHeader)
+            let icon = category.colorFamily.map { Lapis.MenuCard.resolve(family: $0) }
+                ?? Lapis.MenuCard.resolve(category.id)
+            CategoryOverviewSectionBlock(
+                kind: kind,
+                rows: rows,
+                palette: CategoryOverviewPalette.resolve(colorScheme),
+                iconFill: icon.fill,
+                iconHue: icon.hue,
+                identifiable: rowsAreIdentifiable,
+                onOpen: startLesson
+            )
         }
     }
 
     private func categoryLesson(_ lesson: MainMenuLesson, identifiable: Bool) -> some View {
         let mark = lessonMark(lesson.id)
+        let title = LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: lesson.title)
         return Button {
             startLesson(lesson.id)
         } label: {
             HStack(alignment: .center, spacing: 12) {
-                Text(verbatim: lesson.title)
+                Text(verbatim: title)
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Lapis.text)
                     .multilineTextAlignment(.leading)
@@ -662,8 +669,9 @@ struct ContentView: View {
     }
 
     private func lessonAccessibility(_ lesson: MainMenuLesson, mark: CoursePathCopy.Mark) -> String {
+        let title = LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: lesson.title)
         var label = CoursePathCopy.accessibilityLabel(
-            title: lesson.title,
+            title: title,
             mark: mark,
             now: ApprovedCopy.now,
             locked: ApprovedCopy.locked
@@ -672,14 +680,6 @@ struct ContentView: View {
             label += ", \(ModuleCopy.started)"
         }
         return label
-    }
-
-    private func sectionTitle(_ kind: LessonKind) -> String {
-        switch kind {
-        case .learn: ApprovedCopy.learn
-        case .phrases: ApprovedCopy.phrases
-        case .practice: ApprovedCopy.quiz
-        }
     }
 
     private var streakShown: Int {
@@ -1843,6 +1843,426 @@ private enum CelebrationPalette {
         )
     }
 }
+
+// category-overview-views
+
+enum CategoryOverviewMotion {
+    /// Pressed row, 120–180 ms. No scale.
+    static let press = 0.15
+    /// Quiz bar, 200–350 ms.
+    static let progress = 0.28
+}
+
+struct CategoryOverviewPalette: Equatable {
+    var background: Color
+    var elevated: Color
+    var press: Color
+    var text: Color
+    var secondary: Color
+    var accent: Color
+    var divider: Color
+    var success: Color
+    var warning: Color
+
+    static func resolve(_ scheme: ColorScheme) -> CategoryOverviewPalette {
+        scheme == .dark ? dark : light
+    }
+
+    // 0x101625 0x1C2638 0x253757 0xF4F6FC 0x9CAAC2 0x8EADF5 0x303B50 0x61B99A 0xE7B96B
+    static let dark = CategoryOverviewPalette(
+        background: rgb(0x101625),
+        elevated: rgb(0x1C2638),
+        press: rgb(0x253757),
+        text: rgb(0xF4F6FC),
+        secondary: rgb(0x9CAAC2),
+        accent: rgb(0x8EADF5),
+        divider: rgb(0x303B50),
+        success: rgb(0x61B99A),
+        warning: rgb(0xE7B96B)
+    )
+
+    // 0xFAF8F3 0xFFFFFF 0xF1F2F5 0x17211D 0x636F82 0x3159B7 0xE6E8ED 0x1F7A57 0x8A5A12
+    static let light = CategoryOverviewPalette(
+        background: rgb(0xFAF8F3),
+        elevated: rgb(0xFFFFFF),
+        press: rgb(0xF1F2F5),
+        text: rgb(0x17211D),
+        secondary: rgb(0x636F82),
+        accent: rgb(0x3159B7),
+        divider: rgb(0xE6E8ED),
+        success: rgb(0x1F7A57),
+        warning: rgb(0x8A5A12)
+    )
+
+    private static func rgb(_ hex: UInt32) -> Color {
+        Color(
+            red: Double((hex >> 16) & 0xFF) / 255,
+            green: Double((hex >> 8) & 0xFF) / 255,
+            blue: Double(hex & 0xFF) / 255
+        )
+    }
+}
+
+private struct CategoryOverviewIdealWidth: PreferenceKey {
+    static var defaultValue: CGFloat = .greatestFiniteMagnitude
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = nextValue()
+    }
+}
+
+/// Screenshot capture of the category page, with every status on one screen.
+struct CategoryOverviewScreenshotScreen: View {
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let overview = CategoryOverview.previewEveryStatus
+        let palette = CategoryOverviewPalette.resolve(colorScheme)
+        let icon = Lapis.MenuCard.resolve(family: "lapis")
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                CategoryOverviewHeader(
+                    title: overview.title,
+                    subtitle: overview.subtitle,
+                    progressLabel: overview.progressLabel,
+                    fraction: overview.fraction,
+                    showsProgress: overview.totalQuizzes > 0,
+                    palette: palette,
+                    onBack: {}
+                )
+                ForEach(overview.sections) { section in
+                    CategoryOverviewSectionBlock(
+                        kind: section.kind,
+                        rows: section.rows,
+                        palette: palette,
+                        iconFill: icon.fill,
+                        iconHue: icon.hue,
+                        identifiable: true,
+                        onOpen: { _ in }
+                    )
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(palette.background.ignoresSafeArea())
+        .accessibilityIdentifier("category-overview")
+    }
+}
+
+private struct CategoryOverviewHeader: View {
+    var title: String
+    var subtitle: String
+    var progressLabel: String
+    var fraction: Double
+    var showsProgress: Bool
+    var palette: CategoryOverviewPalette
+    var onBack: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var shown: Double = 0
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Button(action: onBack) {
+                HStack(spacing: 4) {
+                    Image(systemName: "chevron.backward")
+                        .font(.body.weight(.semibold))
+                        .accessibilityHidden(true)
+                    Text(verbatim: "Learn")
+                        .font(.body.weight(.semibold))
+                }
+                .foregroundStyle(palette.accent)
+                .frame(minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(Text(verbatim: "Learn"))
+            .accessibilityIdentifier("category-back")
+            Text(verbatim: title)
+                .font(.title.weight(.semibold))
+                .foregroundStyle(palette.text)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityAddTraits(.isHeader)
+            if !subtitle.isEmpty {
+                Text(verbatim: subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
+            }
+            if showsProgress {
+                Text(verbatim: progressLabel)
+                    .font(.subheadline)
+                    .foregroundStyle(palette.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 12)
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(palette.divider)
+                        Capsule()
+                            .fill(palette.accent)
+                            .frame(width: max(0, geo.size.width * shown))
+                    }
+                }
+                .frame(height: 4)
+                .padding(.top, 7)
+                .accessibilityHidden(true)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .onAppear {
+            if reduceMotion {
+                shown = fraction
+            } else {
+                withAnimation(.easeInOut(duration: CategoryOverviewMotion.progress)) {
+                    shown = fraction
+                }
+            }
+        }
+        .onChange(of: fraction) { _, next in
+            if reduceMotion {
+                shown = next
+            } else {
+                withAnimation(.easeInOut(duration: CategoryOverviewMotion.progress)) {
+                    shown = next
+                }
+            }
+        }
+    }
+}
+
+private struct CategoryOverviewSectionBlock: View {
+    var kind: LessonKind
+    var rows: [CategoryOverview.Row]
+    var palette: CategoryOverviewPalette
+    var iconFill: Color
+    var iconHue: Color
+    var identifiable: Bool
+    var onOpen: (LessonID) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(verbatim: shownHeading)
+                .font(.caption.weight(.semibold))
+                .tracking(0.6)
+                .foregroundStyle(palette.secondary)
+                .accessibilityLabel(Text(verbatim: heading))
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) {
+                ForEach(Array(rows.enumerated()), id: \.element.id) { index, row in
+                    if index > 0 {
+                        Rectangle()
+                            .fill(palette.divider)
+                            .frame(height: 0.5)
+                            .padding(.leading, 60)
+                            .accessibilityHidden(true)
+                    }
+                    CategoryOverviewLessonRow(
+                        row: row,
+                        palette: palette,
+                        iconFill: iconFill,
+                        iconHue: iconHue,
+                        identifiable: identifiable,
+                        onOpen: { onOpen(row.id) }
+                    )
+                }
+            }
+            .background(palette.elevated)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        }
+    }
+
+    private var heading: String {
+        switch kind {
+        case .learn: "Learn"
+        case .phrases: "Phrases"
+        case .practice: "Practice"
+        }
+    }
+
+    /// Drawn in capitals. VoiceOver reads `heading`, not this line.
+    private var shownHeading: String {
+        switch kind {
+        case .learn: "LEARN"
+        case .phrases: "PHRASES"
+        case .practice: "PRACTICE"
+        }
+    }
+}
+
+private struct CategoryOverviewLessonRow: View {
+    var row: CategoryOverview.Row
+    var palette: CategoryOverviewPalette
+    var iconFill: Color
+    var iconHue: Color
+    var identifiable: Bool
+    var onOpen: () -> Void
+
+    @ScaledMetric(relativeTo: .body) private var iconSide: CGFloat = 32
+    @ScaledMetric(relativeTo: .body) private var glyph: CGFloat = 17
+
+    var body: some View {
+        Button(action: onOpen) {
+            HStack(alignment: .center, spacing: 10) {
+                Image(systemName: symbol)
+                    .font(.system(size: glyph, weight: .semibold))
+                    .foregroundStyle(iconHue)
+                    .frame(width: iconSide, height: iconSide)
+                    .background(iconFill)
+                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    .accessibilityHidden(true)
+                CategoryOverviewRowText(row: row, palette: palette)
+                Image(systemName: "chevron.forward")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(palette.secondary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(CategoryOverviewPressStyle(palette: palette))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: "\(row.title), \(row.countLabel), \(row.status.title)"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityIdentifier(identifiable ? row.id.rawValue : "")
+    }
+
+    private var symbol: String {
+        switch row.icon {
+        case .person: "person"
+        case .check: "checkmark"
+        case .chat: "bubble.left"
+        case .target: "target"
+        case .bowl: "fork.knife"
+        case .cup: "cup.and.saucer"
+        }
+    }
+}
+
+/// Status sits on the right when the line fits, and under the count when it does not.
+/// The choice is the width, never the lesson name.
+private struct CategoryOverviewRowText: View {
+    var row: CategoryOverview.Row
+    var palette: CategoryOverviewPalette
+    @State private var ideal: CGFloat = .greatestFiniteMagnitude
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(alignment: .center, spacing: 0) {
+                labels(wrap: false)
+                Spacer(minLength: 12)
+                CategoryOverviewStatus(status: row.status, palette: palette)
+                    .fixedSize(horizontal: true, vertical: true)
+            }
+            .frame(minWidth: ideal)
+            VStack(alignment: .leading, spacing: 2) {
+                labels(wrap: true)
+                CategoryOverviewStatus(status: row.status, palette: palette)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            HStack(spacing: 12) {
+                labels(wrap: false)
+                CategoryOverviewStatus(status: row.status, palette: palette)
+            }
+            .fixedSize(horizontal: true, vertical: true)
+            .hidden()
+            .overlay {
+                GeometryReader { proxy in
+                    Color.clear.preference(key: CategoryOverviewIdealWidth.self, value: proxy.size.width)
+                }
+            }
+        }
+        .onPreferenceChange(CategoryOverviewIdealWidth.self) { width in
+            guard width > 1, abs(width - ideal) > 0.5 else { return }
+            ideal = width
+        }
+    }
+
+    @ViewBuilder
+    private func labels(wrap: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: row.title)
+                .font(.body.weight(.medium))
+                .foregroundStyle(palette.text)
+                .fixedSize(horizontal: !wrap, vertical: true)
+            Text(verbatim: row.countLabel)
+                .font(.subheadline)
+                .foregroundStyle(palette.secondary)
+                .fixedSize(horizontal: !wrap, vertical: true)
+        }
+    }
+}
+
+private struct CategoryOverviewStatus: View {
+    var status: CategoryLessonStatus
+    var palette: CategoryOverviewPalette
+
+    var body: some View {
+        HStack(spacing: 4) {
+            marker
+            Text(verbatim: status.title)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(color)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    @ViewBuilder
+    private var marker: some View {
+        switch status {
+        case .notStarted, .needsReview:
+            EmptyView()
+        case .inProgress:
+            ZStack {
+                Circle().stroke(palette.divider, lineWidth: 1.5)
+                Circle()
+                    .trim(from: 0, to: 0.35)
+                    .stroke(palette.accent, style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+            .frame(width: 13, height: 13)
+            .accessibilityHidden(true)
+        case .completed:
+            Image(systemName: "checkmark.circle.fill")
+                .font(.system(size: 13))
+                .foregroundStyle(palette.success)
+                .accessibilityHidden(true)
+        }
+    }
+
+    private var color: Color {
+        switch status {
+        case .notStarted: palette.secondary
+        case .inProgress: palette.accent
+        case .completed: palette.success
+        case .needsReview: palette.warning
+        }
+    }
+}
+
+private struct CategoryOverviewPressStyle: ButtonStyle {
+    var palette: CategoryOverviewPalette
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .background(configuration.isPressed ? palette.press : Color.clear)
+            .animation(
+                reduceMotion ? nil : .easeOut(duration: CategoryOverviewMotion.press),
+                value: configuration.isPressed
+            )
+    }
+}
+
+// category-overview-views-end
 
 #Preview {
     ContentView()

@@ -123,7 +123,9 @@ final class AppModel {
             finishedLessonIDs: finishedLessonIDs,
             listedLessons: releasedLessons,
             showsPronunciation: snapshot?.settings.showTransliteration ?? UserSettings.initial.showTransliteration,
-            learnedItemIDs: learnedItemIDs
+            learnedItemIDs: learnedItemIDs,
+            reviewCards: snapshot?.cards ?? [],
+            today: clock.today
         )
     }
 
