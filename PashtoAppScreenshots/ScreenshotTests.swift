@@ -344,8 +344,9 @@ final class ScreenshotTests: XCTestCase {
             revealDailyRoutineOnHome(in: app)
             settle()
             shot("home-new-categories-xl-daily-routine")
+            // A window swipe misses this list while the XL header is tall.
+            scrollHomeUpTo("u-cat-6", in: app)
         }
-
         tap("u-cat-6", in: app)
         tap("l-numbers-learn-one-to-five", in: app)
         XCTAssertTrue(
@@ -817,6 +818,23 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(
             dailyRoutineTitleIsVisible(title, in: app),
             "Daily Routine stayed below the fold. title \(title.frame) row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
+        )
+    }
+
+    /// Scrolls the home list upward until a row that was above Daily Routine
+    /// can be tapped. The list, not the window, has to move.
+    private func scrollHomeUpTo(_ identifier: String, in app: XCUIApplication) {
+        let row = app.descendants(matching: .any)[identifier]
+        XCTAssertTrue(row.waitForExistence(timeout: 15), "missing \(identifier). buttons: \(buttonDump(app))")
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
+        for _ in 0..<40 {
+            if row.isHittable { return }
+            nudgeScroll(scroll, revealingLower: false, portion: 0.18)
+        }
+        XCTAssertTrue(
+            row.isHittable,
+            "\(identifier) stayed off the home list. frame \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
         )
     }
 
