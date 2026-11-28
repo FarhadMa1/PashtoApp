@@ -271,6 +271,10 @@ final class ScreenshotTests: XCTestCase {
                     XCTAssertTrue(transport.label.hasPrefix("Transportation & Directions, "))
                     settle(0.3)
                     shot("home-cards-b-se-xl-transport")
+                } else {
+                    XCTFail(
+                        "Transportation & Directions never became visible on SE XL. The required shot home-cards-b-se-xl-transport was not taken. frame \(transport.frame) app \(app.frame)."
+                    )
                 }
             }
             if variant == "light" {
