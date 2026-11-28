@@ -271,15 +271,30 @@ struct MainMenuTests {
             contentsOf: repositoryRoot().appendingPathComponent("PashtoApp/ContentView.swift"),
             encoding: .utf8
         )
-        let label = try #require(source.range(of: "private func categoryLabel"))
-        let next = try #require(source.range(of: "\n    private func ", range: label.upperBound..<source.endIndex))
-        let row = String(source[label.lowerBound..<next.lowerBound])
+        let rowStart = try #require(source.range(of: "private func categoryRow("))
+        let rowEnd = try #require(source.range(of: "private func homeCardSymbol"))
+        let row = String(source[rowStart.lowerBound..<rowEnd.lowerBound])
         #expect(row.contains("menuWord(category)"))
-        #expect(row.contains(".lineLimit(nil)"))
-        #expect(row.contains(".fixedSize(horizontal: false, vertical: true)"))
+        #expect(row.contains("HomeCardFill.speech"))
+        #expect(row.contains("category.id.rawValue"))
+        #expect(!row.contains("practiceRing"))
         #expect(!row.contains("minimumScaleFactor"))
         #expect(!row.contains("textCase"))
         #expect(!row.contains(".uppercased()"))
+        let cardStart = try #require(source.range(of: "// home-category-card\n"))
+        let cardEnd = try #require(source.range(of: "// home-category-card-end"))
+        let card = String(source[cardStart.lowerBound..<cardEnd.lowerBound])
+        #expect(card.contains("fixedSize(horizontal: true, vertical: true)"))
+        #expect(card.contains("HomeCardFill.Metrics.corner"))
+        #expect(card.contains("HomeCardFill.fraction"))
+        #expect(!card.contains("minimumScaleFactor"))
+        #expect(!card.contains("textCase"))
+        #expect(!card.contains(".uppercased()"))
+        #expect(!card.contains("practiceRing"))
+        for marker in ["æ", "ø", "å", "Æ", "Ø", "Å", "Bekreftet"] {
+            #expect(!card.contains(marker))
+            #expect(!row.contains(marker))
+        }
     }
 
     @Test func eachMenuUnitHasItsOwnPalette() throws {

@@ -240,6 +240,60 @@ final class ScreenshotTests: XCTestCase {
         captureShell(variant: "xl")
     }
 
+    /// Home category cards on the device named in the screenshot job.
+    /// Light, dark, and the largest accessibility text. Fresh progress is `0/n`.
+    func testHomeCardsB() {
+        executionTimeAllowance = 400
+        let token = homeCardsDeviceToken()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            showHome(app, variant: variant, failure: "home cards did not load. buttons: \(buttonDump(app))")
+            let greetings = app.descendants(matching: .any)["u-cat-1"]
+            XCTAssertEqual(
+                greetings.label,
+                "Greetings & Goodbyes, 0 of 5 quizzes completed"
+            )
+            let numbers = app.descendants(matching: .any)["u-cat-6"]
+            XCTAssertTrue(numbers.waitForExistence(timeout: 5), "Numbers card is missing")
+            XCTAssertEqual(numbers.label, "Numbers & Counting, 0 of 6 quizzes completed")
+            if variant == "xl" {
+                scrollHomeCardTowardTop(greetings, in: app)
+            }
+            settle(0.6)
+            shot("home-cards-b-\(token)-\(variant)")
+            if variant == "light" {
+                revealDailyRoutineOnHome(in: app)
+            }
+        }
+    }
+
+    /// `iphone-se` and `iphone-pro-max` become the short names in the file.
+    private func homeCardsDeviceToken() -> String {
+        switch screenshotDeviceSlug() {
+        case "iphone-se": return "se"
+        case "iphone-pro-max": return "promax"
+        default: return screenshotDeviceSlug()
+        }
+    }
+
+    /// Moves a home card up until its top sits under the status bar.
+    /// Accessibility size lets the Pashto header scroll away.
+    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing")
+        for _ in 0..<14 {
+            let frame = row.frame
+            if frame.height > 1, frame.minY > 72, frame.minY < app.frame.height * 0.28 {
+                return
+            }
+            nudgeScroll(scroll, revealingLower: frame == .zero || frame.minY >= app.frame.height * 0.28, portion: 0.16)
+        }
+    }
+
     /// Category overview in light, dark, and accessibility large text.
     /// The device slug is written by the screenshot job.
     func testCategoryOverview() {
@@ -809,16 +863,16 @@ final class ScreenshotTests: XCTestCase {
     private func revealDailyRoutineOnHome(in app: XCUIApplication) {
         let row = app.descendants(matching: .any)["u-cat-11"]
         XCTAssertTrue(row.waitForExistence(timeout: 15), "Daily Routine row is missing. buttons: \(buttonDump(app))")
-        let title = app.staticTexts["Daily Routine"]
+        XCTAssertTrue(row.label.contains("Daily Routine"), "Daily Routine label \(row.label)")
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
         for _ in 0..<36 {
-            if dailyRoutineTitleIsVisible(title, in: app) { return }
+            if dailyRoutineTitleIsVisible(row, in: app) { return }
             nudgeScroll(scroll, revealingLower: true, portion: 0.18)
         }
         XCTAssertTrue(
-            dailyRoutineTitleIsVisible(title, in: app),
-            "Daily Routine stayed below the fold. title \(title.frame) row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
+            dailyRoutineTitleIsVisible(row, in: app),
+            "Daily Routine stayed below the fold. row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
         )
     }
 
@@ -839,12 +893,12 @@ final class ScreenshotTests: XCTestCase {
         )
     }
 
-    private func dailyRoutineTitleIsVisible(_ title: XCUIElement, in app: XCUIApplication) -> Bool {
-        guard title.exists else { return false }
-        let frame = title.frame
+    private func dailyRoutineTitleIsVisible(_ row: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard row.exists else { return false }
+        let frame = row.frame
         guard frame.width > 1, frame.height > 1 else { return false }
-        let mid = frame.midY
-        return mid > app.frame.height * 0.22 && mid < app.frame.height * 0.82 && app.frame.contains(frame)
+        let titleTop = frame.minY + 12
+        return titleTop > app.frame.height * 0.22 && titleTop < app.frame.height * 0.72 && frame.intersects(app.frame)
     }
 
     /// Scrolls until Numbers, Food, Town, and Conversation are on screen together.

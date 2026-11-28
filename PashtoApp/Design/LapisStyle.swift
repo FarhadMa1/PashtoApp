@@ -68,7 +68,9 @@ enum Lapis {
     /// Continue strip lip. Light `#07122F` on white. Dark uses the primary hue.
     static let continueLip = dynamic(light: 0x07122F, dark: 0x93B4F5)
 
-    /// Fill, hue, and ring track for one home card. Hue is the border, lip, text, and ring.
+    /// Fill, hue, and track for one category family.
+    /// Home cards mix the light hue and the dark fill into their own gradient.
+    /// The dark hue is a watermark and a glow there, not a fill.
     struct MenuCard {
         var fill: Color
         var hue: Color
@@ -382,7 +384,7 @@ struct QuizTactileButtonStyle: ButtonStyle {
     }
 }
 
-/// Home category card. The lip and the border are the card's own hue.
+/// Tactile plate. Home category cards use the direction B gradient instead.
 struct MenuHueButtonStyle: ButtonStyle {
     var fill: Color
     var hue: Color
