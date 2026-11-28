@@ -107,10 +107,10 @@ struct TravelTimeContentTests {
         )
         #expect(menu.categories.map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-13", "u-cat-14", "u-cat-18",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
         ])
         #expect(!menu.categories.map(\.title).contains("Putting it together"))
-        #expect(menu.categories.map(\.level) == [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2])
+        #expect(menu.categories.map(\.level) == [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2])
     }
 
     @Test func familyPicturesResolveOnlyOnLearnCards() throws {

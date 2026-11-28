@@ -1106,6 +1106,654 @@
       "dialect": "eastern",
       "verified": true,
       "level": 1
+    },
+    {
+      "id": "e-lam-baa",
+      "kind": "word",
+      "pashto": "لمبا",
+      "translit": "lam-bā́",
+      "pronunciation": "lam-BAA",
+      "en": "Shower",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-ghaa-khu-na-meen-dzal",
+      "kind": "word",
+      "pashto": "غاښونه مینځل",
+      "translit": "ghā-khú-na mīn-dzál",
+      "pronunciation": "ghaa-KHU-na meen-DZAL",
+      "en": "Brush teeth",
+      "usage": null,
+      "pronunciationNote": "غ: gh, a voiced kh, close to French r. ښ: in Kabul close to kh, like ch in Scottish loch. ځ: dz as in kids.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-jaa-me-a-ghos-tal",
+      "kind": "word",
+      "pashto": "جامې اغوستل",
+      "translit": "jā-mé a-ghos-tál",
+      "pronunciation": "jaa-ME a-ghos-TAL",
+      "en": "Get dressed",
+      "usage": null,
+      "pronunciationNote": "غ: gh, a voiced kh, close to French r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-dars-wa-yal",
+      "kind": "word",
+      "pashto": "درس ویل",
+      "translit": "dars wa-yál",
+      "pronunciation": "dars wa-YAL",
+      "en": "Study",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-war-zish",
+      "kind": "word",
+      "pashto": "ورزش",
+      "translit": "war-zísh",
+      "pronunciation": "war-ZISH",
+      "en": "Exercise",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-pakh-lay-ka-wal",
+      "kind": "word",
+      "pashto": "پخلی کول",
+      "translit": "pakh-láy ka-wál",
+      "pronunciation": "pakh-LAY ka-WAL",
+      "en": "Cook",
+      "usage": null,
+      "pronunciationNote": "خ: kh, like ch in Scottish loch.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-paa-ka-wal",
+      "kind": "word",
+      "pashto": "پاکول",
+      "translit": "pā-ka-wál",
+      "pronunciation": "paa-ka-WAL",
+      "en": "Clean",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-aa-raam-ka-wal",
+      "kind": "word",
+      "pashto": "آرام کول",
+      "translit": "ā-rā́m ka-wál",
+      "pronunciation": "aa-RAAM ka-WAL",
+      "en": "Relax",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-da-ma",
+      "kind": "word",
+      "pashto": "دمه",
+      "translit": "da-má",
+      "pronunciation": "da-MA",
+      "en": "Rest",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-sta-ray",
+      "kind": "word",
+      "pashto": "ستړی",
+      "translit": "stá-ray",
+      "pronunciation": "STA-ray",
+      "en": "Tired",
+      "usage": null,
+      "pronunciationNote": "ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-mas-roof",
+      "kind": "word",
+      "pashto": "مصروف",
+      "translit": "mas-rū́f",
+      "pronunciation": "mas-ROOF",
+      "en": "Busy",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-waz-gaar-wakht",
+      "kind": "word",
+      "pashto": "وزګار وخت",
+      "translit": "waz-gā́r wakht",
+      "pronunciation": "waz-GAAR wakht",
+      "en": "Free time",
+      "usage": null,
+      "pronunciationNote": "خ: kh, like ch in Scottish loch.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-ham-daa-os-raa-paa-tse-dam",
+      "kind": "phrase",
+      "pashto": "زه همدا اوس راپاڅېدم",
+      "translit": "za ham-dā́ os rā-pā-tsé-dam",
+      "pronunciation": "za ham-DAA os raa-paa-TSE-dam",
+      "en": "I just woke up.",
+      "usage": null,
+      "pronunciationNote": "څ: ts as in cats.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-kha-wee-da-shwey",
+      "kind": "phrase",
+      "pashto": "ښه ویده شوې؟",
+      "translit": "kha wī-dá shwey",
+      "pronunciation": "kha wee-DA shwey?",
+      "en": "Did you sleep well?",
+      "usage": null,
+      "pronunciationNote": "ښ: in Kabul close to kh, like ch in Scottish loch.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-tay-yaa-re-gam",
+      "kind": "phrase",
+      "pashto": "زه تیارېږم",
+      "translit": "za tay-yā-ré-gam",
+      "pronunciation": "za tay-yaa-RE-gam",
+      "en": "I'm getting ready.",
+      "usage": null,
+      "pronunciationNote": "ږ: in Kabul close to g in go.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-kaar-ta-dzam",
+      "kind": "phrase",
+      "pashto": "زه کار ته ځم",
+      "translit": "za kār ta dzam",
+      "pronunciation": "za kaar ta dzam",
+      "en": "I'm going to work.",
+      "usage": null,
+      "pronunciationNote": "ځ: dz as in kids.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-maa-ham-daa-os-kaar-kha-laas-kar",
+      "kind": "phrase",
+      "pashto": "ما همدا اوس کار خلاص کړ",
+      "translit": "mā ham-dā́ os kār kha-lā́s kar",
+      "pronunciation": "maa ham-DAA os kaar kha-LAAS kar",
+      "en": "I just finished work.",
+      "usage": null,
+      "pronunciationNote": "خ: kh, like ch in Scottish loch. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-jim-ta-dzam",
+      "kind": "phrase",
+      "pashto": "زه جم ته ځم",
+      "translit": "za jim ta dzam",
+      "pronunciation": "za jim ta dzam",
+      "en": "I'm going to the gym.",
+      "usage": null,
+      "pronunciationNote": "ځ: dz as in kids.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-lam-baa-ka-wam",
+      "kind": "phrase",
+      "pashto": "زه لمبا کوم",
+      "translit": "za lam-bā́ ka-wám",
+      "pronunciation": "za lam-BAA ka-WAM",
+      "en": "I'm taking a shower.",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-gaiz-ma-ray-jo-ra-wam",
+      "kind": "phrase",
+      "pashto": "زه ګهیځ مړۍ جوړوم",
+      "translit": "za gayz ma-ráy jo-ra-wám",
+      "pronunciation": "za gaiz ma-RAY jo-ra-WAM",
+      "en": "I'm making breakfast.",
+      "usage": null,
+      "pronunciationNote": "ځ: dz as in kids. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-nan-za-der-mas-roof-yam",
+      "kind": "phrase",
+      "pashto": "نن زه ډېر مصروف یم",
+      "translit": "nan za der mas-rū́f yam",
+      "pronunciation": "nan za der mas-ROOF yam",
+      "en": "I have a busy day today.",
+      "usage": null,
+      "pronunciationNote": "ډ: d with the tongue tip curled back.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-nan-dey-tsa-plaan-day",
+      "kind": "phrase",
+      "pashto": "نن دې څه پلان دی؟",
+      "translit": "nan dey tsa plān day",
+      "pronunciation": "nan dey tsa plaan day?",
+      "en": "What are your plans today?",
+      "usage": null,
+      "pronunciationNote": "څ: ts as in cats.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-wee-da-ke-gam",
+      "kind": "phrase",
+      "pashto": "زه ویده کېږم",
+      "translit": "za wī-dá ke-gám",
+      "pronunciation": "za wee-DA ke-GAM",
+      "en": "I'm going to bed.",
+      "usage": null,
+      "pronunciationNote": "ږ: in Kabul close to g in go.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-der-sta-ray-yam",
+      "kind": "phrase",
+      "pashto": "زه ډېر ستړی یم",
+      "translit": "za der stá-ray yam",
+      "pronunciation": "za der STA-ray yam",
+      "en": "I'm really tired.",
+      "usage": null,
+      "pronunciationNote": "ډ: d with the tongue tip curled back. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-la-kaar-wrus-ta-ba-dar-ta-zang-wu-wa-ham",
+      "kind": "phrase",
+      "pashto": "له کار وروسته به درته زنګ ووهم",
+      "translit": "la kār wrus-tá ba dár-ta zang wu-wá-ham",
+      "pronunciation": "la kaar wrus-TA ba DAR-ta zang wu-WA-ham",
+      "en": "I'll call you after work.",
+      "usage": null,
+      "pronunciationNote": null,
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-za-lag-da-ma-ghwaa-ram",
+      "kind": "phrase",
+      "pashto": "زه لږ دمه غواړم",
+      "translit": "za lag da-má ghwā-rám",
+      "pronunciation": "za lag da-MA ghwaa-RAM",
+      "en": "I need some rest.",
+      "usage": null,
+      "pronunciationNote": "ږ: in Kabul close to g in go. غ: gh, a voiced kh, close to French r. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
+    },
+    {
+      "id": "e-maa-khaam-dey-wee-nam",
+      "kind": "phrase",
+      "pashto": "ماښام دې وینم",
+      "translit": "mā-khā́m dey wī́-nam",
+      "pronunciation": "maa-KHAAM dey WEE-nam",
+      "en": "See you in the evening.",
+      "usage": null,
+      "pronunciationNote": "ښ: in Kabul close to kh, like ch in Scottish loch.",
+      "responseTo": null,
+      "tokens": null,
+      "tokenPronunciations": null,
+      "acceptedOrders": null,
+      "audio": null,
+      "verification": {
+        "status": "verified",
+        "checkedBy": "Farhad",
+        "checkedOn": "2026-11-15",
+        "comment": "Approved by Farhad on 2026-11-15."
+      },
+      "dialect": "eastern",
+      "verified": true,
+      "level": 2
     }
   ],
   "lessons": [
@@ -1632,6 +2280,302 @@
         },
         {
           "item": "e-wa-le-na",
+          "role": "introduce"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-learn-1",
+      "title": "Daily Routine words",
+      "kind": "learn",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-paa-tse-dal",
+          "role": "present"
+        },
+        {
+          "item": "e-lam-baa",
+          "role": "present"
+        },
+        {
+          "item": "e-ghaa-khu-na-meen-dzal",
+          "role": "present"
+        },
+        {
+          "item": "e-jaa-me-a-ghos-tal",
+          "role": "present"
+        },
+        {
+          "item": "e-gaiz-ma-ray",
+          "role": "present"
+        },
+        {
+          "item": "e-kaar",
+          "role": "present"
+        },
+        {
+          "item": "e-dars-wa-yal",
+          "role": "present"
+        },
+        {
+          "item": "e-war-zish",
+          "role": "present"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-learn-2",
+      "title": "Daily Routine words",
+      "kind": "learn",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-pakh-lay-ka-wal",
+          "role": "present"
+        },
+        {
+          "item": "e-paa-ka-wal",
+          "role": "present"
+        },
+        {
+          "item": "e-aa-raam-ka-wal",
+          "role": "present"
+        },
+        {
+          "item": "e-da-ma",
+          "role": "present"
+        },
+        {
+          "item": "e-wee-da-ke-dal",
+          "role": "present"
+        },
+        {
+          "item": "e-sta-ray",
+          "role": "present"
+        },
+        {
+          "item": "e-mas-roof",
+          "role": "present"
+        },
+        {
+          "item": "e-waz-gaar-wakht",
+          "role": "present"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-phrases-1",
+      "title": "Daily Routine phrases",
+      "kind": "phrases",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-za-ham-daa-os-raa-paa-tse-dam",
+          "role": "present"
+        },
+        {
+          "item": "e-kha-wee-da-shwey",
+          "role": "present"
+        },
+        {
+          "item": "e-za-tay-yaa-re-gam",
+          "role": "present"
+        },
+        {
+          "item": "e-za-kaar-ta-dzam",
+          "role": "present"
+        },
+        {
+          "item": "e-maa-ham-daa-os-kaar-kha-laas-kar",
+          "role": "present"
+        },
+        {
+          "item": "e-za-jim-ta-dzam",
+          "role": "present"
+        },
+        {
+          "item": "e-za-lam-baa-ka-wam",
+          "role": "present"
+        },
+        {
+          "item": "e-za-gaiz-ma-ray-jo-ra-wam",
+          "role": "present"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-phrases-2",
+      "title": "Daily Routine phrases",
+      "kind": "phrases",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-nan-za-der-mas-roof-yam",
+          "role": "present"
+        },
+        {
+          "item": "e-nan-dey-tsa-plaan-day",
+          "role": "present"
+        },
+        {
+          "item": "e-za-wee-da-ke-gam",
+          "role": "present"
+        },
+        {
+          "item": "e-za-der-sta-ray-yam",
+          "role": "present"
+        },
+        {
+          "item": "e-la-kaar-wrus-ta-ba-dar-ta-zang-wu-wa-ham",
+          "role": "present"
+        },
+        {
+          "item": "e-za-lag-da-ma-ghwaa-ram",
+          "role": "present"
+        },
+        {
+          "item": "e-maa-khaam-dey-wee-nam",
+          "role": "present"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-quiz-1",
+      "title": "Daily Routine quiz",
+      "kind": "practice",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-lam-baa",
+          "role": "introduce"
+        },
+        {
+          "item": "e-ghaa-khu-na-meen-dzal",
+          "role": "introduce"
+        },
+        {
+          "item": "e-jaa-me-a-ghos-tal",
+          "role": "introduce"
+        },
+        {
+          "item": "e-dars-wa-yal",
+          "role": "introduce"
+        },
+        {
+          "item": "e-war-zish",
+          "role": "introduce"
+        },
+        {
+          "item": "e-pakh-lay-ka-wal",
+          "role": "introduce"
+        },
+        {
+          "item": "e-paa-ka-wal",
+          "role": "introduce"
+        },
+        {
+          "item": "e-aa-raam-ka-wal",
+          "role": "introduce"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-quiz-2",
+      "title": "Daily Routine quiz",
+      "kind": "practice",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-da-ma",
+          "role": "introduce"
+        },
+        {
+          "item": "e-sta-ray",
+          "role": "introduce"
+        },
+        {
+          "item": "e-mas-roof",
+          "role": "introduce"
+        },
+        {
+          "item": "e-waz-gaar-wakht",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-ham-daa-os-raa-paa-tse-dam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-kha-wee-da-shwey",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-tay-yaa-re-gam",
+          "role": "introduce"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-quiz-3",
+      "title": "Daily Routine quiz",
+      "kind": "practice",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-za-kaar-ta-dzam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-maa-ham-daa-os-kaar-kha-laas-kar",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-jim-ta-dzam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-lam-baa-ka-wam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-gaiz-ma-ray-jo-ra-wam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-nan-za-der-mas-roof-yam",
+          "role": "introduce"
+        }
+      ]
+    },
+    {
+      "id": "l-c11-quiz-4",
+      "title": "Daily Routine quiz",
+      "kind": "practice",
+      "categoryNumber": 11,
+      "items": [
+        {
+          "item": "e-nan-dey-tsa-plaan-day",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-wee-da-ke-gam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-der-sta-ray-yam",
+          "role": "introduce"
+        },
+        {
+          "item": "e-la-kaar-wrus-ta-ba-dar-ta-zang-wu-wa-ham",
+          "role": "introduce"
+        },
+        {
+          "item": "e-za-lag-da-ma-ghwaa-ram",
+          "role": "introduce"
+        },
+        {
+          "item": "e-maa-khaam-dey-wee-nam",
           "role": "introduce"
         }
       ]
