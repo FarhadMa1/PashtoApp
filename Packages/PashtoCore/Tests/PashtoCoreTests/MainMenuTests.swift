@@ -79,10 +79,10 @@ struct MainMenuTests {
         )
         #expect(fresh.categories.map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-13", "u-cat-14", "u-cat-18",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
         ])
-        #expect(fresh.categories.map(\.practiceCompleted) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-        #expect(fresh.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 1, 3, 0])
+        #expect(fresh.categories.map(\.practiceCompleted) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+        #expect(fresh.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
         #expect(fresh.categories.map(\.label) == [
             "Greetings & Goodbyes",
             "Basic Responses & Expressions",
@@ -94,13 +94,14 @@ struct MainMenuTests {
             "Common Questions",
             "Food & Drinks",
             "Common Verbs",
+            "Daily Routine",
             "Shopping & Money",
             "Transportation & Directions",
             "Work & Education",
         ])
         #expect(fresh.categories.map(\.colorFamily) == [
             "saffron", "lapis", "teal", "cocoa", "rose", "sky", "olive", "magenta",
-            "orange", "jade", "slate", "violet", "lapis",
+            "orange", "jade", "olive", "slate", "violet", "lapis",
         ])
         #expect(fresh.continueTarget?.lessonID == lessonID("l-c1-learn-1"))
         #expect(fresh.continueTarget?.unitLabel == "Greetings & Goodbyes")
@@ -115,8 +116,8 @@ struct MainMenuTests {
             finishedLessonIDs: finished,
             listedLessons: listed
         )
-        #expect(menu.categories.map(\.practiceCompleted) == [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0])
-        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 1, 3, 0])
+        #expect(menu.categories.map(\.practiceCompleted) == [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
         #expect(menu.categories[0].fraction == 0.2)
         #expect(menu.categories[0].isComplete == false)
         #expect(menu.categories[1].fraction == 0)

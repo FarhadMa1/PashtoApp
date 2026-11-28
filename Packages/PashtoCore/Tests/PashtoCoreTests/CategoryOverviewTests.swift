@@ -222,11 +222,12 @@ struct CategoryOverviewTests {
         #expect(sections.flatMap(\.categories).map(\.id) == menu.categories.map(\.id))
         let level2 = sections[1].categories
         #expect(level2.map(\.title) == [
+            "Daily Routine",
             "Shopping & Money",
             "Transportation & Directions",
             "Work & Education",
         ])
-        #expect(level2.map(\.id.rawValue) == ["u-cat-13", "u-cat-14", "u-cat-18"])
+        #expect(level2.map(\.id.rawValue) == ["u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18"])
         #expect(sections[0].categories.map(\.level) == Array(repeating: 1, count: 10))
         let food = try #require(menu.categories.first { $0.categoryNumber == 9 })
         #expect(food.overview.subtitle == "Order, eat and drink")

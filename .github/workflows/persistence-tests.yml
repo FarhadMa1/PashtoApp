@@ -1,17 +1,12 @@
 name: SwiftData tests
 
 # Linux cannot build SwiftData. This job is the macOS check for that package.
-# It stays off the Linux workflow so a core-only change still runs there,
-# and so this runner is not started for unrelated files.
+# It stays off the Linux workflow so a core-only change still runs there.
+# Pull requests always run it. Pushes to main stay limited to this package.
 # It does not install XcodeGen.
 on:
+  workflow_dispatch:
   pull_request:
-    paths:
-      - "Packages/PashtoPersistence/**"
-      - "Packages/PashtoPersistence/Package.swift"
-      - "Packages/PashtoCore/Sources/**"
-      - "Packages/PashtoCore/Package.swift"
-      - ".github/workflows/persistence-tests.yml"
   push:
     branches:
       - main
