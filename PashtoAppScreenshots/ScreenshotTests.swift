@@ -427,8 +427,9 @@ final class ScreenshotTests: XCTestCase {
 
     /// The Daily Routine word list, the same kind of shot as the Travel list.
     private func captureDailyRoutineLearn(_ app: XCUIApplication, variant: String, basics: XCUIElement) {
-        tap("u-cat-11", in: app)
-        tap("l-c11-learn-1", in: app)
+        // The XL home list ignores a window swipe, so scroll the list itself.
+        openInList("u-cat-11", in: app)
+        openInList("l-c11-learn-1", in: app)
         XCTAssertTrue(
             app.buttons["Practice lesson"].waitForExistence(timeout: 15),
             "Daily Routine learn list did not open. buttons: \(buttonDump(app))"
