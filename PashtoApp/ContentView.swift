@@ -2380,7 +2380,7 @@ private struct CategoryOverviewBesideLayout: Layout {
     }
 }
 
-/// Title uses the full width. Status and chevron share the line under the count.
+/// Title and count use the full width. The chevron sits on the status line, so a long title cannot run under it.
 private struct CategoryOverviewStackedLayout: Layout {
     private let textSpacing: CGFloat = 2
     private let statusGap: CGFloat = 4
@@ -2405,14 +2405,14 @@ private struct CategoryOverviewStackedLayout: Layout {
         let countY = bounds.minY + title.height + textSpacing
         subviews[1].place(at: CGPoint(x: bounds.minX, y: countY), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: count.height))
         let statusY = countY + count.height + statusGap
+        let rowHeight = max(status.height, chevron.height)
         subviews[2].place(
-            at: CGPoint(x: bounds.minX, y: statusY),
+            at: CGPoint(x: bounds.minX, y: statusY + (rowHeight - status.height) / 2),
             anchor: .topLeading,
-            proposal: ProposedViewSize(width: status.width, height: status.height)
+            proposal: ProposedViewSize(width: max(0, bounds.width - chevron.width - chevronGap), height: status.height)
         )
-        let chevronY = bounds.minY + (bounds.height - chevron.height) / 2
         subviews[3].place(
-            at: CGPoint(x: bounds.maxX - chevron.width, y: chevronY),
+            at: CGPoint(x: bounds.maxX - chevron.width, y: statusY + (rowHeight - chevron.height) / 2),
             anchor: .topLeading,
             proposal: ProposedViewSize(width: chevron.width, height: chevron.height)
         )
