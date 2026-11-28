@@ -1903,13 +1903,6 @@ struct CategoryOverviewPalette: Equatable {
     }
 }
 
-private struct CategoryOverviewIdealWidth: PreferenceKey {
-    static let defaultValue: CGFloat = .greatestFiniteMagnitude
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
-        value = nextValue()
-    }
-}
-
 /// Screenshot capture of the category page, with every status on one screen.
 struct CategoryOverviewScreenshotScreen: View {
     @Environment(\.colorScheme) private var colorScheme
@@ -2043,6 +2036,8 @@ private struct CategoryOverviewSectionBlock: View {
     var identifiable: Bool
     var onOpen: (LessonID) -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             Text(verbatim: shownHeading)
@@ -2057,7 +2052,7 @@ private struct CategoryOverviewSectionBlock: View {
                         Rectangle()
                             .fill(palette.divider)
                             .frame(height: 0.5)
-                            .padding(.leading, 60)
+                            .padding(.leading, dynamicTypeSize.isAccessibilitySize ? 14 : 60)
                             .accessibilityHidden(true)
                     }
                     CategoryOverviewLessonRow(
@@ -2101,26 +2096,26 @@ private struct CategoryOverviewLessonRow: View {
     var identifiable: Bool
     var onOpen: () -> Void
 
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .body) private var iconSide: CGFloat = 32
     @ScaledMetric(relativeTo: .body) private var glyph: CGFloat = 17
 
     var body: some View {
         Button(action: onOpen) {
-            HStack(alignment: .center, spacing: 10) {
-                Image(systemName: symbol)
-                    .font(.system(size: glyph, weight: .semibold))
-                    .foregroundStyle(iconHue)
-                    .frame(width: iconSide, height: iconSide)
-                    .background(iconFill)
-                    .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .accessibilityHidden(true)
-                CategoryOverviewRowText(row: row, palette: palette)
-                Image(systemName: "chevron.forward")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(palette.secondary)
-                    .accessibilityHidden(true)
+            Group {
+                if dynamicTypeSize.isAccessibilitySize {
+                    VStack(alignment: .leading, spacing: 8) {
+                        iconMark(side: 36, glyph: 18)
+                        rowMain
+                    }
+                } else {
+                    HStack(alignment: .center, spacing: 10) {
+                        iconMark(side: iconSide, glyph: glyph)
+                        rowMain
+                    }
+                }
             }
-            .padding(.horizontal, 14)
+            .padding(.horizontal, dynamicTypeSize.isAccessibilitySize ? 10 : 14)
             .padding(.vertical, 12)
             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
             .contentShape(Rectangle())
@@ -2130,6 +2125,25 @@ private struct CategoryOverviewLessonRow: View {
         .accessibilityLabel(Text(verbatim: "\(row.title), \(row.countLabel), \(row.status.title)"))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(identifiable ? row.id.rawValue : "")
+    }
+
+    /// Status stays beside the title when that column still has room for its
+    /// longest word. It drops under the count only when the line is too narrow.
+    private var rowMain: some View {
+        ViewThatFits(in: .horizontal) {
+            CategoryOverviewBesideRow(row: row, palette: palette)
+            CategoryOverviewStackedRow(row: row, palette: palette)
+        }
+    }
+
+    private func iconMark(side: CGFloat, glyph: CGFloat) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: glyph, weight: .semibold))
+            .foregroundStyle(iconHue)
+            .frame(width: side, height: side)
+            .background(iconFill)
+            .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
+            .accessibilityHidden(true)
     }
 
     private var symbol: String {
@@ -2144,60 +2158,279 @@ private struct CategoryOverviewLessonRow: View {
     }
 }
 
-/// Status sits on the right when the line fits, and under the count when it does not.
-/// The choice is the width, never the lesson name.
-private struct CategoryOverviewRowText: View {
+/// Title, count, status, and chevron. Status sits immediately before the chevron.
+private struct CategoryOverviewBesideRow: View {
     var row: CategoryOverview.Row
     var palette: CategoryOverviewPalette
-    @State private var ideal: CGFloat = .greatestFiniteMagnitude
 
     var body: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(alignment: .center, spacing: 0) {
-                labels(wrap: false)
-                Spacer(minLength: 12)
-                CategoryOverviewStatus(status: row.status, palette: palette)
-                    .fixedSize(horizontal: true, vertical: true)
-            }
-            .frame(minWidth: ideal)
-            VStack(alignment: .leading, spacing: 2) {
-                labels(wrap: true)
-                CategoryOverviewStatus(status: row.status, palette: palette)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            HStack(spacing: 12) {
-                labels(wrap: false)
-                CategoryOverviewStatus(status: row.status, palette: palette)
-            }
-            .fixedSize(horizontal: true, vertical: true)
-            .hidden()
-            .overlay {
-                GeometryReader { proxy in
-                    Color.clear.preference(key: CategoryOverviewIdealWidth.self, value: proxy.size.width)
-                }
-            }
-        }
-        .onPreferenceChange(CategoryOverviewIdealWidth.self) { width in
-            guard width > 1, abs(width - ideal) > 0.5 else { return }
-            ideal = width
+        CategoryOverviewBesideLayout {
+            titleWords
+            countWords
+            CategoryOverviewStatus(status: row.status, palette: palette)
+            chevron
         }
     }
 
-    @ViewBuilder
-    private func labels(wrap: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Text(verbatim: row.title)
-                .font(.body.weight(.medium))
-                .foregroundStyle(palette.text)
-                .fixedSize(horizontal: !wrap, vertical: true)
-            Text(verbatim: row.countLabel)
-                .font(.subheadline)
+    private var titleWords: some View {
+        CategoryOverviewWords(
+            text: row.title,
+            font: .body.weight(.medium),
+            color: palette.text,
+            role: .title
+        )
+    }
+
+    private var countWords: some View {
+        CategoryOverviewWords(
+            text: row.countLabel,
+            font: .subheadline,
+            color: palette.secondary,
+            role: .count
+        )
+    }
+
+    private var chevron: some View {
+        Image(systemName: "chevron.forward")
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(palette.secondary)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Same pieces, with the status under the count when the line cannot hold it.
+private struct CategoryOverviewStackedRow: View {
+    var row: CategoryOverview.Row
+    var palette: CategoryOverviewPalette
+
+    var body: some View {
+        CategoryOverviewStackedLayout {
+            CategoryOverviewWords(
+                text: row.title,
+                font: .body.weight(.medium),
+                color: palette.text,
+                role: .title
+            )
+            CategoryOverviewWords(
+                text: row.countLabel,
+                font: .subheadline,
+                color: palette.secondary,
+                role: .count
+            )
+            CategoryOverviewStatus(status: row.status, palette: palette)
+            Image(systemName: "chevron.forward")
+                .font(.footnote.weight(.semibold))
                 .foregroundStyle(palette.secondary)
-                .fixedSize(horizontal: !wrap, vertical: true)
+                .accessibilityHidden(true)
         }
+    }
+}
+
+/// One word per text, so a line breaks only at a space.
+private struct CategoryOverviewWords: View {
+    enum Role {
+        case title
+        case count
+    }
+
+    var text: String
+    var font: Font
+    var color: Color
+    var role: Role
+
+    @ScaledMetric(relativeTo: .body) private var titleSpace: CGFloat = 4.2
+    @ScaledMetric(relativeTo: .subheadline) private var countSpace: CGFloat = 3.4
+    @ScaledMetric(relativeTo: .body) private var titleLine: CGFloat = 2
+    @ScaledMetric(relativeTo: .subheadline) private var countLine: CGFloat = 1
+
+    private var words: [String] {
+        text.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
+    }
+
+    var body: some View {
+        CategoryOverviewWordFlow(
+            spacing: role == .title ? titleSpace : countSpace,
+            lineSpacing: role == .title ? titleLine : countLine
+        ) {
+            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+                Text(verbatim: word)
+                    .font(font)
+                    .foregroundStyle(color)
+                    .fixedSize(horizontal: true, vertical: true)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: text))
+    }
+}
+
+private struct CategoryOverviewWordFlow: Layout {
+    var spacing: CGFloat
+    var lineSpacing: CGFloat
+
+    nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let lines = wrap(limit: proposal.width ?? .infinity, subviews: subviews)
+        let gaps = CGFloat(max(lines.count - 1, 0)) * lineSpacing
+        let height = lines.reduce(CGFloat(0)) { $0 + $1.height } + gaps
+        let content = lines.map(\.width).max() ?? 0
+        if let width = proposal.width, width.isFinite, width > 0, content <= width {
+            return CGSize(width: width, height: max(height, 1))
+        }
+        return CGSize(width: content, height: max(height, 1))
+    }
+
+    nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let lines = wrap(limit: bounds.width, subviews: subviews)
+        var y = bounds.minY
+        for (lineIndex, line) in lines.enumerated() {
+            var x = bounds.minX
+            for (offset, index) in line.indexes.enumerated() {
+                if offset > 0 { x += spacing }
+                let size = line.sizes[offset]
+                subviews[index].place(
+                    at: CGPoint(x: x, y: y),
+                    anchor: .topLeading,
+                    proposal: ProposedViewSize(width: size.width, height: size.height)
+                )
+                x += size.width
+            }
+            y += line.height
+            if lineIndex < lines.count - 1 { y += lineSpacing }
+        }
+    }
+
+    private nonisolated func wrap(limit: CGFloat, subviews: Subviews) -> [CategoryOverviewWordLine] {
+        var lines: [CategoryOverviewWordLine] = []
+        var current = CategoryOverviewWordLine()
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            let gap: CGFloat = current.indexes.isEmpty ? 0 : spacing
+            let next = current.width + gap + size.width
+            if !current.indexes.isEmpty, next > limit {
+                lines.append(current)
+                current = CategoryOverviewWordLine(indexes: [index], sizes: [size], width: size.width, height: size.height)
+            } else {
+                current.indexes.append(index)
+                current.sizes.append(size)
+                current.width = current.indexes.count == 1 ? size.width : next
+                current.height = max(current.height, size.height)
+            }
+        }
+        if !current.indexes.isEmpty || lines.isEmpty {
+            lines.append(current)
+        }
+        return lines
+    }
+}
+
+private struct CategoryOverviewWordLine {
+    var indexes: [Int] = []
+    var sizes: [CGSize] = []
+    var width: CGFloat = 0
+    var height: CGFloat = 0
+}
+
+/// Reports a width wider than the offer when the longest word and the status cannot share the line.
+private struct CategoryOverviewBesideLayout: Layout {
+    private let textSpacing: CGFloat = 2
+    private let statusGap: CGFloat = 12
+    private let chevronGap: CGFloat = 10
+
+    nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let pieces = measure(subviews)
+        let minWidth = pieces.longest + statusGap + pieces.trailing
+        if let width = proposal.width, width.isFinite, minWidth > width + 0.5 {
+            return CGSize(width: minWidth, height: pieces.textHeight(textWidth: pieces.longest, subviews: subviews, textSpacing: textSpacing))
+        }
+        let width = proposal.width ?? minWidth
+        let textWidth = max(pieces.longest, width - statusGap - pieces.trailing)
+        let height = max(
+            pieces.textHeight(textWidth: textWidth, subviews: subviews, textSpacing: textSpacing),
+            max(pieces.status.height, pieces.chevron.height)
+        )
+        return CGSize(width: proposal.width ?? (textWidth + statusGap + pieces.trailing), height: height)
+    }
+
+    nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let pieces = measure(subviews)
+        let textWidth = max(0, bounds.width - statusGap - pieces.trailing)
+        let title = subviews[0].sizeThatFits(ProposedViewSize(width: textWidth, height: nil))
+        let count = subviews[1].sizeThatFits(ProposedViewSize(width: textWidth, height: nil))
+        let textHeight = title.height + textSpacing + count.height
+        let block = max(textHeight, max(pieces.status.height, pieces.chevron.height))
+        let textY = bounds.minY + (block - textHeight) / 2
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: textY), anchor: .topLeading, proposal: ProposedViewSize(width: textWidth, height: title.height))
+        subviews[1].place(at: CGPoint(x: bounds.minX, y: textY + title.height + textSpacing), anchor: .topLeading, proposal: ProposedViewSize(width: textWidth, height: count.height))
+        let statusX = bounds.maxX - pieces.chevron.width - chevronGap - pieces.status.width
+        let statusY = bounds.minY + (block - pieces.status.height) / 2
+        let chevronY = bounds.minY + (block - pieces.chevron.height) / 2
+        subviews[2].place(at: CGPoint(x: statusX, y: statusY), anchor: .topLeading, proposal: ProposedViewSize(width: pieces.status.width, height: pieces.status.height))
+        subviews[3].place(at: CGPoint(x: bounds.maxX - pieces.chevron.width, y: chevronY), anchor: .topLeading, proposal: ProposedViewSize(width: pieces.chevron.width, height: pieces.chevron.height))
+    }
+
+    private nonisolated func measure(_ subviews: Subviews) -> CategoryOverviewRowMeasure {
+        let status = subviews[2].sizeThatFits(.unspecified)
+        let chevron = subviews[3].sizeThatFits(.unspecified)
+        let longest = max(
+            subviews[0].sizeThatFits(ProposedViewSize(width: 0, height: nil)).width,
+            subviews[1].sizeThatFits(ProposedViewSize(width: 0, height: nil)).width
+        )
+        return CategoryOverviewRowMeasure(longest: longest, status: status, chevron: chevron, chevronGap: chevronGap)
+    }
+}
+
+/// Title uses the full width. Status and chevron share the line under the count.
+private struct CategoryOverviewStackedLayout: Layout {
+    private let textSpacing: CGFloat = 2
+    private let statusGap: CGFloat = 4
+    private let chevronGap: CGFloat = 10
+
+    nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let width = proposal.width ?? 10_000
+        let title = subviews[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let count = subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil))
+        let status = subviews[2].sizeThatFits(.unspecified)
+        let chevron = subviews[3].sizeThatFits(.unspecified)
+        let height = title.height + textSpacing + count.height + statusGap + max(status.height, chevron.height)
+        return CGSize(width: proposal.width ?? max(title.width, count.width, status.width + chevronGap + chevron.width), height: height)
+    }
+
+    nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        let title = subviews[0].sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+        let count = subviews[1].sizeThatFits(ProposedViewSize(width: bounds.width, height: nil))
+        let status = subviews[2].sizeThatFits(.unspecified)
+        let chevron = subviews[3].sizeThatFits(.unspecified)
+        subviews[0].place(at: CGPoint(x: bounds.minX, y: bounds.minY), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: title.height))
+        let countY = bounds.minY + title.height + textSpacing
+        subviews[1].place(at: CGPoint(x: bounds.minX, y: countY), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: count.height))
+        let statusY = countY + count.height + statusGap
+        subviews[2].place(
+            at: CGPoint(x: bounds.minX, y: statusY),
+            anchor: .topLeading,
+            proposal: ProposedViewSize(width: status.width, height: status.height)
+        )
+        let chevronY = bounds.minY + (bounds.height - chevron.height) / 2
+        subviews[3].place(
+            at: CGPoint(x: bounds.maxX - chevron.width, y: chevronY),
+            anchor: .topLeading,
+            proposal: ProposedViewSize(width: chevron.width, height: chevron.height)
+        )
+    }
+}
+
+private struct CategoryOverviewRowMeasure {
+    var longest: CGFloat
+    var status: CGSize
+    var chevron: CGSize
+    var chevronGap: CGFloat
+
+    var trailing: CGFloat { status.width + chevronGap + chevron.width }
+
+    nonisolated func textHeight(textWidth: CGFloat, subviews: LayoutSubviews, textSpacing: CGFloat) -> CGFloat {
+        let title = subviews[0].sizeThatFits(ProposedViewSize(width: textWidth, height: nil))
+        let count = subviews[1].sizeThatFits(ProposedViewSize(width: textWidth, height: nil))
+        return title.height + textSpacing + count.height
     }
 }
 
@@ -2211,7 +2444,7 @@ private struct CategoryOverviewStatus: View {
             Text(verbatim: status.title)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(color)
-                .fixedSize(horizontal: false, vertical: true)
+                .fixedSize(horizontal: true, vertical: true)
         }
     }
 

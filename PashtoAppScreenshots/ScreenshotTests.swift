@@ -253,19 +253,38 @@ final class ScreenshotTests: XCTestCase {
             app.launchArguments = launchArguments(for: variant) + ["-PashtoScreenshotCategoryOverview"]
             XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
             app.launch()
+            let introducing = app.descendants(matching: .any)["l-basics-learn-1"]
             XCTAssertTrue(
-                app.staticTexts["Introducing Yourself"].waitForExistence(timeout: 20),
+                introducing.waitForExistence(timeout: 20),
                 "Category overview did not show Introducing Yourself"
             )
-            XCTAssertTrue(app.staticTexts["In progress"].exists)
+            XCTAssertTrue(introducing.label.contains("Introducing Yourself"))
+            XCTAssertTrue(introducing.label.contains("8 expressions"))
+            XCTAssertTrue(introducing.label.contains("In progress"))
             XCTAssertTrue(app.staticTexts["Not started"].exists)
             XCTAssertTrue(app.staticTexts["Completed"].exists)
             XCTAssertTrue(app.staticTexts["Needs review"].exists)
             XCTAssertTrue(app.staticTexts["1 of 3 quizzes completed"].exists)
-            XCTAssertTrue(app.staticTexts["8 expressions"].exists)
             XCTAssertTrue(app.staticTexts["Start speaking Pashto"].exists)
             XCTAssertTrue(app.staticTexts["The Basics"].exists)
             XCTAssertTrue(app.descendants(matching: .any)["category-back"].exists)
+            if variant == "xl" {
+                let scroll = app.scrollViews.firstMatch
+                XCTAssertTrue(scroll.waitForExistence(timeout: 5), "category list is missing")
+                for _ in 0..<16 {
+                    if fullyInside(introducing.frame, scroll.frame) { break }
+                    let frame = introducing.frame
+                    nudgeScroll(
+                        scroll,
+                        revealingLower: frame == .zero || frame.maxY > scroll.frame.maxY - 8,
+                        portion: 0.16
+                    )
+                }
+                XCTAssertTrue(
+                    fullyInside(introducing.frame, scroll.frame),
+                    "category row is not fully on screen, including its status. row \(introducing.frame) scroll \(scroll.frame)"
+                )
+            }
             shot("category-overview-\(variant)-\(slug)")
         }
     }
