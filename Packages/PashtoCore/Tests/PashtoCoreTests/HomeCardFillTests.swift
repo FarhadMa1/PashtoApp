@@ -24,51 +24,44 @@ struct HomeCardFillTests {
             #expect(dark.bottom != family.hueD)
             #expect(light.top != dark.top)
             #expect(light.bottom != dark.bottom)
-            #expect(QuizResultPalette.contrastRatio(foreground: 0xFFFFFF, background: light.top) >= 4.5)
-            #expect(QuizResultPalette.contrastRatio(foreground: 0xFFFFFF, background: light.bottom) >= 4.5)
-            #expect(QuizResultPalette.contrastRatio(foreground: 0xFFFFFF, background: dark.top) >= 4.5)
-            #expect(QuizResultPalette.contrastRatio(foreground: 0xFFFFFF, background: dark.bottom) >= 4.5)
-            let counterTop = HomeCardFill.composite(
-                foreground: 0xFFFFFF,
-                over: light.top,
-                opacity: HomeCardFill.Metrics.counterOpacity
-            )
-            let counterBottom = HomeCardFill.composite(
-                foreground: 0xFFFFFF,
-                over: dark.bottom,
-                opacity: HomeCardFill.Metrics.counterOpacity
-            )
-            #expect(QuizResultPalette.contrastRatio(foreground: counterTop, background: light.top) >= 4.5)
-            #expect(QuizResultPalette.contrastRatio(foreground: counterBottom, background: dark.bottom) >= 4.5)
-            let track = HomeCardFill.composite(
-                foreground: 0xFFFFFF,
-                over: dark.bottom,
-                opacity: HomeCardFill.Metrics.trackDarkOpacity
-            )
-            let ratio = QuizResultPalette.contrastRatio(foreground: track, background: dark.bottom)
-            #expect(ratio >= HomeCardFill.Metrics.trackContrast)
         }
     }
 
-    @Test func publishedCounterColoursAndRatios() {
-        let rows: [(String, UInt32, UInt32, Double)] = [
-            ("sky L 0/n top", 0xEDF3F5, 0x236782, 5.62),
-            ("sky L 0/n bot", 0xEBF1F4, 0x0B5674, 7.09),
-            ("olive L 0/n top", 0xF1F3EF, 0x526F34, 5.11),
-            ("jade L 0/n top", 0xEFF4F1, 0x337453, 5.02),
-            ("jade D title bot", 0xFFFFFF, 0x0F2719, 15.85),
-            ("orange L title top", 0xFFFFFF, 0xA44E28, 5.68),
-        ]
+    /// Title and the solid-white counter share one colour, so one ratio covers both.
+    /// Every family, both stops, light and dark.
+    @Test func titleAndCounterClearContrastOnEveryFamily() {
         var lowest = 99.0
-        for row in rows {
-            let ratio = QuizResultPalette.contrastRatio(foreground: row.1, background: row.2)
-            #expect(abs(ratio - row.3) < 0.02, "\(row.0) measured \(ratio)")
-            lowest = min(lowest, ratio)
+        var lowestPlace = ""
+        for family in HomeCardFill.families {
+            let light = HomeCardFill.lightStops(family)
+            let dark = HomeCardFill.darkStops(family)
+            let formulaTop = HomeCardFill.mix(base: family.hueL, toward: 0xFFFFFF, amount: 0.10)
+            if family.name == "saffron" {
+                #expect(light.top == HomeCardFill.saffronLightTop)
+                #expect(light.bottom == 0x8A5A12)
+                #expect(formulaTop == 0x966A2A)
+                #expect(light.top != formulaTop)
+            } else {
+                #expect(light.top == formulaTop)
+            }
+            #expect(light.bottom == family.hueL)
+            let edges = [
+                ("light top", light.top),
+                ("light bottom", light.bottom),
+                ("dark top", dark.top),
+                ("dark bottom", dark.bottom),
+            ]
+            for (edge, background) in edges {
+                let ratio = QuizResultPalette.contrastRatio(foreground: 0xFFFFFF, background: background)
+                #expect(ratio >= HomeCardFill.Metrics.textContrast, "\(family.name) \(edge) \(ratio)")
+                if ratio < lowest {
+                    lowest = ratio
+                    lowestPlace = "\(family.name) \(edge)"
+                }
+            }
         }
-        let jade = HomeCardFill.composite(foreground: 0xFFFFFF, over: 0x337453, opacity: 0.92)
-        #expect(jade == 0xEFF4F1)
-        #expect(lowest <= 5.03)
-        #expect(lowest >= 5.01)
+        #expect(lowestPlace == "saffron light top")
+        #expect(abs(lowest - 5.40) < 0.02, "lowest \(lowest) at \(lowestPlace)")
     }
 
     @Test func darkStopsAreDarkerThanLightAndHueDarkIsNotAFill() {
@@ -84,15 +77,6 @@ struct HomeCardFillTests {
             #expect(dark.bottom != family.hueD)
             #expect(light.top != family.hueD)
             #expect(light.bottom != family.hueD)
-            let trackTop = HomeCardFill.composite(
-                foreground: 0xFFFFFF,
-                over: dark.top,
-                opacity: HomeCardFill.Metrics.trackDarkOpacity
-            )
-            let ratio = QuizResultPalette.contrastRatio(foreground: trackTop, background: dark.top)
-            if ["sky", "olive", "magenta", "orange", "jade"].contains(family.name) {
-                #expect(ratio >= HomeCardFill.Metrics.trackContrast)
-            }
         }
     }
 

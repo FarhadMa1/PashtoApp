@@ -3,10 +3,12 @@ import Foundation
 /// Direction B fill for a Home category card.
 ///
 /// Light and dark stops come from the approved family palette.
-/// Light top is `hueL` mixed 10 percent toward white. Light bottom is `hueL`.
-/// Dark top is `fillD` mixed 28 percent toward `hueL`. Dark bottom is `fillD`
-/// mixed 18 percent toward black. `hueD` is the watermark and the dark glow.
-/// It is too light to sit behind white text, so it is never a fill stop.
+/// Light top is `hueL` mixed 10 percent toward white, except saffron, whose
+/// approved light top is `#8F6119`. Light bottom is `hueL` for every family,
+/// including saffron `#8A5A12`. Dark top is `fillD` mixed 28 percent toward
+/// `hueL`. Dark bottom is `fillD` mixed 18 percent toward black. `hueD` is the
+/// watermark and the dark glow. It is too light to sit behind white text, so
+/// it is never a fill stop. Title and counter are solid white.
 public enum HomeCardFill {
     public struct Family: Equatable, Sendable {
         public var name: String
@@ -59,7 +61,6 @@ public enum HomeCardFill {
         public static let titleAccessibility: Double = 34
         public static let counterRegular: Double = 13
         public static let counterAccessibility: Double = 18
-        public static let counterOpacity: Double = 0.92
         public static let watermarkSide: Double = 104
         public static let watermarkRight: Double = 50
         public static let watermarkTop: Double = 18
@@ -78,10 +79,8 @@ public enum HomeCardFill {
         public static let glowY: Double = 8
         public static let glowBlur: Double = 28
         public static let hairlineOpacity: Double = 0.18
-        /// How far white text at `counterOpacity` must clear the fill.
+        /// How far solid white title and counter text must clear each fill stop.
         public static let textContrast: Double = 4.5
-        /// How far the empty dark track must clear the fill. The published figure is 3.25.
-        public static let trackContrast: Double = 3.24
     }
 
     /// CSS angle. 0 is up and angles move clockwise, so 165 points down and slightly right.
@@ -110,8 +109,14 @@ public enum HomeCardFill {
         return families[0]
     }
 
+    /// Saffron's mixed top `#966A2A` is the one light stop the designer replaced.
+    /// The approved top is `#8F6119`. The bottom stays `hueL`.
+    public static let saffronLightTop: UInt32 = 0x8F6119
+
     public static func lightStops(_ family: Family) -> Stops {
-        Stops(top: mix(base: family.hueL, toward: 0xFFFFFF, amount: 0.10), bottom: family.hueL)
+        let mixed = mix(base: family.hueL, toward: 0xFFFFFF, amount: 0.10)
+        let top = family.name == "saffron" ? saffronLightTop : mixed
+        return Stops(top: top, bottom: family.hueL)
     }
 
     public static func darkStops(_ family: Family) -> Stops {

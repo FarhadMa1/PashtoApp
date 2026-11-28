@@ -265,6 +265,19 @@ final class ScreenshotTests: XCTestCase {
             }
             settle(0.6)
             shot("home-cards-b-\(token)-\(variant)")
+            if variant == "xl" {
+                let transport = app.descendants(matching: .any)["u-cat-14"]
+                scrollHomeCardTowardTop(transport, in: app, attempts: 40)
+                XCTAssertTrue(transport.waitForExistence(timeout: 5), "Transportation card is missing")
+                XCTAssertTrue(transport.label.hasPrefix("Transportation & Directions, "))
+                XCTAssertTrue(transport.label.hasSuffix(" quizzes completed"))
+                let frame = transport.frame
+                XCTAssertGreaterThan(frame.width, 100)
+                XCTAssertGreaterThanOrEqual(frame.minX, -1)
+                XCTAssertLessThanOrEqual(frame.maxX, app.frame.width + 1)
+                settle(0.4)
+                shot("home-cards-b-\(token)-xl-transport")
+            }
             if variant == "light" {
                 revealDailyRoutineOnHome(in: app)
             }
@@ -282,10 +295,10 @@ final class ScreenshotTests: XCTestCase {
 
     /// Moves a home card up until its top sits under the status bar.
     /// Accessibility size lets the Pashto header scroll away.
-    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication) {
+    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication, attempts: Int = 14) {
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing")
-        for _ in 0..<14 {
+        for _ in 0..<attempts {
             let frame = row.frame
             if frame.height > 1, frame.minY > 72, frame.minY < app.frame.height * 0.28 {
                 return

@@ -2552,7 +2552,7 @@ private struct HomeCategoryCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             Text(verbatim: HomeCardFill.counter(completed: completed, total: total))
                 .font(.system(size: counterSize, weight: .semibold).monospacedDigit())
-                .foregroundStyle(Color.white.opacity(HomeCardFill.Metrics.counterOpacity))
+                .foregroundStyle(Color.white)
                 .fixedSize(horizontal: true, vertical: true)
                 .accessibilityHidden(true)
         }
