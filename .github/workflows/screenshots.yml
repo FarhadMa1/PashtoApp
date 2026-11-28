@@ -40,7 +40,13 @@ jobs:
 
       - name: Generate the Xcode project
         run: |
-          brew install xcodegen
+          # The macOS image ships a newer XcodeGen. Install 2.46.0, which
+          # generated the committed project, and put that binary first on PATH.
+          curl -fsSL -o "${RUNNER_TEMP}/xcodegen.zip" \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.46.0/xcodegen.zip
+          unzip -q "${RUNNER_TEMP}/xcodegen.zip" -d "${RUNNER_TEMP}"
+          chmod +x "${RUNNER_TEMP}/xcodegen/bin/xcodegen"
+          export PATH="${RUNNER_TEMP}/xcodegen/bin:${PATH}"
           version="$(xcodegen --version)"
           if [ "$version" != "Version: 2.46.0" ]; then
             echo "::error::Expected XcodeGen 2.46.0, found ${version}. The committed project was generated with that version."

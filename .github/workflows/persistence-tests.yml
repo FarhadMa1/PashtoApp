@@ -3,6 +3,7 @@ name: SwiftData tests
 # Linux cannot build SwiftData. This job is the macOS check for that package.
 # It stays off the Linux workflow so a core-only change still runs there,
 # and so this runner is not started for unrelated files.
+# It does not install XcodeGen.
 on:
   pull_request:
     paths:
