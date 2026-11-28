@@ -5,6 +5,7 @@ name: SwiftData tests
 # and so this runner is not started for unrelated files.
 # It does not install XcodeGen.
 on:
+  workflow_dispatch:
   pull_request:
     paths:
       - "Packages/PashtoPersistence/**"
