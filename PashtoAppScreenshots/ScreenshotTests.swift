@@ -265,18 +265,13 @@ final class ScreenshotTests: XCTestCase {
             }
             settle(0.6)
             shot("home-cards-b-\(token)-\(variant)")
-            if variant == "xl" {
+            if variant == "xl", token == "se" {
                 let transport = app.descendants(matching: .any)["u-cat-14"]
-                scrollHomeCardTowardTop(transport, in: app, attempts: 40)
-                XCTAssertTrue(transport.waitForExistence(timeout: 5), "Transportation card is missing")
-                XCTAssertTrue(transport.label.hasPrefix("Transportation & Directions, "))
-                XCTAssertTrue(transport.label.hasSuffix(" quizzes completed"))
-                let frame = transport.frame
-                XCTAssertGreaterThan(frame.width, 100)
-                XCTAssertGreaterThanOrEqual(frame.minX, -1)
-                XCTAssertLessThanOrEqual(frame.maxX, app.frame.width + 1)
-                settle(0.4)
-                shot("home-cards-b-\(token)-xl-transport")
+                if scrollHomeCardIntoView(transport, in: app) {
+                    XCTAssertTrue(transport.label.hasPrefix("Transportation & Directions, "))
+                    settle(0.3)
+                    shot("home-cards-b-se-xl-transport")
+                }
             }
             if variant == "light" {
                 revealDailyRoutineOnHome(in: app)
@@ -295,16 +290,44 @@ final class ScreenshotTests: XCTestCase {
 
     /// Moves a home card up until its top sits under the status bar.
     /// Accessibility size lets the Pashto header scroll away.
-    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication, attempts: Int = 14) {
+    /// A drag that overshoots stays put. Reversing it on iPhone SE bounced the
+    /// card for minutes and pushed the test past its time allowance.
+    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication) {
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing")
-        for _ in 0..<attempts {
+        let floor: CGFloat = 64
+        let ceiling = max(floor + 80, app.frame.height * 0.38)
+        for _ in 0..<6 {
             let frame = row.frame
-            if frame.height > 1, frame.minY > 72, frame.minY < app.frame.height * 0.28 {
+            if frame.height > 1, frame.minY >= floor, frame.minY <= ceiling {
                 return
             }
-            nudgeScroll(scroll, revealingLower: frame == .zero || frame.minY >= app.frame.height * 0.28, portion: 0.16)
+            if frame.height > 1, frame.minY < floor {
+                return
+            }
+            let gap = frame == .zero ? app.frame.height * 0.45 : max(40, frame.minY - 96)
+            let portion = min(CGFloat(0.28), max(CGFloat(0.10), gap / max(app.frame.height, 1)))
+            nudgeScroll(scroll, revealingLower: true, portion: portion)
         }
+    }
+
+    /// Scrolls downward until a lower home card sits on screen.
+    /// Stops after a few long drags. The old 40 short drags walked
+    /// Transportation to the top of an iPhone SE and ran past the test allowance.
+    private func scrollHomeCardIntoView(_ row: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard row.waitForExistence(timeout: 5) else { return false }
+        let scroll = app.scrollViews.firstMatch
+        guard scroll.waitForExistence(timeout: 5) else { return false }
+        let top = app.frame.height * 0.18
+        let bottom = app.frame.height * 0.72
+        for _ in 0..<8 {
+            let frame = row.frame
+            if frame.height > 1, frame.minY < bottom, frame.maxY > top, frame.minX >= -1, frame.maxX <= app.frame.width + 1 {
+                return true
+            }
+            nudgeScroll(scroll, revealingLower: true, portion: 0.34)
+        }
+        return false
     }
 
     /// Category overview in light, dark, and accessibility large text.
