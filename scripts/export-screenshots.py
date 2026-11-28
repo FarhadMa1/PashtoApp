@@ -47,6 +47,12 @@ EXTRA = [
     "notes-plain-xl.png",
     "chi-shay-light.png",
     "food-drinks-learn-light.png",
+    "category-overview-light-iphone-se.png",
+    "category-overview-dark-iphone-se.png",
+    "category-overview-xl-iphone-se.png",
+    "category-overview-light-iphone-pro-max.png",
+    "category-overview-dark-iphone-pro-max.png",
+    "category-overview-xl-iphone-pro-max.png",
 ]
 EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
