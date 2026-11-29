@@ -178,7 +178,7 @@ struct ContentView: View {
                         closeStudy()
                     }
                 },
-                backTitle: learnList != nil ? "Pashto" : lessonBackTitle
+                backTitle: lessonBackTitle
             )
             } else if let learnList {
             LearnListScreen(
@@ -570,7 +570,8 @@ struct ContentView: View {
         return ContinueTitle.line(category: label, lessonTitle: lessonTitle, countLabel: count)
     }
 
-    /// Closing a lesson on Learn returns to Learn. Home and Practice stay Pashto.
+    /// Learn, including flashcards opened from a Learn word list, says Learn.
+    /// Home and Practice stay Pashto, because those screens return there.
     private var lessonBackTitle: String {
         tab == .learn ? "Learn" : "Pashto"
     }

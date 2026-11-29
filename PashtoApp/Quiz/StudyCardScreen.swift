@@ -1146,9 +1146,9 @@ struct LearnListScreen: View {
                         saved: saved,
                         accent: CategoryOverviewPalette.resolve(colorScheme).accent
                     ) {
-                        savedRaw = SavedItemStore.encode(
-                            SavedItemStore.toggleAndSave(row.itemID, defaults: .standard)
-                        )
+                        if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
+                            savedRaw = SavedItemStore.encode(next)
+                        }
                     }
                 }
             }

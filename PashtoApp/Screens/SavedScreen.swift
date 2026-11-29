@@ -350,7 +350,9 @@ struct SavedScreen: View {
 
     private func toggle(_ id: ItemID) {
         if previewIDs == nil {
-            stored = SavedItemStore.toggleAndSave(id, defaults: .standard)
+            if let next = SavedItemStore.toggleAndSave(id, defaults: .standard) {
+                stored = next
+            }
         } else {
             stored = SavedItemStore.toggle(id, in: stored)
         }

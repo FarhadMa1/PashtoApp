@@ -24,13 +24,32 @@ struct SavedLibraryTests {
         #expect(once == [hello])
         #expect(SavedItemStore.load(from: defaults) == [hello])
 
-        let both = SavedItemStore.toggleAndSave(mother, defaults: defaults)
+        let both = try #require(SavedItemStore.toggleAndSave(mother, defaults: defaults))
         #expect(both == [hello, mother])
         #expect(SavedItemStore.decode(SavedItemStore.encode(both)) == both)
 
         let withoutHello = SavedItemStore.toggleAndSave(hello, defaults: defaults)
         #expect(withoutHello == [mother])
         #expect(SavedItemStore.load(from: defaults) == [mother])
+    }
+
+    @Test func aSaveAfterAnInvalidStoredValueLeavesTheRawValueIntact() throws {
+        let suite = "pashto.saved.invalid.\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+
+        let raw = "{not a saved set"
+        defaults.set(raw, forKey: SavedItemStore.key)
+        let hello = try item("e-salam")
+
+        #expect(SavedItemStore.load(from: defaults).isEmpty)
+        #expect(defaults.string(forKey: SavedItemStore.key) == raw)
+
+        let saved = SavedItemStore.toggleAndSave(hello, defaults: defaults)
+        #expect(saved == nil)
+        #expect(defaults.string(forKey: SavedItemStore.key) == raw)
+        #expect(SavedItemStore.load(from: defaults).isEmpty)
+        #expect(defaults.string(forKey: SavedItemStore.key) == raw)
     }
 
     @Test func anIdMissingFromContentStaysStoredAndIsNotShown() throws {
@@ -51,7 +70,7 @@ struct SavedLibraryTests {
         #expect(SavedLibrary.count(stored: loaded, in: bundle) == 1)
         #expect(SavedItemStore.load(from: defaults) == stored)
 
-        let stillThere = SavedItemStore.toggleAndSave(hello, defaults: defaults)
+        let stillThere = try #require(SavedItemStore.toggleAndSave(hello, defaults: defaults))
         #expect(stillThere == [unknown])
         #expect(SavedLibrary.entries(stored: stillThere, in: bundle).isEmpty)
         #expect(SavedItemStore.load(from: defaults) == [unknown])

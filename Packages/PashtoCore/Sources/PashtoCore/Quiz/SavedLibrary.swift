@@ -162,8 +162,15 @@ public enum SavedItemStore {
     public static let key = "saved.itemIDs"
 
     public static func load(from defaults: UserDefaults) -> Set<ItemID> {
-        guard let raw = defaults.string(forKey: key) else { return [] }
-        return decode(raw)
+        switch read(from: defaults) {
+        case .missing:
+            return []
+        case .decoded(let ids):
+            return ids
+        case .invalid:
+            logUnreadable()
+            return []
+        }
     }
 
     public static func save(_ ids: Set<ItemID>, to defaults: UserDefaults) {
@@ -182,10 +189,54 @@ public enum SavedItemStore {
 
     /// Loads the stored set, toggles one id, and writes every id back.
     /// Ids missing from content stay stored.
-    public static func toggleAndSave(_ id: ItemID, defaults: UserDefaults) -> Set<ItemID> {
-        let next = toggle(id, in: load(from: defaults))
-        save(next, to: defaults)
-        return next
+    ///
+    /// A value that cannot be decoded is left byte for byte. The in-memory
+    /// set stays empty, and this returns nil so the caller does not write.
+    public static func toggleAndSave(_ id: ItemID, defaults: UserDefaults) -> Set<ItemID>? {
+        switch read(from: defaults) {
+        case .invalid:
+            logUnreadable()
+            return nil
+        case .missing:
+            let next = toggle(id, in: [])
+            save(next, to: defaults)
+            return next
+        case .decoded(let ids):
+            let next = toggle(id, in: ids)
+            save(next, to: defaults)
+            return next
+        }
+    }
+
+    /// Missing is an empty set. A present value that is not a JSON array of
+    /// strings is invalid and must not be replaced.
+    private enum StoredRead {
+        case missing
+        case decoded(Set<ItemID>)
+        case invalid
+    }
+
+    private static func read(from defaults: UserDefaults) -> StoredRead {
+        guard defaults.object(forKey: key) != nil else { return .missing }
+        guard let raw = defaults.string(forKey: key), let ids = decodeIfValid(raw) else {
+            return .invalid
+        }
+        return .decoded(ids)
+    }
+
+    private static func decodeIfValid(_ raw: String) -> Set<ItemID>? {
+        guard
+            let data = raw.data(using: .utf8),
+            let list = try? JSONDecoder().decode([String].self, from: data)
+        else {
+            return nil
+        }
+        return Set(list.compactMap(ItemID.init(rawValue:)))
+    }
+
+    private static func logUnreadable() {
+        let message = "Saved item ids could not be read. The stored value was left unchanged.\n"
+        try? FileHandle.standardError.write(contentsOf: Data(message.utf8))
     }
 
     public static func encode(_ ids: Set<ItemID>) -> String {
@@ -199,14 +250,9 @@ public enum SavedItemStore {
         return text
     }
 
+    /// An unreadable string is an empty set for the screen. It does not write.
     public static func decode(_ raw: String) -> Set<ItemID> {
-        guard
-            let data = raw.data(using: .utf8),
-            let list = try? JSONDecoder().decode([String].self, from: data)
-        else {
-            return []
-        }
-        return Set(list.compactMap(ItemID.init(rawValue:)))
+        decodeIfValid(raw) ?? []
     }
 }
 
