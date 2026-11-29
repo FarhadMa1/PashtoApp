@@ -164,6 +164,65 @@ struct MainMenuTests {
         #expect(familyOnly.continueTarget?.lessonID == lessonID("l-family-2"))
     }
 
+    @Test func homeShowsACategoryOnlyWithWordsAndAQuiz() throws {
+        let course = try loadReleasedCourse()
+        let listed = RootLessonSession.lessons(
+            in: course.bundle,
+            releasedUnitIDs: course.releasedUnitIDs
+        )
+        let menu = MainMenu.make(
+            in: course.bundle,
+            releasedUnitIDs: course.releasedUnitIDs,
+            finishedLessonIDs: [],
+            listedLessons: listed
+        )
+        #expect(menu.categories.map(\.id.rawValue) == [
+            "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
+        ])
+        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
+
+        let shopping = try #require(menu.categories.first { $0.id.rawValue == "u-cat-13" })
+        #expect(shopping.title == "Shopping & Money")
+        #expect(shopping.practiceTotal == 1)
+        #expect(shopping.lessons.map(\.id) == [lessonID("l-travel-2")])
+        #expect(shopping.lessons.allSatisfy { $0.kind == .practice })
+        #expect(!shopping.showsOnHome)
+
+        let work = try #require(menu.categories.first { $0.id.rawValue == "u-cat-18" })
+        #expect(work.title == "Work & Education")
+        #expect(work.practiceTotal == 0)
+        #expect(work.lessons.contains { $0.kind == .phrases })
+        #expect(!work.showsOnHome)
+
+        let transportation = try #require(menu.categories.first { $0.id.rawValue == "u-cat-14" })
+        #expect(transportation.title == "Transportation & Directions")
+        #expect(transportation.practiceTotal == 3)
+        #expect(transportation.lessons.contains { $0.kind == .learn })
+        #expect(transportation.lessons.contains { $0.kind == .phrases })
+        #expect(transportation.showsOnHome)
+
+        let hidden = menu.categories.filter { !$0.showsOnHome }.map(\.title)
+        #expect(hidden == ["Shopping & Money", "Work & Education"])
+        #expect(menu.categories.filter(\.showsOnHome).map(\.id.rawValue) == [
+            "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-14",
+        ])
+
+        let home = HomeCategoryGrouping.sections(in: menu.categories.filter(\.showsOnHome))
+        #expect(home.map(\.heading) == [nil, "Level 2"])
+        #expect(home[1].categories.map(\.title) == ["Daily Routine", "Transportation & Directions"])
+
+        let level1 = menu.categories.filter { ($0.level ?? 1) <= 1 && $0.showsOnHome }
+        #expect(HomeCategoryGrouping.sections(in: level1).map(\.heading) == [nil])
+
+        #expect(!homeRuleCategory(kinds: [.practice], practiceTotal: 1).showsOnHome)
+        #expect(!homeRuleCategory(kinds: [.phrases], practiceTotal: 0).showsOnHome)
+        #expect(!homeRuleCategory(kinds: [.learn], practiceTotal: 0).showsOnHome)
+        #expect(homeRuleCategory(kinds: [.learn, .practice], practiceTotal: 2).showsOnHome)
+        #expect(homeRuleCategory(kinds: [.phrases, .practice], practiceTotal: 1).showsOnHome)
+    }
+
     @Test func continueFollowsTheFirstUnitThatStillHasPractice() throws {
         let course = try loadReleasedCourse()
         let listed = RootLessonSession.lessons(
@@ -289,7 +348,13 @@ struct MainMenuTests {
         #expect(card.contains(".foregroundStyle(Color.white)"))
         #expect(!card.contains("counterOpacity"))
         #expect(card.contains("HomeCardFill.Metrics.corner"))
+        #expect(card.contains(".clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))"))
         #expect(card.contains("HomeCardFill.fraction"))
+        let scrollStart = try #require(source.range(of: "private func lessonScroll("))
+        let scrollEnd = try #require(source.range(of: "private func continueStrip("))
+        let scroll = String(source[scrollStart.lowerBound..<scrollEnd.lowerBound])
+        #expect(scroll.contains("menu.categories.filter(\\.showsOnHome)"))
+        #expect(scroll.contains("sections.filter { !$0.categories.isEmpty }"))
         #expect(!card.contains("minimumScaleFactor"))
         #expect(!card.contains("textCase"))
         #expect(!card.contains(".uppercased()"))
@@ -432,6 +497,25 @@ private func loadReleasedCourse() throws -> BundledCourse {
         throw MainMenuTestError.missing
     }
     return course
+}
+
+private func homeRuleCategory(kinds: [LessonKind], practiceTotal: Int) -> MainMenuCategory {
+    MainMenuCategory(
+        id: unitID("u-home-rule"),
+        title: "Rule",
+        catalogKey: "rule",
+        label: "Rule",
+        practiceCompleted: 0,
+        practiceTotal: practiceTotal,
+        lessons: kinds.enumerated().map { index, kind in
+            MainMenuLesson(
+                id: lessonID("l-home-rule-\(index)"),
+                title: "Rule",
+                kind: kind,
+                isComplete: false
+            )
+        }
+    )
 }
 
 private func repositoryRoot() -> URL {

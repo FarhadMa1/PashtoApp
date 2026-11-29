@@ -109,6 +109,13 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
     public var isComplete: Bool {
         practiceTotal > 0 && practiceCompleted >= practiceTotal
     }
+
+    /// Home draws the card only when the category has a quiz and a learn or phrases lesson.
+    /// A quiz with no words or phrases, or words with no quiz, stays off Home.
+    /// The Learn tab, ids, and progress counts are unchanged.
+    public var showsOnHome: Bool {
+        practiceTotal > 0 && lessons.contains { $0.kind == .learn || $0.kind == .phrases }
+    }
 }
 
 /// A lesson row on the category page.

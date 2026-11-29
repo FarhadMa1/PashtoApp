@@ -357,10 +357,13 @@ struct ContentView: View {
                             continueStrip(target)
                         }
                     }
+                    let categories = showsDashboard
+                        ? menu.categories.filter(\.showsOnHome)
+                        : menu.categories
                     let sections = showsDashboard
-                        ? HomeCategoryGrouping.sections(in: menu.categories)
-                        : [HomeCategorySection(id: "all", heading: nil, categories: menu.categories)]
-                    ForEach(sections) { section in
+                        ? HomeCategoryGrouping.sections(in: categories)
+                        : [HomeCategorySection(id: "all", heading: nil, categories: categories)]
+                    ForEach(sections.filter { !$0.categories.isEmpty }) { section in
                         if let heading = section.heading {
                             Text(verbatim: heading)
                                 .font(.subheadline.weight(.semibold))
@@ -2579,9 +2582,19 @@ private struct HomeCategoryCard: View {
                 bottom: stops.bottom,
                 hueD: family.hueD,
                 symbol: symbol,
-                showsWatermark: !accessibilitySize
+                showsWatermark: !accessibilitySize,
+                drawsShadow: false
             )
         }
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .shadow(
+            color: colorScheme == .dark
+                ? homeCardRGB(family.hueD).opacity(HomeCardFill.Metrics.glowOpacity)
+                : Color.clear,
+            radius: colorScheme == .dark ? HomeCardFill.Metrics.glowBlur : 0,
+            x: 0,
+            y: colorScheme == .dark ? HomeCardFill.Metrics.glowY : 0
+        )
     }
 }
 
@@ -2637,6 +2650,7 @@ private struct HomeCardSurface: View {
     var hueD: UInt32
     var symbol: String
     var showsWatermark: Bool
+    var drawsShadow: Bool = true
 
     @Environment(\.colorScheme) private var colorScheme
 
@@ -2682,12 +2696,13 @@ private struct HomeCardSurface: View {
                         )
                     }
                 }
-                .clipShape(shape)
+                .compositingGroup()
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
                 .shadow(
-                    color: dark ? homeCardRGB(hueD).opacity(HomeCardFill.Metrics.glowOpacity) : Color.clear,
-                    radius: dark ? HomeCardFill.Metrics.glowBlur : 0,
+                    color: dark && drawsShadow ? homeCardRGB(hueD).opacity(HomeCardFill.Metrics.glowOpacity) : Color.clear,
+                    radius: dark && drawsShadow ? HomeCardFill.Metrics.glowBlur : 0,
                     x: 0,
-                    y: dark ? HomeCardFill.Metrics.glowY : 0
+                    y: dark && drawsShadow ? HomeCardFill.Metrics.glowY : 0
                 )
         }
         .accessibilityHidden(true)
