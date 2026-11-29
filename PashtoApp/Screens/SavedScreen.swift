@@ -549,7 +549,7 @@ enum SavedScreenshotCourse {
             return nil
         }
         let playable = PlayableCourse.hidingScript(ReleasedCatalog.showing(course.bundle))
-        let lessons = ReleasedLesson.lessons(in: playable, releasedUnitIDs: course.releasedUnitIDs)
+        let lessons = RootLessonSession.lessons(in: playable, releasedUnitIDs: course.releasedUnitIDs)
         guard !lessons.isEmpty else { return nil }
         let menu = MainMenu.make(
             in: playable,
