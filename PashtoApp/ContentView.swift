@@ -70,7 +70,12 @@ struct ContentView: View {
     /// The freeze star card. Cleared when it finishes, when it is skipped, and when the home goes away.
     @State private var freezeCelebration = false
     /// Which tab is showing. Each tab keeps its own category path.
-    @State private var tab = AppTab.home
+    /// The Saved-row screenshot opens Learn so the shot is this tab, not a stub.
+    @State private var tab = ContentView.screenshotTab
+
+    private static var screenshotTab: AppTab {
+        ProcessInfo.processInfo.arguments.contains("-PashtoScreenshotSavedRow") ? .learn : .home
+    }
     /// Saved list on the Learn tab. Home does not present it.
     @State private var showingSaved = false
     @ScaledMetric(relativeTo: .body) private var continueTitleSize: CGFloat = 17

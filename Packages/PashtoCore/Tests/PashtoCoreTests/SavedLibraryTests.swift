@@ -206,6 +206,21 @@ struct SavedLibraryTests {
         #expect(workflow.contains("testHomeCardsB"))
     }
 
+    @Test func theLearnScreenKeepsTheSavedRowAndTheCategories() throws {
+        let source = try String(
+            contentsOf: repositoryRoot().appendingPathComponent("PashtoApp/ContentView.swift"),
+            encoding: .utf8
+        )
+        let start = try #require(source.range(of: "private func lessonScroll("))
+        let end = try #require(source.range(of: "private func continueStrip("))
+        let scroll = String(source[start.lowerBound..<end.lowerBound])
+        let saved = try #require(scroll.range(of: "SavedLearnRow(bundle: content)"))
+        let categories = try #require(scroll.range(of: "ForEach(section.categories)"))
+        #expect(scroll.contains("if !showsDashboard"))
+        #expect(scroll.contains("categoryRow(category, path: path, rowsAreIdentifiable: rowsAreIdentifiable)"))
+        #expect(saved.lowerBound < categories.lowerBound)
+    }
+
     private func item(_ raw: String) throws -> ItemID {
         try #require(ItemID(rawValue: raw))
     }

@@ -166,9 +166,10 @@ struct SavedScreen: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     .onAppear {
-                        guard let startsExpanded else { return }
+                        guard let id = startsExpanded else { return }
+                        let button = SavedScrollAnchor.button(id)
                         DispatchQueue.main.async {
-                            proxy.scrollTo(startsExpanded, anchor: .bottom)
+                            proxy.scrollTo(button, anchor: .center)
                         }
                     }
                 }
@@ -403,6 +404,7 @@ private struct SavedWordRow: View {
             .accessibilityIdentifier(entry.id.rawValue)
             if expanded {
                 SavedToggleButton(saved: saved, accent: accent, action: onToggle)
+                    .id(SavedScrollAnchor.button(entry.id))
             }
         }
         .padding(.horizontal, 14)
@@ -459,35 +461,32 @@ enum SavedScreenshotMode {
     case expanded
 }
 
-/// Learn's title and the Saved row, with a count. Screenshot capture only.
+/// The Learn tab: Saved row, then the category list. Screenshot capture only.
 struct LearnSavedRowScreenshot: View {
-    @Environment(\.colorScheme) private var colorScheme
+    private let course: SavedScreenshotCourse.LearnCourse?
+
+    init() {
+        UserDefaults.standard.set(
+            SavedItemStore.encode(SavedScreenshotCourse.sampleIDs),
+            forKey: SavedItemStore.key
+        )
+        course = SavedScreenshotCourse.learnCourse()
+    }
 
     var body: some View {
-        let palette = CategoryOverviewPalette.resolve(colorScheme)
-        let bundle = SavedScreenshotCourse.bundle()
-        let count = bundle.map { SavedLibrary.count(stored: SavedScreenshotCourse.sampleIDs, in: $0) } ?? 0
-        VStack(alignment: .leading, spacing: 0) {
-            Text(verbatim: "Learn")
-                .font(.title2.weight(.bold))
-                .foregroundStyle(palette.accent)
-                .fixedSize(horizontal: false, vertical: true)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, 20)
-                .padding(.top, 8)
-                .padding(.bottom, 16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if bundle == nil {
-                Text(verbatim: "Missing course")
-                    .accessibilityIdentifier("saved-missing")
-            } else {
-                SavedLearnRow(bundle: bundle, countOverride: count, onOpen: {})
-                    .padding(.horizontal, 16)
-            }
-            Spacer(minLength: 0)
+        if let course {
+            ContentView(lessons: course.lessons, menu: course.menu, content: course.bundle)
+        } else {
+            Text(verbatim: "Missing course")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityIdentifier("saved-missing")
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-        .background(palette.background.ignoresSafeArea())
+    }
+}
+
+enum SavedScrollAnchor {
+    static func button(_ id: ItemID) -> String {
+        "saved-button-\(id.rawValue)"
     }
 }
 
@@ -523,6 +522,12 @@ enum SavedScreenshotCourse {
 
     static var hello: ItemID? { ItemID(rawValue: "e-salam") }
 
+    struct LearnCourse {
+        var bundle: ContentBundle
+        var menu: MainMenu
+        var lessons: [ReleasedLesson]
+    }
+
     static func bundle() -> ContentBundle? {
         guard
             let content = bundled("content"),
@@ -532,6 +537,28 @@ enum SavedScreenshotCourse {
             return nil
         }
         return PlayableCourse.hidingScript(course.bundle)
+    }
+
+    /// The same course the Learn tab draws, so the Saved-row shot includes its categories.
+    static func learnCourse() -> LearnCourse? {
+        guard
+            let content = bundled("content"),
+            let releaseUnits = bundled("release-units"),
+            case .ready(let course) = BundledCourseLoader.load(content: content, releaseUnits: releaseUnits)
+        else {
+            return nil
+        }
+        let playable = PlayableCourse.hidingScript(ReleasedCatalog.showing(course.bundle))
+        let lessons = ReleasedLesson.lessons(in: playable, releasedUnitIDs: course.releasedUnitIDs)
+        guard !lessons.isEmpty else { return nil }
+        let menu = MainMenu.make(
+            in: playable,
+            releasedUnitIDs: course.releasedUnitIDs,
+            finishedLessonIDs: [],
+            listedLessons: lessons
+        )
+        guard !menu.categories.isEmpty else { return nil }
+        return LearnCourse(bundle: playable, menu: menu, lessons: lessons)
     }
 
     private static func bundled(_ resource: String) -> Data? {

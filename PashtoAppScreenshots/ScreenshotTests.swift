@@ -393,16 +393,38 @@ final class ScreenshotTests: XCTestCase {
             slug: slug,
             name: "learn-saved-row",
             probe: "saved-row"
-        ) { app, variant in
+        ) { app, _ in
             let row = app.descendants(matching: .any)["saved-row"]
+            let first = app.descendants(matching: .any)["u-cat-1"]
             XCTAssertTrue(row.label.contains("Saved"), "saved row label \(row.label)")
             XCTAssertTrue(row.label.contains("5 saved"), "saved row count \(row.label)")
-            if variant == "xl" {
-                XCTAssertTrue(
-                    fullyInside(row.frame, app.frame),
-                    "saved row is off screen. row \(row.frame) app \(app.frame)"
-                )
+            XCTAssertTrue(
+                first.waitForExistence(timeout: 8),
+                "Learn is missing its categories. buttons: \(buttonDump(app))"
+            )
+            XCTAssertTrue(
+                app.descendants(matching: .any)["u-cat-2"].exists,
+                "Learn has no second category"
+            )
+            let scroll = app.scrollViews.firstMatch
+            for _ in 0..<6 {
+                if showsOnScreen(first.frame, in: app.frame) { break }
+                guard fullyInside(row.frame, app.frame), scroll.exists else { break }
+                nudgeScroll(scroll, revealingLower: true, portion: 0.1)
             }
+            XCTAssertTrue(
+                fullyInside(row.frame, app.frame),
+                "saved row is off screen. row \(row.frame) app \(app.frame)"
+            )
+            XCTAssertTrue(
+                showsOnScreen(first.frame, in: app.frame),
+                "first category is off screen. category \(first.frame) row \(row.frame)"
+            )
+            XCTAssertGreaterThan(
+                first.frame.minY,
+                row.frame.minY,
+                "category is not below the Saved row. category \(first.frame) row \(row.frame)"
+            )
         }
         captureSavedShot(
             flag: "-PashtoScreenshotSavedEmpty",
@@ -431,9 +453,7 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(shows("Family Members", in: app))
             XCTAssertTrue(shows("Hello", in: app))
             XCTAssertTrue(shows("Mother", in: app))
-            XCTAssertTrue(app.buttons["All"].exists)
-            XCTAssertTrue(app.buttons["Words"].exists)
-            XCTAssertTrue(app.buttons["Phrases"].exists)
+            assertSavedFilters(onScreenIn: app)
             XCTAssertTrue(shows("5 saved", in: app))
         }
         captureSavedShot(
@@ -443,6 +463,11 @@ final class ScreenshotTests: XCTestCase {
             probe: "saved-toggle"
         ) { app, _ in
             let toggle = app.buttons["saved-toggle"]
+            revealInside(toggle, in: app)
+            XCTAssertTrue(
+                fullyInside(toggle.frame, app.frame),
+                "Saved button is off screen. button \(toggle.frame) app \(app.frame)"
+            )
             XCTAssertTrue(
                 toggle.label == "Saved" || toggle.label.hasPrefix("Saved"),
                 "expanded row should read Saved, label \(toggle.label)"
@@ -454,6 +479,37 @@ final class ScreenshotTests: XCTestCase {
 
     private func shows(_ label: String, in app: XCUIApplication) -> Bool {
         app.descendants(matching: .any)[label].exists
+    }
+
+    /// All, Words, and Phrases stay whole and on the Saved list.
+    private func assertSavedFilters(onScreenIn app: XCUIApplication) {
+        for title in ["All", "Words", "Phrases"] {
+            let chip = app.buttons[title]
+            XCTAssertTrue(chip.exists, "missing filter \(title). buttons: \(buttonDump(app))")
+            XCTAssertEqual(chip.label, title, "filter text changed \(chip.label)")
+            XCTAssertGreaterThanOrEqual(chip.frame.height, 44, "\(title) is under 44 pt")
+            XCTAssertTrue(
+                fullyInside(chip.frame, app.frame),
+                "\(title) is off screen. chip \(chip.frame) app \(app.frame)"
+            )
+        }
+    }
+
+    /// Scrolls until the control is fully inside the window.
+    private func revealInside(_ element: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<24 {
+            if fullyInside(element.frame, app.frame) { return }
+            let frame = element.frame
+            let lower = frame == .zero || frame.maxY > app.frame.maxY - 12
+            if scroll.exists {
+                nudgeScroll(scroll, revealingLower: lower, portion: 0.18)
+            } else if lower {
+                app.swipeUp(velocity: .slow)
+            } else {
+                app.swipeDown(velocity: .slow)
+            }
+        }
     }
 
     private func requiredScreenshotDevice() -> String {
