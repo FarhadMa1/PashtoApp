@@ -49,6 +49,7 @@ struct RootView: View {
                 quizItems: model.lessonItems,
                 lessons: model.releasedLessons,
                 menu: model.mainMenu,
+                content: model.contentBundle,
                 streakCount: model.streakCount,
                 goalDone: model.goalDone,
                 goalTotal: model.goalTotal,

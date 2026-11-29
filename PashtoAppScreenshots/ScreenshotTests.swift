@@ -252,6 +252,7 @@ final class ScreenshotTests: XCTestCase {
             }
             XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
             showHome(app, variant: variant, failure: "home cards did not load. buttons: \(buttonDump(app))")
+            captureHomeContinue(app, variant: variant, slug: screenshotDeviceSlug())
             let greetings = app.descendants(matching: .any)["u-cat-1"]
             XCTAssertEqual(
                 greetings.label,
@@ -380,6 +381,147 @@ final class ScreenshotTests: XCTestCase {
                 )
             }
             shot("category-overview-\(variant)-\(slug)")
+        }
+    }
+
+    /// Saved row and the empty Saved screen. The device name is in the file.
+    func testSavedRowAndEmpty() {
+        executionTimeAllowance = 400
+        let slug = requiredScreenshotDevice()
+        captureSavedShot(
+            flag: "-PashtoScreenshotSavedRow",
+            slug: slug,
+            name: "learn-saved-row",
+            probe: "saved-row"
+        ) { app, variant in
+            let row = app.descendants(matching: .any)["saved-row"]
+            XCTAssertTrue(row.label.contains("Saved"), "saved row label \(row.label)")
+            XCTAssertTrue(row.label.contains("5 saved"), "saved row count \(row.label)")
+            if variant == "xl" {
+                XCTAssertTrue(
+                    fullyInside(row.frame, app.frame),
+                    "saved row is off screen. row \(row.frame) app \(app.frame)"
+                )
+            }
+        }
+        captureSavedShot(
+            flag: "-PashtoScreenshotSavedEmpty",
+            slug: slug,
+            name: "saved-empty",
+            probe: "saved-empty"
+        ) { app, _ in
+            XCTAssertTrue(shows("Nothing saved yet", in: app))
+            XCTAssertTrue(shows("Save words to practice later", in: app))
+            XCTAssertTrue(app.buttons["Browse lessons"].exists)
+            XCTAssertTrue(app.buttons["Learn"].exists)
+        }
+    }
+
+    /// Saved list across categories, and one row open on Saved.
+    func testSavedListAndExpanded() {
+        executionTimeAllowance = 400
+        let slug = requiredScreenshotDevice()
+        captureSavedShot(
+            flag: "-PashtoScreenshotSavedList",
+            slug: slug,
+            name: "saved-list",
+            probe: "saved-list"
+        ) { app, _ in
+            XCTAssertTrue(shows("Greetings & Goodbyes", in: app))
+            XCTAssertTrue(shows("Family Members", in: app))
+            XCTAssertTrue(shows("Hello", in: app))
+            XCTAssertTrue(shows("Mother", in: app))
+            XCTAssertTrue(app.buttons["All"].exists)
+            XCTAssertTrue(app.buttons["Words"].exists)
+            XCTAssertTrue(app.buttons["Phrases"].exists)
+            XCTAssertTrue(shows("5 saved", in: app))
+        }
+        captureSavedShot(
+            flag: "-PashtoScreenshotSavedExpanded",
+            slug: slug,
+            name: "saved-row-expanded",
+            probe: "saved-toggle"
+        ) { app, _ in
+            let toggle = app.buttons["saved-toggle"]
+            XCTAssertTrue(
+                toggle.label == "Saved" || toggle.label.hasPrefix("Saved"),
+                "expanded row should read Saved, label \(toggle.label)"
+            )
+            XCTAssertFalse(toggle.label == "Save", "expanded row still reads Save")
+            XCTAssertGreaterThanOrEqual(toggle.frame.height, 44, "Save button is under 44 pt")
+        }
+    }
+
+    private func shows(_ label: String, in app: XCUIApplication) -> Bool {
+        app.descendants(matching: .any)[label].exists
+    }
+
+    private func requiredScreenshotDevice() -> String {
+        let slug = screenshotDeviceSlug()
+        if slug == "iphone-se" || slug == "iphone-pro-max" {
+            return slug
+        }
+        XCTFail("Missing screenshot device. Expected iphone-se or iphone-pro-max, got \(slug)")
+        return slug
+    }
+
+    private func captureSavedShot(
+        flag: String,
+        slug: String,
+        name: String,
+        probe: String,
+        check: (XCUIApplication, String) -> Void
+    ) {
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            let filename = "\(name)-\(slug)-\(variant)"
+            app.launchArguments = launchArguments(for: variant) + [flag]
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            app.launch()
+            let marker = app.descendants(matching: .any)[probe]
+            guard marker.waitForExistence(timeout: 20) else {
+                XCTFail("Missing shot \(filename). \(probe) did not appear. buttons: \(buttonDump(app))")
+                continue
+            }
+            if app.descendants(matching: .any)["saved-missing"].exists {
+                XCTFail("Missing shot \(filename). The course did not load.")
+                continue
+            }
+            settle(0.3)
+            check(app, variant)
+            settle(0.4)
+            shot(filename)
+        }
+    }
+
+    /// Continue card. SE XL must keep Goodbyes whole.
+    private func captureHomeContinue(_ app: XCUIApplication, variant: String, slug: String) {
+        let filename = "home-continue-\(slug)-\(variant)"
+        let card = app.buttons["continue-lesson"]
+        guard card.waitForExistence(timeout: 8) else {
+            XCTFail("Missing shot \(filename). Continue card did not appear. buttons: \(buttonDump(app))")
+            return
+        }
+        scrollHomeCardTowardTop(card, in: app)
+        settle(0.3)
+        shot(filename)
+        XCTAssertTrue(card.label.contains("Goodbyes"), "Continue label \(card.label)")
+        XCTAssertEqual(
+            card.label.components(separatedBy: "Greetings & Goodbyes").count,
+            2,
+            "Continue repeats the category. label \(card.label)"
+        )
+        XCTAssertFalse(card.label.contains("\u{00AD}"), "Continue hyphenated a word. label \(card.label)")
+        if variant == "xl", slug == "iphone-se" {
+            XCTAssertGreaterThan(card.frame.height, 44, "Continue card has no height")
+            XCTAssertTrue(
+                card.frame.minY >= 0 && card.frame.minY < app.frame.height * 0.55,
+                "SE XL Continue card is off screen, so Goodbyes cannot be checked. frame \(card.frame) app \(app.frame)"
+            )
+            XCTAssertFalse(card.label.contains("Good-"), "Goodbyes is broken. label \(card.label)")
         }
     }
 

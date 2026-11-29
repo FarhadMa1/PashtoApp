@@ -42,6 +42,14 @@ struct PashtoApp: App {
             DailyWordScreenshotScreen()
         } else if arguments.contains("-PashtoScreenshotCategoryOverview") {
             CategoryOverviewScreenshotScreen()
+        } else if arguments.contains("-PashtoScreenshotSavedRow") {
+            LearnSavedRowScreenshot()
+        } else if arguments.contains("-PashtoScreenshotSavedEmpty") {
+            SavedLibraryScreenshot(mode: .empty)
+        } else if arguments.contains("-PashtoScreenshotSavedList") {
+            SavedLibraryScreenshot(mode: .list)
+        } else if arguments.contains("-PashtoScreenshotSavedExpanded") {
+            SavedLibraryScreenshot(mode: .expanded)
         } else {
             RootView(model: model)
         }

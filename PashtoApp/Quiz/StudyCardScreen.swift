@@ -21,6 +21,8 @@ struct StudyCardScreen: View {
     var onStartPractice: () -> Void
     var onSkip: () -> Void
     var onBack: () -> Void
+    /// "Learn" when this card closes onto the Learn tab. Otherwise "Pashto".
+    var backTitle: String = "Pashto"
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -172,7 +174,7 @@ struct StudyCardScreen: View {
                 Image(systemName: "chevron.backward")
                     .accessibilityHidden(true)
                 if !titleCollapsed {
-                    Text("Pashto")
+                    Text(verbatim: backTitle)
                         .lineLimit(1)
                 }
             }
@@ -183,7 +185,7 @@ struct StudyCardScreen: View {
         .frame(minWidth: 44, minHeight: 44)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("Pashto"))
+        .accessibilityLabel(Text(verbatim: backTitle))
         .accessibilityAddTraits(.isButton)
         .accessibilitySortPriority(70)
     }
@@ -261,11 +263,11 @@ struct StudyCardScreen: View {
                 Image(systemName: "chevron.backward")
                     .accessibilityHidden(true)
                 if oneLine {
-                    Text("Pashto")
+                    Text(verbatim: backTitle)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 } else {
-                    Text("Pashto")
+                    Text(verbatim: backTitle)
                 }
             }
             .font(.body.weight(.semibold))
@@ -274,7 +276,7 @@ struct StudyCardScreen: View {
         .buttonStyle(.plain)
         .frame(minHeight: 44)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("Pashto"))
+        .accessibilityLabel(Text(verbatim: backTitle))
         .accessibilityAddTraits(.isButton)
         .accessibilitySortPriority(70)
     }
@@ -916,7 +918,7 @@ private struct FittingWordFlow: Layout {
 
 /// English on the left, pronunciation and Pashto on the right, about 42/58.
 /// Text is not scaled to fit.
-private struct LearnTextColumns: Layout {
+struct LearnTextColumns: Layout {
     var leadingFraction: CGFloat
 
     nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
@@ -967,9 +969,13 @@ struct LearnListScreen: View {
     var onPractice: () -> Void
     var onFlashcards: () -> Void
     var onBack: () -> Void
+    /// "Learn" when closing returns to the Learn tab. Otherwise "Pashto".
+    var backTitle: String = "Pashto"
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.colorScheme) private var colorScheme
     @State private var clipPlayer = GreetingsClipPlayer()
+    @State private var expandedItemID: ItemID?
     @AppStorage(ProfileSettingsStore.audioSpeedKey) private var audioSpeedRaw = AudioSpeed.normal.rawValue
     /// Dynamic Type still scales these. The default is a step under the old row.
     /// Pashto is 13 pt at the default size and is not shrunk to fit.
@@ -1056,7 +1062,7 @@ struct LearnListScreen: View {
             HStack(spacing: 6) {
                 Image(systemName: "chevron.backward")
                     .accessibilityHidden(true)
-                Text("Pashto")
+                Text(verbatim: backTitle)
             }
             .font(.body.weight(.semibold))
             .foregroundStyle(Lapis.text)
@@ -1064,7 +1070,7 @@ struct LearnListScreen: View {
         .buttonStyle(.plain)
         .frame(minHeight: 44)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("Pashto"))
+        .accessibilityLabel(Text(verbatim: backTitle))
         .accessibilityAddTraits(.isButton)
     }
 
@@ -1109,24 +1115,53 @@ struct LearnListScreen: View {
     }
 
     private func wordRow(_ row: LearnListRow) -> some View {
-        HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+        let saved = SavedItemStore.decode(savedRaw).contains(row.itemID)
+        let open = expandedItemID == row.itemID
+        return HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
             if showsPlayColumn {
                 playSlot(row)
             } else if showsImageColumn {
                 imageSlot(row)
             }
-            if stacksRow {
-                stackedWords(row)
-            } else {
-                LearnTextColumns(leadingFraction: 0.42) {
-                    englishColumn(row, alignment: .leading)
-                    pronunciationColumn(row)
+            VStack(alignment: .leading, spacing: 0) {
+                Group {
+                    if stacksRow {
+                        stackedWords(row)
+                    } else {
+                        LearnTextColumns(leadingFraction: 0.42) {
+                            englishColumn(row, alignment: .leading)
+                            pronunciationColumn(row)
+                        }
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture { toggleExpanded(row.itemID) }
+                .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
+                .accessibilityAction(named: Text(verbatim: "Show save")) {
+                    toggleExpanded(row.itemID)
+                }
+                if open {
+                    SavedToggleButton(
+                        saved: saved,
+                        accent: CategoryOverviewPalette.resolve(colorScheme).accent
+                    ) {
+                        savedRaw = SavedItemStore.encode(
+                            SavedItemStore.toggleAndSave(row.itemID, defaults: .standard)
+                        )
+                    }
                 }
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 10)
         .accessibilityIdentifier(row.itemID.rawValue)
+    }
+
+    @AppStorage(SavedItemStore.key) private var savedRaw = "[]"
+
+    private func toggleExpanded(_ id: ItemID) {
+        expandedItemID = expandedItemID == id ? nil : id
     }
 
     private func stackedWords(_ row: LearnListRow) -> some View {

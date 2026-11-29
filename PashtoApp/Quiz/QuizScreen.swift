@@ -32,6 +32,7 @@ struct QuizScreen: View {
     private let itemsByID: [ItemID: ContentItem]
     private let lessonTitle: String
     private let streakCount: Int
+    private let backTitle: String
     private let onClose: () -> Void
     var onAnswer: (LessonSession) -> Void
     var onFinish: (LessonSession) -> Void
@@ -49,6 +50,7 @@ struct QuizScreen: View {
         items: [ContentItem],
         lessonTitle: String = "",
         streakCount: Int = 0,
+        backTitle: String = "Pashto",
         onClose: @escaping () -> Void = {},
         onAnswer: @escaping (LessonSession) -> Void = { _ in },
         onFinish: @escaping (LessonSession) -> Void = { _ in }
@@ -56,6 +58,7 @@ struct QuizScreen: View {
         _session = State(initialValue: session)
         self.lessonTitle = lessonTitle
         self.streakCount = streakCount
+        self.backTitle = backTitle
         self.onClose = onClose
         self.onAnswer = onAnswer
         self.onFinish = onFinish
@@ -177,11 +180,11 @@ struct QuizScreen: View {
                 Image(systemName: "chevron.backward")
                     .accessibilityHidden(true)
                 if oneLine {
-                    Text("Pashto")
+                    Text(verbatim: backTitle)
                         .lineLimit(1)
                         .minimumScaleFactor(0.7)
                 } else {
-                    Text("Pashto")
+                    Text(verbatim: backTitle)
                 }
             }
             .font(.body.weight(.semibold))
@@ -190,7 +193,7 @@ struct QuizScreen: View {
         .buttonStyle(.plain)
         .frame(minHeight: 44)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(Text("Pashto"))
+        .accessibilityLabel(Text(verbatim: backTitle))
         .accessibilityAddTraits(.isButton)
         .accessibilitySortPriority(80)
     }

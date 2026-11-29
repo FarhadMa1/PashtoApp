@@ -21,6 +21,8 @@ struct ContentView: View {
     var lessons: [ReleasedLesson] = []
     /// Released units in course order, with practice progress. Empty follows `lessons`.
     var menu: MainMenu = MainMenu(categories: [], continueTarget: nil)
+    /// Installed course. Saved ids that are not in it stay stored and are not shown.
+    var content: ContentBundle? = nil
     var streakCount: Int = 0
     var goalDone: Int = 0
     var goalTotal: Int = 10
@@ -69,6 +71,9 @@ struct ContentView: View {
     @State private var freezeCelebration = false
     /// Which tab is showing. Each tab keeps its own category path.
     @State private var tab = AppTab.home
+    /// Saved list on the Learn tab. Home does not present it.
+    @State private var showingSaved = false
+    @ScaledMetric(relativeTo: .body) private var continueTitleSize: CGFloat = 17
     /// The open category on Home. A lesson does not clear it.
     @State private var homePath: [UnitID] = []
     /// The open category on Learn. Independent of Home.
@@ -172,14 +177,16 @@ struct ContentView: View {
                     } else {
                         closeStudy()
                     }
-                }
+                },
+                backTitle: learnList != nil ? "Pashto" : lessonBackTitle
             )
-        } else if let learnList {
+            } else if let learnList {
             LearnListScreen(
                 list: learnList,
                 onPractice: startListedPractice,
                 onFlashcards: openFlashcards,
-                onBack: closeLearnList
+                onBack: closeLearnList,
+                backTitle: lessonBackTitle
             )
         } else if let quiz, !quiz.tasks.isEmpty {
             quizSession(quiz)
@@ -198,6 +205,7 @@ struct ContentView: View {
             items: quizItems,
             lessonTitle: quizDisplayTitle(quiz.lessonID),
             streakCount: streakCount,
+            backTitle: lessonBackTitle,
             onClose: endSession,
             onAnswer: answerSession,
             onFinish: { session in
@@ -239,6 +247,13 @@ struct ContentView: View {
                         }
                     }
                 }
+            }
+            .navigationDestination(isPresented: learnSavedPresented(showsDashboard: showsDashboard)) {
+                SavedScreen(
+                    bundle: content,
+                    onBack: { showingSaved = false },
+                    onBrowseLessons: browseLessons
+                )
             }
         }
         .sensoryFeedback(.success, trigger: showsDashboard ? goalHaptic : 0)
@@ -357,6 +372,9 @@ struct ContentView: View {
                             continueStrip(target)
                         }
                     }
+                    if !showsDashboard {
+                        SavedLearnRow(bundle: content) { showingSaved = true }
+                    }
                     let categories = showsDashboard
                         ? menu.categories.filter(\.showsOnHome)
                         : menu.categories
@@ -405,6 +423,7 @@ struct ContentView: View {
         }
         .buttonStyle(SurfaceCardButtonStyle())
         .accessibilityIdentifier("continue-lesson")
+        .accessibilityLabel(Text(verbatim: "Continue, \(continueTitle(target))"))
     }
 
     /// Side by side. `oneLine` stops the words wrapping, so `ViewThatFits`
@@ -440,12 +459,17 @@ struct ContentView: View {
                 .textCase(.uppercase)
                 .font(.caption.weight(.bold))
                 .foregroundStyle(Lapis.secondaryText)
-                .lineLimit(1)
-            Text(verbatim: continueTitle(target))
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Lapis.text)
-                .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
+            FittingWords(
+                text: continueTitle(target),
+                size: continueTitleSize,
+                weight: .semibold,
+                color: Lapis.text,
+                alignment: .leading,
+                direction: .leftToRight,
+                joinLatinWords: true,
+                shrinksToFit: false
+            )
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -530,13 +554,37 @@ struct ContentView: View {
             label = target.unitLabel
         }
         let lesson = menu.categories.flatMap(\.lessons).first { $0.id == target.lessonID }
+        let stored = lesson?.title ?? target.lessonTitle
         let lessonTitle: String
         if let lesson, lesson.kind == .practice {
-            lessonTitle = LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: target.lessonTitle)
+            lessonTitle = LessonDisplayTitle.quizLabel(id: lesson.id, storedTitle: stored)
         } else {
-            lessonTitle = target.lessonTitle
+            lessonTitle = stored
         }
-        return "\(label) · \(lessonTitle)"
+        let count = menu.categories
+            .first { $0.id == target.unitID }?
+            .overview.sections
+            .flatMap(\.rows)
+            .first { $0.id == target.lessonID }?
+            .countLabel ?? ""
+        return ContinueTitle.line(category: label, lessonTitle: lessonTitle, countLabel: count)
+    }
+
+    /// Closing a lesson on Learn returns to Learn. Home and Practice stay Pashto.
+    private var lessonBackTitle: String {
+        tab == .learn ? "Learn" : "Pashto"
+    }
+
+    private func learnSavedPresented(showsDashboard: Bool) -> Binding<Bool> {
+        Binding(
+            get: { !showsDashboard && showingSaved },
+            set: { if !showsDashboard { showingSaved = $0 } }
+        )
+    }
+
+    private func browseLessons() {
+        showingSaved = false
+        learnPath = []
     }
 
     /// Quiz header and the Practice tab. Learn titles stay stored.
