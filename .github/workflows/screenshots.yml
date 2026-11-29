@@ -11,9 +11,14 @@ name: Screenshots
 # The shell test is the tabs, Speak, Profile, and the reset dialog.
 # Category overview is captured again on iPhone SE (3rd generation) and an
 # iPhone Pro Max, in light, dark, and the largest accessibility text.
+# The same two devices capture the Home category cards as
+# home-cards-b-se-light, home-cards-b-promax-dark, home-cards-b-se-xl,
+# home-cards-b-promax-xl, and the other light, dark, and XL pairs.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
 # maximum has to be at least 400 or Xcode clamps that request.
 # The app a learner launches is unchanged.
+# SE and Pro Max home cards run after the main set. A slow simulator boot
+# used the whole hour before those Pro Max shots, so the job allows 75 minutes.
 on:
   pull_request:
   workflow_dispatch:
@@ -29,7 +34,7 @@ jobs:
   screenshots:
     name: iOS screenshots
     runs-on: macos-15
-    timeout-minutes: 60
+    timeout-minutes: 75
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -260,6 +265,7 @@ jobs:
                 -derivedDataPath "$derived" \
                 -resultBundlePath "${results}/category-${slug}.xcresult" \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testCategoryOverview \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testHomeCardsB \
                 -parallel-testing-enabled NO \
                 -testLanguage en \
                 -testRegion en_US \

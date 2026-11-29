@@ -240,6 +240,100 @@ final class ScreenshotTests: XCTestCase {
         captureShell(variant: "xl")
     }
 
+    /// Home category cards on the device named in the screenshot job.
+    /// Light, dark, and the largest accessibility text. Fresh progress is `0/n`.
+    func testHomeCardsB() {
+        executionTimeAllowance = 400
+        let token = homeCardsDeviceToken()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            showHome(app, variant: variant, failure: "home cards did not load. buttons: \(buttonDump(app))")
+            let greetings = app.descendants(matching: .any)["u-cat-1"]
+            XCTAssertEqual(
+                greetings.label,
+                "Greetings & Goodbyes, 0 of 5 quizzes completed"
+            )
+            let numbers = app.descendants(matching: .any)["u-cat-6"]
+            XCTAssertTrue(numbers.waitForExistence(timeout: 5), "Numbers card is missing")
+            XCTAssertEqual(numbers.label, "Numbers & Counting, 0 of 6 quizzes completed")
+            if variant == "xl" {
+                scrollHomeCardTowardTop(greetings, in: app)
+            }
+            settle(0.6)
+            shot("home-cards-b-\(token)-\(variant)")
+            if variant == "xl", token == "se" {
+                let transport = app.descendants(matching: .any)["u-cat-14"]
+                if scrollHomeCardIntoView(transport, in: app) {
+                    XCTAssertTrue(transport.label.hasPrefix("Transportation & Directions, "))
+                    settle(0.3)
+                    shot("home-cards-b-se-xl-transport")
+                } else {
+                    XCTFail(
+                        "Transportation & Directions never became visible on SE XL. The required shot home-cards-b-se-xl-transport was not taken. frame \(transport.frame) app \(app.frame)."
+                    )
+                }
+            }
+            if variant == "light" {
+                revealDailyRoutineOnHome(in: app)
+            }
+        }
+    }
+
+    /// `iphone-se` and `iphone-pro-max` become the short names in the file.
+    private func homeCardsDeviceToken() -> String {
+        switch screenshotDeviceSlug() {
+        case "iphone-se": return "se"
+        case "iphone-pro-max": return "promax"
+        default: return screenshotDeviceSlug()
+        }
+    }
+
+    /// Moves a home card up until its top sits under the status bar.
+    /// Accessibility size lets the Pashto header scroll away.
+    /// A drag that overshoots stays put. Reversing it on iPhone SE bounced the
+    /// card for minutes and pushed the test past its time allowance.
+    private func scrollHomeCardTowardTop(_ row: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing")
+        let floor: CGFloat = 64
+        let ceiling = max(floor + 80, app.frame.height * 0.38)
+        for _ in 0..<6 {
+            let frame = row.frame
+            if frame.height > 1, frame.minY >= floor, frame.minY <= ceiling {
+                return
+            }
+            if frame.height > 1, frame.minY < floor {
+                return
+            }
+            let gap = frame == .zero ? app.frame.height * 0.45 : max(40, frame.minY - 96)
+            let portion = min(CGFloat(0.28), max(CGFloat(0.10), gap / max(app.frame.height, 1)))
+            nudgeScroll(scroll, revealingLower: true, portion: portion)
+        }
+    }
+
+    /// Scrolls downward until a lower home card sits on screen.
+    /// Stops after a few long drags. The old 40 short drags walked
+    /// Transportation to the top of an iPhone SE and ran past the test allowance.
+    private func scrollHomeCardIntoView(_ row: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard row.waitForExistence(timeout: 5) else { return false }
+        let scroll = app.scrollViews.firstMatch
+        guard scroll.waitForExistence(timeout: 5) else { return false }
+        let top = app.frame.height * 0.18
+        let bottom = app.frame.height * 0.72
+        for _ in 0..<8 {
+            let frame = row.frame
+            if frame.height > 1, frame.minY < bottom, frame.maxY > top, frame.minX >= -1, frame.maxX <= app.frame.width + 1 {
+                return true
+            }
+            nudgeScroll(scroll, revealingLower: true, portion: 0.34)
+        }
+        return false
+    }
+
     /// Category overview in light, dark, and accessibility large text.
     /// The device slug is written by the screenshot job.
     func testCategoryOverview() {
@@ -809,16 +903,16 @@ final class ScreenshotTests: XCTestCase {
     private func revealDailyRoutineOnHome(in app: XCUIApplication) {
         let row = app.descendants(matching: .any)["u-cat-11"]
         XCTAssertTrue(row.waitForExistence(timeout: 15), "Daily Routine row is missing. buttons: \(buttonDump(app))")
-        let title = app.staticTexts["Daily Routine"]
+        XCTAssertTrue(row.label.contains("Daily Routine"), "Daily Routine label \(row.label)")
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
         for _ in 0..<36 {
-            if dailyRoutineTitleIsVisible(title, in: app) { return }
+            if dailyRoutineTitleIsVisible(row, in: app) { return }
             nudgeScroll(scroll, revealingLower: true, portion: 0.18)
         }
         XCTAssertTrue(
-            dailyRoutineTitleIsVisible(title, in: app),
-            "Daily Routine stayed below the fold. title \(title.frame) row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
+            dailyRoutineTitleIsVisible(row, in: app),
+            "Daily Routine stayed below the fold. row \(row.frame) scroll \(scroll.frame). buttons: \(buttonDump(app))"
         )
     }
 
@@ -839,19 +933,21 @@ final class ScreenshotTests: XCTestCase {
         )
     }
 
-    private func dailyRoutineTitleIsVisible(_ title: XCUIElement, in app: XCUIApplication) -> Bool {
-        guard title.exists else { return false }
-        let frame = title.frame
+    private func dailyRoutineTitleIsVisible(_ row: XCUIElement, in app: XCUIApplication) -> Bool {
+        guard row.exists else { return false }
+        let frame = row.frame
         guard frame.width > 1, frame.height > 1 else { return false }
-        let mid = frame.midY
-        return mid > app.frame.height * 0.22 && mid < app.frame.height * 0.82 && app.frame.contains(frame)
+        let titleTop = frame.minY + 12
+        return titleTop > app.frame.height * 0.22 && titleTop < app.frame.height * 0.72 && frame.intersects(app.frame)
     }
 
-    /// Scrolls until Numbers, Food, Town, and Conversation are on screen together.
+    /// Scrolls until Numbers, Food, Shopping, and Transportation are on screen together.
+    /// Work stays off Home until it has a quiz.
     /// The first Home shot stays at the top, before this scroll. At the largest
-    /// text size the four cards do not fit, so the scroll stops with Numbers
+    /// text size the cards do not fit, so the scroll stops with Numbers
     /// still tappable and as many of the next rows as the list can show.
     private func revealNewCategories(in app: XCUIApplication) {
+        XCTAssertFalse(app.descendants(matching: .any)["u-cat-18"].exists)
         let rows = ["u-cat-6", "u-cat-9", "u-cat-13", "u-cat-14"].map {
             app.descendants(matching: .any)[$0]
         }

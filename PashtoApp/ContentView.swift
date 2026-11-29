@@ -215,11 +215,18 @@ struct ContentView: View {
         NavigationStack(path: path) {
             VStack(spacing: 0) {
                 if showsDashboard {
-                    homeHeader
+                    if !dynamicTypeSize.isAccessibilitySize {
+                        homeHeader
+                    }
                 } else {
                     screenTitle(TabCopy.learn)
                 }
-                lessonScroll(path: path, showsDashboard: showsDashboard, rowsAreIdentifiable: rowsAreIdentifiable)
+                lessonScroll(
+                    path: path,
+                    showsDashboard: showsDashboard,
+                    rowsAreIdentifiable: rowsAreIdentifiable,
+                    includesHomeHeader: showsDashboard && dynamicTypeSize.isAccessibilitySize
+                )
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Lapis.background.ignoresSafeArea())
@@ -330,41 +337,50 @@ struct ContentView: View {
     private func lessonScroll(
         path: Binding<[UnitID]>,
         showsDashboard: Bool,
-        rowsAreIdentifiable: Bool
+        rowsAreIdentifiable: Bool,
+        includesHomeHeader: Bool
     ) -> some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 12) {
-                if showsDashboard {
-                    if freezeCelebration {
-                        FreezeEarnedCelebration(count: streakCount, onDismiss: { freezeCelebration = false })
+            VStack(alignment: .leading, spacing: 0) {
+                if includesHomeHeader {
+                    homeHeader
+                }
+                VStack(alignment: .leading, spacing: 12) {
+                    if showsDashboard {
+                        if freezeCelebration {
+                            FreezeEarnedCelebration(count: streakCount, onDismiss: { freezeCelebration = false })
+                        }
+                        if let dailyWord {
+                            DailyWordCard(word: dailyWord)
+                        }
+                        if let target = menu.continueTarget {
+                            continueStrip(target)
+                        }
                     }
-                    if let dailyWord {
-                        DailyWordCard(word: dailyWord)
-                    }
-                    if let target = menu.continueTarget {
-                        continueStrip(target)
+                    let categories = showsDashboard
+                        ? menu.categories.filter(\.showsOnHome)
+                        : menu.categories
+                    let sections = showsDashboard
+                        ? HomeCategoryGrouping.sections(in: categories)
+                        : [HomeCategorySection(id: "all", heading: nil, categories: categories)]
+                    ForEach(sections.filter { !$0.categories.isEmpty }) { section in
+                        if let heading = section.heading {
+                            Text(verbatim: heading)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Lapis.secondaryText)
+                                .padding(.top, 8)
+                                .accessibilityAddTraits(.isHeader)
+                                .accessibilityIdentifier(heading == "Level 2" ? "home-level-2" : "")
+                        }
+                        ForEach(section.categories) { category in
+                            categoryRow(category, path: path, rowsAreIdentifiable: rowsAreIdentifiable)
+                        }
                     }
                 }
-                let sections = showsDashboard
-                    ? HomeCategoryGrouping.sections(in: menu.categories)
-                    : [HomeCategorySection(id: "all", heading: nil, categories: menu.categories)]
-                ForEach(sections) { section in
-                    if let heading = section.heading {
-                        Text(verbatim: heading)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(Lapis.secondaryText)
-                            .padding(.top, 8)
-                            .accessibilityAddTraits(.isHeader)
-                            .accessibilityIdentifier(heading == "Level 2" ? "home-level-2" : "")
-                    }
-                    ForEach(section.categories) { category in
-                        categoryRow(category, path: path, rowsAreIdentifiable: rowsAreIdentifiable)
-                    }
-                }
+                .padding(.horizontal, 16)
+                .padding(.top, 12)
+                .padding(.bottom, 24)
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 24)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
@@ -446,41 +462,64 @@ struct ContentView: View {
         path: Binding<[UnitID]>,
         rowsAreIdentifiable: Bool
     ) -> some View {
-        let colors = category.colorFamily.map { Lapis.MenuCard.resolve(family: $0) } ?? Lapis.MenuCard.resolve(category.id)
-        let stacks = dynamicTypeSize >= .xxxLarge
+        let title = menuWord(category)
+        let accessibility = dynamicTypeSize.isAccessibilitySize
         return Button {
             path.wrappedValue.append(category.id)
         } label: {
-            Group {
-                if stacks {
-                    VStack(alignment: .leading, spacing: 8) {
-                        categoryLabel(category, hue: colors.hue)
-                        practiceRing(category, colors: colors)
-                    }
-                } else {
-                    HStack(alignment: .center, spacing: 12) {
-                        categoryLabel(category, hue: colors.hue)
-                        practiceRing(category, colors: colors)
-                    }
-                }
-            }
+            HomeCategoryCard(
+                title: title,
+                completed: category.practiceCompleted,
+                total: category.practiceTotal,
+                familyName: category.colorFamily,
+                symbol: homeCardSymbol(category),
+                accessibilitySize: accessibility
+            )
         }
-        .buttonStyle(MenuHueButtonStyle(fill: colors.fill, hue: colors.hue))
+        .buttonStyle(HomeCategoryCardButtonStyle())
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: menuWord(category)))
-        .accessibilityValue(Text(category.fraction, format: .percent.precision(.fractionLength(0))))
+        .accessibilityLabel(Text(verbatim: HomeCardFill.speech(
+            title: title,
+            completed: category.practiceCompleted,
+            total: category.practiceTotal
+        )))
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier(rowsAreIdentifiable ? category.id.rawValue : "")
     }
 
-    private func categoryLabel(_ category: MainMenuCategory, hue: Color) -> some View {
-        Text(verbatim: menuWord(category))
-            .font(.title3.weight(.semibold))
-            .foregroundStyle(hue)
-            .lineLimit(nil)
-            .fixedSize(horizontal: false, vertical: true)
-            .multilineTextAlignment(.leading)
-            .frame(maxWidth: .infinity, alignment: .leading)
+    /// Stroke mark for the card watermark. The category number wins over the shared family.
+    private func homeCardSymbol(_ category: MainMenuCategory) -> String {
+        switch category.categoryNumber {
+        case 1: "hand.wave"
+        case 2: "bubble.left.and.bubble.right"
+        case 3: "person"
+        case 4: "person.2"
+        case 5: "person.3"
+        case 6: "textformat.123"
+        case 7: "clock"
+        case 8: "questionmark.bubble"
+        case 9: "fork.knife"
+        case 10: "bolt"
+        case 11: "sun.max"
+        case 13: "cart"
+        case 14: "location"
+        case 18: "briefcase"
+        default:
+            switch category.colorFamily {
+            case "saffron": "hand.wave"
+            case "teal": "person"
+            case "cocoa": "person.2"
+            case "rose": "person.3"
+            case "olive": "clock"
+            case "sky": "textformat.123"
+            case "magenta": "questionmark.bubble"
+            case "orange": "fork.knife"
+            case "jade": "bolt"
+            case "slate": "cart"
+            case "violet": "location"
+            default: "book"
+            }
+        }
     }
 
     private func continueTitle(_ target: MainMenuContinue) -> String {
@@ -523,34 +562,6 @@ struct ContentView: View {
         }
     }
 
-    private func practiceRing(_ category: MainMenuCategory, colors: Lapis.MenuCard) -> some View {
-        let fraction = category.fraction
-        let complete = category.isComplete
-        return ZStack {
-            Circle()
-                .stroke(colors.track, lineWidth: 4.5)
-            Circle()
-                .trim(from: 0, to: fraction)
-                .stroke(
-                    complete ? Lapis.menuCheck : colors.hue,
-                    style: StrokeStyle(lineWidth: 4.5, lineCap: .round)
-                )
-                .rotationEffect(.degrees(-90))
-            if complete {
-                Image(systemName: "checkmark")
-                    .font(.caption.weight(.bold))
-                    .foregroundStyle(Lapis.menuCheck)
-            } else {
-                Text(verbatim: "\(category.practiceCompleted)/\(category.practiceTotal)")
-                    .font(.caption2.weight(.heavy).monospacedDigit())
-                    .foregroundStyle(colors.hue)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.7)
-            }
-        }
-        .frame(width: 48, height: 48)
-        .accessibilityHidden(true)
-    }
 
     private func categoryPage(
         _ category: MainMenuCategory,
@@ -2496,6 +2507,243 @@ private struct CategoryOverviewPressStyle: ButtonStyle {
 }
 
 // category-overview-views-end
+
+// home-category-card
+
+/// Direction B category card. White title, `n/total`, a bar under the title, and a clipped stroke icon.
+private struct HomeCategoryCard: View {
+    var title: String
+    var completed: Int
+    var total: Int
+    var familyName: String?
+    var symbol: String
+    var accessibilitySize: Bool
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    private var family: HomeCardFill.Family {
+        HomeCardFill.family(named: familyName)
+    }
+
+    private var titleSize: CGFloat {
+        CGFloat(accessibilitySize ? HomeCardFill.Metrics.titleAccessibility : HomeCardFill.Metrics.titleRegular)
+    }
+
+    private var counterSize: CGFloat {
+        CGFloat(accessibilitySize ? HomeCardFill.Metrics.counterAccessibility : HomeCardFill.Metrics.counterRegular)
+    }
+
+    private var barHeight: CGFloat {
+        CGFloat(accessibilitySize ? HomeCardFill.Metrics.barHeightAccessibility : HomeCardFill.Metrics.barHeightRegular)
+    }
+
+    private var barBottom: CGFloat {
+        CGFloat(accessibilitySize ? HomeCardFill.Metrics.barBottomAccessibility : HomeCardFill.Metrics.barBottomRegular)
+    }
+
+    private var minHeight: CGFloat {
+        CGFloat(accessibilitySize ? HomeCardFill.Metrics.minimumHit : HomeCardFill.Metrics.regularMinHeight)
+    }
+
+    var body: some View {
+        let stops = colorScheme == .dark ? HomeCardFill.darkStops(family) : HomeCardFill.lightStops(family)
+        let track = colorScheme == .dark
+            ? HomeCardFill.Metrics.trackDarkOpacity
+            : HomeCardFill.Metrics.trackLightOpacity
+        HStack(alignment: .top, spacing: 12) {
+            HomeCardTitle(text: title, size: titleSize)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: HomeCardFill.counter(completed: completed, total: total))
+                .font(.system(size: counterSize, weight: .semibold).monospacedDigit())
+                .foregroundStyle(Color.white)
+                .fixedSize(horizontal: true, vertical: true)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, HomeCardFill.Metrics.barInset)
+        .padding(.top, 16)
+        .padding(.bottom, barBottom + barHeight + 12)
+        .frame(
+            maxWidth: .infinity,
+            minHeight: max(minHeight, HomeCardFill.Metrics.minimumHit),
+            alignment: .topLeading
+        )
+        .overlay(alignment: .bottom) {
+            HomeCardProgress(
+                fraction: HomeCardFill.fraction(completed: completed, total: total),
+                height: barHeight,
+                trackOpacity: track
+            )
+            .padding(.horizontal, HomeCardFill.Metrics.barInset)
+            .padding(.bottom, barBottom)
+        }
+        .background {
+            HomeCardSurface(
+                top: stops.top,
+                bottom: stops.bottom,
+                hueD: family.hueD,
+                symbol: symbol,
+                showsWatermark: !accessibilitySize,
+                drawsShadow: false
+            )
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .shadow(
+            color: colorScheme == .dark
+                ? homeCardRGB(family.hueD).opacity(HomeCardFill.Metrics.glowOpacity)
+                : Color.clear,
+            radius: colorScheme == .dark ? HomeCardFill.Metrics.glowBlur : 0,
+            x: 0,
+            y: colorScheme == .dark ? HomeCardFill.Metrics.glowY : 0
+        )
+    }
+}
+
+/// Each English word is one unbreakable run. The line breaks only at a space.
+private struct HomeCardTitle: View {
+    var text: String
+    var size: CGFloat
+
+    private var words: [String] {
+        text.split(separator: " ", omittingEmptySubsequences: true).map(String.init)
+    }
+
+    var body: some View {
+        CategoryOverviewWordFlow(spacing: size * 0.28, lineSpacing: size * 0.15) {
+            ForEach(Array(words.enumerated()), id: \.offset) { _, word in
+                Text(verbatim: word)
+                    .font(.system(size: size, weight: .semibold))
+                    .foregroundStyle(Color.white)
+                    .fixedSize(horizontal: true, vertical: true)
+                    .accessibilityHidden(true)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+private struct HomeCardProgress: View {
+    var fraction: Double
+    var height: CGFloat
+    var trackOpacity: Double
+
+    var body: some View {
+        GeometryReader { geo in
+            let width = max(0, min(1, fraction)) * geo.size.width
+            ZStack(alignment: .leading) {
+                RoundedRectangle(cornerRadius: HomeCardFill.Metrics.barRadius, style: .continuous)
+                    .fill(Color.white.opacity(trackOpacity))
+                if width > 0 {
+                    RoundedRectangle(cornerRadius: HomeCardFill.Metrics.barRadius, style: .continuous)
+                        .fill(Color.white)
+                        .frame(width: width)
+                }
+            }
+        }
+        .frame(height: height)
+        .accessibilityHidden(true)
+    }
+}
+
+private struct HomeCardSurface: View {
+    var top: UInt32
+    var bottom: UInt32
+    var hueD: UInt32
+    var symbol: String
+    var showsWatermark: Bool
+    var drawsShadow: Bool = true
+
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let dark = colorScheme == .dark
+        let shape = RoundedRectangle(cornerRadius: HomeCardFill.Metrics.corner, style: .continuous)
+        GeometryReader { geo in
+            let line = HomeCardFill.gradientLine(
+                degrees: HomeCardFill.gradientDegrees,
+                width: geo.size.width,
+                height: geo.size.height
+            )
+            shape
+                .fill(
+                    LinearGradient(
+                        colors: [homeCardRGB(top), homeCardRGB(bottom)],
+                        startPoint: UnitPoint(x: line.startX, y: line.startY),
+                        endPoint: UnitPoint(x: line.endX, y: line.endY)
+                    )
+                )
+                .overlay(alignment: .topTrailing) {
+                    if showsWatermark {
+                        HomeCardWatermark(
+                            symbol: symbol,
+                            color: dark
+                                ? homeCardRGB(hueD).opacity(HomeCardFill.Metrics.watermarkDarkOpacity)
+                                : Color.white.opacity(HomeCardFill.Metrics.watermarkLightOpacity)
+                        )
+                    }
+                }
+                .overlay(alignment: .top) {
+                    if dark {
+                        Rectangle()
+                            .fill(Color.white.opacity(HomeCardFill.Metrics.highlightOpacity))
+                            .frame(height: 1)
+                    }
+                }
+                .overlay {
+                    if dark {
+                        shape.strokeBorder(
+                            homeCardRGB(hueD).opacity(HomeCardFill.Metrics.hairlineOpacity),
+                            lineWidth: 1
+                        )
+                    }
+                }
+                .compositingGroup()
+                .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .shadow(
+                    color: dark && drawsShadow ? homeCardRGB(hueD).opacity(HomeCardFill.Metrics.glowOpacity) : Color.clear,
+                    radius: dark && drawsShadow ? HomeCardFill.Metrics.glowBlur : 0,
+                    x: 0,
+                    y: dark && drawsShadow ? HomeCardFill.Metrics.glowY : 0
+                )
+        }
+        .accessibilityHidden(true)
+    }
+}
+
+private struct HomeCardWatermark: View {
+    var symbol: String
+    var color: Color
+
+    var body: some View {
+        let side = HomeCardFill.Metrics.watermarkSide
+        let configuration = UIImage.SymbolConfiguration(pointSize: side, weight: .thin)
+        if let image = UIImage(systemName: symbol, withConfiguration: configuration) {
+            Image(uiImage: image)
+                .renderingMode(.template)
+                .foregroundStyle(color)
+                .frame(width: side, height: side, alignment: .topTrailing)
+                .offset(x: -HomeCardFill.Metrics.watermarkRight, y: -HomeCardFill.Metrics.watermarkTop)
+                .accessibilityHidden(true)
+        }
+    }
+}
+
+private struct HomeCategoryCardButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(RoundedRectangle(cornerRadius: HomeCardFill.Metrics.corner, style: .continuous))
+            .opacity(configuration.isPressed ? 0.92 : 1)
+    }
+}
+
+private func homeCardRGB(_ hex: UInt32) -> Color {
+    Color(
+        red: Double((hex >> 16) & 0xFF) / 255,
+        green: Double((hex >> 8) & 0xFF) / 255,
+        blue: Double(hex & 0xFF) / 255
+    )
+}
+
+// home-category-card-end
 
 #Preview {
     ContentView()

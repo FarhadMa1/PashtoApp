@@ -109,6 +109,16 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
     public var isComplete: Bool {
         practiceTotal > 0 && practiceCompleted >= practiceTotal
     }
+
+    /// Home and Continue share this. A category with no practice lesson stays off both.
+    /// Words and phrases are not required. The Learn tab, ids, and progress counts stay.
+    public static func showsOnHome(practiceTotal: Int) -> Bool {
+        practiceTotal > 0
+    }
+
+    public var showsOnHome: Bool {
+        Self.showsOnHome(practiceTotal: practiceTotal)
+    }
 }
 
 /// A lesson row on the category page.
@@ -333,7 +343,8 @@ public struct MainMenu: Equatable, Sendable {
         for category in ordered {
             let lessons = pairs[category.number]?.map(\.lesson) ?? []
             let practice = lessons.filter { $0.kind == .practice }
-            guard !practice.isEmpty, practice.contains(where: {
+            guard MainMenuCategory.showsOnHome(practiceTotal: practice.count) else { continue }
+            guard practice.contains(where: {
                 !isPracticeDone($0, finished: finishedLessonIDs, learned: learnedItemIDs)
             }) else { continue }
             let completed = practice.filter {
