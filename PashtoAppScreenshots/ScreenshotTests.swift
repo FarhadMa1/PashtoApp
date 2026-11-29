@@ -972,30 +972,30 @@ final class ScreenshotTests: XCTestCase {
             app.buttons["Practice lesson"].waitForExistence(timeout: 15),
             "Time days list did not open. buttons: \(buttonDump(app))"
         )
-        let longWord = storedPronunciation("cha-haar-shan-BA", in: app)
+        let longWord = storedPronunciation("cha-haar-sham-BA", in: app)
         XCTAssertTrue(
             longWord.waitForExistence(timeout: 5),
             "Time days list has no long pronunciation"
         )
-        let shortWord = storedPronunciation("shan-BA", in: app)
+        let shortWord = storedPronunciation("sham-BA", in: app)
         XCTAssertTrue(shortWord.waitForExistence(timeout: 5), "Time days list has no short pronunciation")
-        revealLabel("shan-BA", in: app)
+        revealLabel("sham-BA", in: app)
         let shortHeight = shortWord.frame.height
-        revealLabel("cha-haar-shan-BA", in: app)
+        revealLabel("cha-haar-sham-BA", in: app)
         let longFrame = longWord.frame
-        XCTAssertGreaterThan(shortHeight, 1, "shan-BA was not measured")
+        XCTAssertGreaterThan(shortHeight, 1, "sham-BA was not measured")
         XCTAssertGreaterThan(longFrame.width, 1)
         XCTAssertGreaterThan(longFrame.height, 1)
         XCTAssertGreaterThanOrEqual(
             longFrame.height,
             shortHeight * 1.75,
-            "cha-haar-shan-BA stayed on one line. frame \(longFrame) short \(shortHeight)"
+            "cha-haar-sham-BA stayed on one line. frame \(longFrame) short \(shortHeight)"
         )
         XCTAssertGreaterThanOrEqual(longFrame.minX, app.frame.minX - 1)
         XCTAssertLessThanOrEqual(
             longFrame.maxX,
             app.frame.maxX + 1,
-            "cha-haar-shan-BA is clipped on the right. frame \(longFrame) screen \(app.frame)"
+            "cha-haar-sham-BA is clipped on the right. frame \(longFrame) screen \(app.frame)"
         )
         XCTAssertGreaterThanOrEqual(longFrame.minY, -1)
         settle(1.0)

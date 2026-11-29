@@ -5878,7 +5878,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "شنبه",
-      "pronunciation" : "shan-BA",
+      "pronunciation" : "sham-BA",
       "translit" : "šanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5895,7 +5895,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "یکشنبه",
-      "pronunciation" : "yak-shan-BA",
+      "pronunciation" : "yak-sham-BA",
       "translit" : "yakšanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5912,7 +5912,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "دوشنبه",
-      "pronunciation" : "do-shan-BA",
+      "pronunciation" : "do-sham-BA",
       "translit" : "došanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5929,7 +5929,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "سه شنبه",
-      "pronunciation" : "se-shan-BA",
+      "pronunciation" : "se-sham-BA",
       "translit" : "sešanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5946,7 +5946,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "چهارشنبه",
-      "pronunciation" : "cha-haar-shan-BA",
+      "pronunciation" : "cha-haar-sham-BA",
       "translit" : "čahāršanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5963,7 +5963,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "پنجشنبه",
-      "pronunciation" : "panj-shan-BA",
+      "pronunciation" : "panj-sham-BA",
       "translit" : "panjšanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -6034,7 +6034,7 @@
       "kind" : "phrase",
       "level" : 1,
       "pashto" : "سبا شنبه ده",
-      "pronunciation" : "sa-BAA shan-BA da",
+      "pronunciation" : "sa-BAA sham-BA da",
       "translit" : "sabā́ šanbá da",
       "verification" : {
         "checkedBy" : "Farhad",
