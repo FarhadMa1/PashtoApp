@@ -110,11 +110,14 @@ public struct MainMenuCategory: Equatable, Sendable, Identifiable {
         practiceTotal > 0 && practiceCompleted >= practiceTotal
     }
 
-    /// Home draws the card only when the category has a quiz and a learn or phrases lesson.
-    /// A quiz with no words or phrases, or words with no quiz, stays off Home.
-    /// The Learn tab, ids, and progress counts are unchanged.
+    /// Home and Continue share this. A category with no practice lesson stays off both.
+    /// Words and phrases are not required. The Learn tab, ids, and progress counts stay.
+    public static func showsOnHome(practiceTotal: Int) -> Bool {
+        practiceTotal > 0
+    }
+
     public var showsOnHome: Bool {
-        practiceTotal > 0 && lessons.contains { $0.kind == .learn || $0.kind == .phrases }
+        Self.showsOnHome(practiceTotal: practiceTotal)
     }
 }
 
@@ -340,7 +343,8 @@ public struct MainMenu: Equatable, Sendable {
         for category in ordered {
             let lessons = pairs[category.number]?.map(\.lesson) ?? []
             let practice = lessons.filter { $0.kind == .practice }
-            guard !practice.isEmpty, practice.contains(where: {
+            guard MainMenuCategory.showsOnHome(practiceTotal: practice.count) else { continue }
+            guard practice.contains(where: {
                 !isPracticeDone($0, finished: finishedLessonIDs, learned: learnedItemIDs)
             }) else { continue }
             let completed = practice.filter {

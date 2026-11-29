@@ -164,7 +164,7 @@ struct MainMenuTests {
         #expect(familyOnly.continueTarget?.lessonID == lessonID("l-family-2"))
     }
 
-    @Test func homeShowsACategoryOnlyWithWordsAndAQuiz() throws {
+    @Test func homeHidesACategoryWithNoQuiz() throws {
         let course = try loadReleasedCourse()
         let listed = RootLessonSession.lessons(
             in: course.bundle,
@@ -187,7 +187,7 @@ struct MainMenuTests {
         #expect(shopping.practiceTotal == 1)
         #expect(shopping.lessons.map(\.id) == [lessonID("l-travel-2")])
         #expect(shopping.lessons.allSatisfy { $0.kind == .practice })
-        #expect(!shopping.showsOnHome)
+        #expect(shopping.showsOnHome)
 
         let work = try #require(menu.categories.first { $0.id.rawValue == "u-cat-18" })
         #expect(work.title == "Work & Education")
@@ -203,24 +203,78 @@ struct MainMenuTests {
         #expect(transportation.showsOnHome)
 
         let hidden = menu.categories.filter { !$0.showsOnHome }.map(\.title)
-        #expect(hidden == ["Shopping & Money", "Work & Education"])
+        #expect(hidden == ["Work & Education"])
         #expect(menu.categories.filter(\.showsOnHome).map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-14",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14",
         ])
 
         let home = HomeCategoryGrouping.sections(in: menu.categories.filter(\.showsOnHome))
         #expect(home.map(\.heading) == [nil, "Level 2"])
-        #expect(home[1].categories.map(\.title) == ["Daily Routine", "Transportation & Directions"])
+        #expect(home[1].categories.map(\.title) == [
+            "Daily Routine", "Shopping & Money", "Transportation & Directions",
+        ])
 
         let level1 = menu.categories.filter { ($0.level ?? 1) <= 1 && $0.showsOnHome }
         #expect(HomeCategoryGrouping.sections(in: level1).map(\.heading) == [nil])
 
-        #expect(!homeRuleCategory(kinds: [.practice], practiceTotal: 1).showsOnHome)
+        #expect(homeRuleCategory(kinds: [.practice], practiceTotal: 1).showsOnHome)
         #expect(!homeRuleCategory(kinds: [.phrases], practiceTotal: 0).showsOnHome)
         #expect(!homeRuleCategory(kinds: [.learn], practiceTotal: 0).showsOnHome)
+        #expect(!homeRuleCategory(kinds: [.practice], practiceTotal: 0).showsOnHome)
+        #expect(homeRuleCategory(kinds: [.learn], practiceTotal: 1).showsOnHome)
         #expect(homeRuleCategory(kinds: [.learn, .practice], practiceTotal: 2).showsOnHome)
         #expect(homeRuleCategory(kinds: [.phrases, .practice], practiceTotal: 1).showsOnHome)
+    }
+
+    @Test func continueAfterDailyRoutineSkipsACategoryWithNoQuiz() throws {
+        let course = try loadReleasedCourse()
+        let listed = RootLessonSession.lessons(
+            in: course.bundle,
+            releasedUnitIDs: course.releasedUnitIDs
+        )
+        func menu(_ finished: Set<LessonID>) -> MainMenu {
+            MainMenu.make(
+                in: course.bundle,
+                releasedUnitIDs: course.releasedUnitIDs,
+                finishedLessonIDs: finished,
+                listedLessons: listed
+            )
+        }
+        let fresh = menu([])
+        let daily = try #require(fresh.categories.firstIndex { $0.id.rawValue == "u-cat-11" })
+        let throughDaily = Set(fresh.categories.prefix(through: daily).compactMap(\.categoryNumber))
+        let released = Set(course.releasedUnitIDs)
+        var finished = Set<LessonID>()
+        for unit in course.bundle.units where released.contains(unit.id) {
+            for lesson in unit.lessons where lesson.kind == .practice {
+                if let number = lesson.categoryNumber, throughDaily.contains(number) {
+                    finished.insert(lesson.id)
+                }
+            }
+        }
+        let afterDaily = menu(finished)
+        let target = try #require(afterDaily.continueTarget)
+        let row = try #require(afterDaily.categories.first { $0.id == target.unitID })
+        #expect(row.showsOnHome)
+        #expect(row.practiceTotal > 0)
+        #expect(row.title == "Shopping & Money")
+        #expect(target.unitID == unitID("u-cat-13"))
+        #expect(target.unitLabel == "Shopping & Money")
+        #expect(target.unitLabel != "Work & Education")
+
+        let visibleNumbers = Set(fresh.categories.filter(\.showsOnHome).compactMap(\.categoryNumber))
+        var everyQuiz = Set<LessonID>()
+        for unit in course.bundle.units where released.contains(unit.id) {
+            for lesson in unit.lessons where lesson.kind == .practice {
+                if let number = lesson.categoryNumber, visibleNumbers.contains(number) {
+                    everyQuiz.insert(lesson.id)
+                }
+            }
+        }
+        let afterEveryQuiz = menu(everyQuiz)
+        #expect(afterEveryQuiz.continueTarget == nil)
+        #expect(afterEveryQuiz.categories.contains { $0.title == "Work & Education" && !$0.showsOnHome })
     }
 
     @Test func continueFollowsTheFirstUnitThatStillHasPractice() throws {

@@ -941,15 +941,14 @@ final class ScreenshotTests: XCTestCase {
         return titleTop > app.frame.height * 0.22 && titleTop < app.frame.height * 0.72 && frame.intersects(app.frame)
     }
 
-    /// Scrolls until Numbers, Food, and Transportation are on screen together.
-    /// Shopping and Work stay off Home until they have words or phrases and a quiz.
+    /// Scrolls until Numbers, Food, Shopping, and Transportation are on screen together.
+    /// Work stays off Home until it has a quiz.
     /// The first Home shot stays at the top, before this scroll. At the largest
     /// text size the cards do not fit, so the scroll stops with Numbers
     /// still tappable and as many of the next rows as the list can show.
     private func revealNewCategories(in app: XCUIApplication) {
-        XCTAssertFalse(app.descendants(matching: .any)["u-cat-13"].exists)
         XCTAssertFalse(app.descendants(matching: .any)["u-cat-18"].exists)
-        let rows = ["u-cat-6", "u-cat-9", "u-cat-14"].map {
+        let rows = ["u-cat-6", "u-cat-9", "u-cat-13", "u-cat-14"].map {
             app.descendants(matching: .any)[$0]
         }
         for row in rows {
