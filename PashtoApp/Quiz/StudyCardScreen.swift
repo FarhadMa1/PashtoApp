@@ -1141,6 +1141,7 @@ struct LearnListScreen: View {
                 .accessibilityAction(named: Text(verbatim: "Show save")) {
                     toggleExpanded(row.itemID)
                 }
+                .accessibilityIdentifier(row.itemID.rawValue)
                 if open {
                     SavedToggleButton(
                         saved: saved,
@@ -1155,7 +1156,6 @@ struct LearnListScreen: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.vertical, 10)
-        .accessibilityIdentifier(row.itemID.rawValue)
     }
 
     @AppStorage(SavedItemStore.key) private var savedRaw = "[]"

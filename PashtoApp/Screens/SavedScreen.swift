@@ -176,7 +176,6 @@ struct SavedScreen: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(palette.background.ignoresSafeArea())
-        .accessibilityIdentifier(savedCount == 0 ? "saved-empty" : "saved-list")
         .onAppear(perform: loadStored)
     }
 
@@ -203,6 +202,7 @@ struct SavedScreen: View {
                 .foregroundStyle(palette.text)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(savedCount == 0 ? "saved-empty" : "saved-list")
             if savedCount > 0 {
                 Text(verbatim: SavedCopy.count(savedCount))
                     .font(.subheadline)
@@ -223,7 +223,6 @@ struct SavedScreen: View {
                 }
             }
         }
-        .accessibilityIdentifier("saved-filter")
     }
 
     private var filterLine: some View {
@@ -401,13 +400,13 @@ private struct SavedWordRow: View {
             .onTapGesture(perform: onExpand)
             .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
             .accessibilityAction(named: Text(verbatim: "Show save"), onExpand)
+            .accessibilityIdentifier(entry.id.rawValue)
             if expanded {
                 SavedToggleButton(saved: saved, accent: accent, action: onToggle)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .accessibilityIdentifier(entry.id.rawValue)
     }
 
     private var english: some View {
