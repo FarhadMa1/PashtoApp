@@ -1570,10 +1570,18 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["All"].exists)
             XCTAssertTrue(app.buttons["Words"].exists)
             XCTAssertTrue(app.buttons["Phrases"].exists)
-            let savedPlay = app.buttons.matching(NSPredicate(format: "label == %@ AND hittable == true", "Play"))
-            XCTAssertTrue(savedPlay.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
-            revealInside(savedPlay.firstMatch, in: app)
-            XCTAssertGreaterThanOrEqual(savedPlay.firstMatch.frame.height, 44, "Saved Play is under 44 pt")
+            let plays = app.buttons.matching(NSPredicate(format: "label == %@", "Play"))
+            XCTAssertTrue(plays.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
+            var savedPlay = plays.firstMatch
+            for index in 0..<plays.count {
+                let candidate = plays.element(boundBy: index)
+                if candidate.isHittable {
+                    savedPlay = candidate
+                    break
+                }
+            }
+            revealInside(savedPlay, in: app)
+            XCTAssertGreaterThanOrEqual(savedPlay.frame.height, 44, "Saved Play is under 44 pt")
             settle(0.4)
             shot("audio-saved-list-\(slug)-\(variant)")
         }
