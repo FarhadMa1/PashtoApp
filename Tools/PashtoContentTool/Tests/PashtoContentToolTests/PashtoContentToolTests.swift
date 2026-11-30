@@ -616,7 +616,7 @@ struct MergeTests {
             return item.pashto
         })
         let laterUnits = bundle.units.filter { laterIDs.contains($0.id.rawValue) }
-        #expect(laterUnits.flatMap(\.lessons).count == 56)
+        #expect(laterUnits.flatMap(\.lessons).count == 75)
         #expect(laterUnits.allSatisfy { $0.lessons.allSatisfy(\.letters.isEmpty) })
         #expect(!laterUnits.contains { $0.lessons.contains { $0.id.rawValue.contains("letter") } })
 

@@ -65,11 +65,10 @@ struct UnitsFourToEightTests {
         let bundle = try loadCourse().bundle
         for shared in ["e-tak-see", "e-baa-zaar-cher-ta-day"] {
             #expect(bundle.items.filter { $0.id.rawValue == shared }.count == 1)
-            let introductions = owners(of: shared, role: .introduce, in: bundle)
-            let presentations = owners(of: shared, role: .present, in: bundle)
-            #expect(introductions == ["u-town"])
-            #expect(Set(presentations) == ["u-travel", "u-town"])
+            #expect(owners(of: shared, role: .introduce, in: bundle) == ["u-town"])
         }
+        #expect(Set(owners(of: "e-tak-see", role: .present, in: bundle)) == ["u-travel", "u-town"])
+        #expect(Set(owners(of: "e-baa-zaar-cher-ta-day", role: .present, in: bundle)) == ["u-travel", "u-town", "u-conversation"])
         let around = try #require(StudyCourse.deck(for: lessonID("l-travel-learn-around"), in: bundle))
         #expect(around.title == "Getting around and money")
         let travelTaxi = try #require(around.cards.first { $0.itemID.rawValue == "e-tak-see" })

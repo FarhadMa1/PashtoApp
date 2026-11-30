@@ -68,6 +68,7 @@ public enum CategoryMark {
         case 9: "fork.knife"
         case 10: "bolt"
         case 11: "sun.max"
+        case 12: "house"
         case 13: "cart"
         case 14: "location"
         case 18: "briefcase"

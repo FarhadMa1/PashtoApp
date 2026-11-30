@@ -284,6 +284,45 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    /// Home & Household and Shopping & Money, plus each words list.
+    /// Runs on iPhone SE and iPhone Pro Max. The device is in the filename.
+    func testLevel2Categories() {
+        executionTimeAllowance = 400
+        let slug = requiredScreenshotDevice()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            let basics = showHome(
+                app,
+                variant: variant,
+                failure: "level 2 home did not load. buttons: \(buttonDump(app))"
+            )
+            captureLevel2Home(app, variant: variant, slug: slug)
+            captureCategoryLearnList(
+                app,
+                category: "u-cat-12",
+                lesson: "l-c12-learn-1",
+                title: "Home & Household words",
+                pronunciation: "a-paart-MAAN",
+                count: "0 of 7 words",
+                shotName: "learn-list-home-household-\(slug)-\(variant)"
+            )
+            popToHome(app, basics: basics)
+            captureCategoryLearnList(
+                app,
+                category: "u-cat-13",
+                lesson: "l-c13-learn-1",
+                title: "Shopping & Money words",
+                pronunciation: "doo-KAAN",
+                count: "0 of 6 words",
+                shotName: "learn-list-shopping-money-\(slug)-\(variant)"
+            )
+            popToHome(app, basics: basics)
+        }
+    }
+
     /// `iphone-se` and `iphone-pro-max` become the short names in the file.
     private func homeCardsDeviceToken() -> String {
         switch screenshotDeviceSlug() {
@@ -737,6 +776,79 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
         app.buttons["Pashto"].tap()
         popToHome(app, basics: basics)
+    }
+
+    /// Scrolls until Home & Household and Shopping & Money are both on the home list.
+    private func captureLevel2Home(_ app: XCUIApplication, variant: String, slug: String) {
+        let home = app.descendants(matching: .any)["u-cat-12"]
+        let shopping = app.descendants(matching: .any)["u-cat-13"]
+        XCTAssertTrue(home.waitForExistence(timeout: 15), "Home & Household card is missing. buttons: \(buttonDump(app))")
+        XCTAssertTrue(shopping.waitForExistence(timeout: 5), "Shopping & Money card is missing. buttons: \(buttonDump(app))")
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
+        for _ in 0..<12 {
+            if level2PairIsVisible(home, shopping, in: app) { break }
+            let shop = shopping.frame
+            let homeFrame = home.frame
+            let shoppingBelow = shop.height < 2 || shop.minY > app.frame.height * 0.82
+            let homeAbove = homeFrame.height > 1 && homeFrame.minY < app.frame.height * 0.08
+            if homeAbove && !shoppingBelow {
+                nudgeScroll(scroll, revealingLower: false, portion: 0.12)
+            } else {
+                nudgeScroll(scroll, revealingLower: true, portion: 0.22)
+            }
+        }
+        XCTAssertTrue(
+            level2PairIsVisible(home, shopping, in: app),
+            "Home & Household and Shopping & Money are not both on screen. home \(home.frame) shopping \(shopping.frame) app \(app.frame)"
+        )
+        XCTAssertTrue(home.label.contains("Home & Household"), "home label \(home.label)")
+        XCTAssertTrue(shopping.label.contains("Shopping & Money"), "shopping label \(shopping.label)")
+        XCTAssertFalse(home.label.contains("\u{00AD}"), "Home & Household is hyphenated. \(home.label)")
+        XCTAssertFalse(shopping.label.contains("\u{00AD}"), "Shopping & Money is hyphenated. \(shopping.label)")
+        settle(0.4)
+        shot("home-level2-cat12-13-\(slug)-\(variant)")
+    }
+
+    /// Both titles are on screen, with Home & Household above Shopping & Money.
+    private func level2PairIsVisible(_ home: XCUIElement, _ shopping: XCUIElement, in app: XCUIApplication) -> Bool {
+        let homeFrame = home.frame
+        let shopFrame = shopping.frame
+        guard homeFrame.width > 1, homeFrame.height > 1, shopFrame.width > 1, shopFrame.height > 1 else {
+            return false
+        }
+        let height = app.frame.height
+        let homeTitle = homeFrame.minY > height * 0.06 && homeFrame.minY < height * 0.62
+        let shopTitle = shopFrame.minY > homeFrame.minY + 8 && shopFrame.minY < height * 0.9
+        return homeTitle && shopTitle && homeFrame.maxX <= app.frame.width + 2
+    }
+
+    /// A category words list, the same kind of shot as Daily Routine.
+    private func captureCategoryLearnList(
+        _ app: XCUIApplication,
+        category: String,
+        lesson: String,
+        title: String,
+        pronunciation: String,
+        count: String,
+        shotName: String
+    ) {
+        openInList(category, in: app)
+        openInList(lesson, in: app)
+        XCTAssertTrue(
+            app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+            "\(title) did not open. buttons: \(buttonDump(app))"
+        )
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), "missing title \(title)")
+        XCTAssertTrue(app.staticTexts[count].waitForExistence(timeout: 5), "missing \(count)")
+        XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "\(title) has no Play button")
+        let spoken = storedPronunciation(pronunciation, in: app)
+        XCTAssertTrue(spoken.waitForExistence(timeout: 5), "\(title) has no \(pronunciation)")
+        revealLabel(pronunciation, in: app)
+        settle(1.0)
+        shot(shotName)
+        XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
+        app.buttons["Pashto"].tap()
     }
 
     /// The Food & Drinks learn list: juice is the first word.

@@ -79,10 +79,10 @@ struct MainMenuTests {
         )
         #expect(fresh.categories.map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-12", "u-cat-13", "u-cat-14", "u-cat-18",
         ])
-        #expect(fresh.categories.map(\.practiceCompleted) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-        #expect(fresh.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
+        #expect(fresh.categories.map(\.practiceCompleted) == [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+        #expect(fresh.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 5, 5, 3, 0])
         #expect(fresh.categories.map(\.label) == [
             "Greetings & Goodbyes",
             "Basic Responses & Expressions",
@@ -95,13 +95,14 @@ struct MainMenuTests {
             "Food & Drinks",
             "Common Verbs",
             "Daily Routine",
+            "Home & Household",
             "Shopping & Money",
             "Transportation & Directions",
             "Work & Education",
         ])
         #expect(fresh.categories.map(\.colorFamily) == [
             "saffron", "lapis", "teal", "cocoa", "rose", "sky", "olive", "magenta",
-            "orange", "jade", "olive", "slate", "violet", "lapis",
+            "orange", "jade", "olive", "cocoa", "slate", "violet", "lapis",
         ])
         #expect(fresh.continueTarget?.lessonID == lessonID("l-c1-learn-1"))
         #expect(fresh.continueTarget?.unitLabel == "Greetings & Goodbyes")
@@ -116,8 +117,8 @@ struct MainMenuTests {
             finishedLessonIDs: finished,
             listedLessons: listed
         )
-        #expect(menu.categories.map(\.practiceCompleted) == [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0])
-        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
+        #expect(menu.categories.map(\.practiceCompleted) == [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
+        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 5, 5, 3, 0])
         #expect(menu.categories[0].fraction == 0.2)
         #expect(menu.categories[0].isComplete == false)
         #expect(menu.categories[1].fraction == 0)
@@ -178,15 +179,23 @@ struct MainMenuTests {
         )
         #expect(menu.categories.map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-12", "u-cat-13", "u-cat-14", "u-cat-18",
         ])
-        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 1, 3, 0])
+        #expect(menu.categories.map(\.practiceTotal) == [5, 5, 5, 5, 7, 6, 6, 5, 8, 5, 4, 5, 5, 3, 0])
 
         let shopping = try #require(menu.categories.first { $0.id.rawValue == "u-cat-13" })
         #expect(shopping.title == "Shopping & Money")
-        #expect(shopping.practiceTotal == 1)
-        #expect(shopping.lessons.map(\.id) == [lessonID("l-travel-2")])
-        #expect(shopping.lessons.allSatisfy { $0.kind == .practice })
+        #expect(shopping.practiceTotal == 5)
+        #expect(shopping.lessons.map(\.id) == [
+            lessonID("l-travel-2"),
+            lessonID("l-c13-learn-1"), lessonID("l-c13-learn-2"), lessonID("l-c13-learn-3"),
+            lessonID("l-c13-phrases-1"), lessonID("l-c13-phrases-2"),
+            lessonID("l-c13-quiz-1"), lessonID("l-c13-quiz-2"),
+            lessonID("l-c13-quiz-3"), lessonID("l-c13-quiz-4"),
+        ])
+        #expect(shopping.lessons.contains { $0.kind == .learn })
+        #expect(shopping.lessons.contains { $0.kind == .phrases })
+        #expect(shopping.lessons.contains { $0.id == lessonID("l-travel-2") && $0.kind == .practice })
         #expect(shopping.showsOnHome)
 
         let work = try #require(menu.categories.first { $0.id.rawValue == "u-cat-18" })
@@ -206,13 +215,13 @@ struct MainMenuTests {
         #expect(hidden == ["Work & Education"])
         #expect(menu.categories.filter(\.showsOnHome).map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-12", "u-cat-13", "u-cat-14",
         ])
 
         let home = HomeCategoryGrouping.sections(in: menu.categories.filter(\.showsOnHome))
         #expect(home.map(\.heading) == [nil, "Level 2"])
         #expect(home[1].categories.map(\.title) == [
-            "Daily Routine", "Shopping & Money", "Transportation & Directions",
+            "Daily Routine", "Home & Household", "Shopping & Money", "Transportation & Directions",
         ])
 
         let level1 = menu.categories.filter { ($0.level ?? 1) <= 1 && $0.showsOnHome }
@@ -258,9 +267,9 @@ struct MainMenuTests {
         let row = try #require(afterDaily.categories.first { $0.id == target.unitID })
         #expect(row.showsOnHome)
         #expect(row.practiceTotal > 0)
-        #expect(row.title == "Shopping & Money")
-        #expect(target.unitID == unitID("u-cat-13"))
-        #expect(target.unitLabel == "Shopping & Money")
+        #expect(row.title == "Home & Household")
+        #expect(target.unitID == unitID("u-cat-12"))
+        #expect(target.unitLabel == "Home & Household")
         #expect(target.unitLabel != "Work & Education")
 
         let visibleNumbers = Set(fresh.categories.filter(\.showsOnHome).compactMap(\.categoryNumber))

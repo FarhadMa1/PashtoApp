@@ -38,6 +38,7 @@ struct FamilyWordListTests {
             "u-travel": travel,
             "u-time": time,
             "u-town": town,
+            "u-conversation": ["e-tash-naab", "e-pay-se"],
         ]
 
         for showsPronunciation in [true, false] {
@@ -103,6 +104,8 @@ struct FamilyWordListTests {
             "u-cat-3": ["e-koraney"],
             "u-cat-5": family,
             "u-cat-7": time,
+            "u-cat-12": ["e-tash-naab"],
+            "u-cat-13": ["e-pay-se"],
             "u-cat-14": travel,
         ]
         for category in menu.categories {

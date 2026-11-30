@@ -2303,38 +2303,6 @@
       "item": "e-mras-ta-wu-kray"
     },
     {
-      "category": 13,
-      "item": "e-pay-se"
-    },
-    {
-      "category": 13,
-      "item": "e-graan"
-    },
-    {
-      "category": 13,
-      "item": "e-ar-zaan"
-    },
-    {
-      "category": 13,
-      "item": "e-mras-ta"
-    },
-    {
-      "category": 13,
-      "item": "e-za-ti-kat-ghwaa-ram"
-    },
-    {
-      "category": 13,
-      "item": "e-daa-pa-tso-day"
-    },
-    {
-      "category": 13,
-      "item": "e-der-graan-day"
-    },
-    {
-      "category": 13,
-      "item": "e-mras-ta-wu-kray"
-    },
-    {
       "category": 11,
       "item": "e-paa-tse-dal"
     },
@@ -2457,6 +2425,278 @@
     {
       "category": 11,
       "item": "e-maa-khaam-dey-wee-nam"
+    },
+    {
+      "category": 12,
+      "item": "e-kor"
+    },
+    {
+      "category": 12,
+      "item": "e-a-paart-maan"
+    },
+    {
+      "category": 12,
+      "item": "e-kota"
+    },
+    {
+      "category": 12,
+      "item": "e-da-khob-ko-ta"
+    },
+    {
+      "category": 12,
+      "item": "e-tash-naab"
+    },
+    {
+      "category": 12,
+      "item": "e-pakh-lan-dzay"
+    },
+    {
+      "category": 12,
+      "item": "e-da-naas-tey-ko-ta"
+    },
+    {
+      "category": 12,
+      "item": "e-dar-waa-za"
+    },
+    {
+      "category": 12,
+      "item": "e-kar-kay"
+    },
+    {
+      "category": 12,
+      "item": "e-farsh"
+    },
+    {
+      "category": 12,
+      "item": "e-de-waal"
+    },
+    {
+      "category": 12,
+      "item": "e-chat"
+    },
+    {
+      "category": 12,
+      "item": "e-kat"
+    },
+    {
+      "category": 12,
+      "item": "e-kawch"
+    },
+    {
+      "category": 12,
+      "item": "e-mez"
+    },
+    {
+      "category": 12,
+      "item": "e-chaw-kay"
+    },
+    {
+      "category": 12,
+      "item": "e-yakh-chaal"
+    },
+    {
+      "category": 12,
+      "item": "e-gaaz"
+    },
+    {
+      "category": 12,
+      "item": "e-da-kaa-lo-meen-dza-lo-maa-sheen"
+    },
+    {
+      "category": 12,
+      "item": "e-tsa-raagh"
+    },
+    {
+      "category": 12,
+      "item": "e-kee-lee"
+    },
+    {
+      "category": 12,
+      "item": "e-za-pa-kor-ke-yam"
+    },
+    {
+      "category": 12,
+      "item": "e-ta-pa-kor-ke-ye"
+    },
+    {
+      "category": 12,
+      "item": "e-da-na-na-raa-sha"
+    },
+    {
+      "category": 12,
+      "item": "e-dar-waa-za-ban-da-ka-ra"
+    },
+    {
+      "category": 12,
+      "item": "e-kar-kay-khlaa-sa-ka-ra"
+    },
+    {
+      "category": 12,
+      "item": "e-tsa-raagh-mar-ka-ra"
+    },
+    {
+      "category": 12,
+      "item": "e-zmaa-kee-lee-cher-ta-dee"
+    },
+    {
+      "category": 12,
+      "item": "e-khpa-la-ko-ta-paa-ka-ka-ra"
+    },
+    {
+      "category": 12,
+      "item": "e-kor-yakh-day"
+    },
+    {
+      "category": 12,
+      "item": "e-za-pa-pakh-lan-dzee-ke-yam"
+    },
+    {
+      "category": 12,
+      "item": "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da"
+    },
+    {
+      "category": 12,
+      "item": "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey"
+    },
+    {
+      "category": 12,
+      "item": "e-za-por-ta-dzam"
+    },
+    {
+      "category": 12,
+      "item": "e-pa-tash-naab-ke-tsok-shta"
+    },
+    {
+      "category": 13,
+      "item": "e-doo-kaan"
+    },
+    {
+      "category": 13,
+      "item": "e-baa-zaar"
+    },
+    {
+      "category": 13,
+      "item": "e-ma-ghaa-za"
+    },
+    {
+      "category": 13,
+      "item": "e-qee-mat"
+    },
+    {
+      "category": 13,
+      "item": "e-pay-se"
+    },
+    {
+      "category": 13,
+      "item": "e-nagh-de-pay-se"
+    },
+    {
+      "category": 13,
+      "item": "e-kaart"
+    },
+    {
+      "category": 13,
+      "item": "e-graan"
+    },
+    {
+      "category": 13,
+      "item": "e-ar-zaan"
+    },
+    {
+      "category": 13,
+      "item": "e-takh-feef"
+    },
+    {
+      "category": 13,
+      "item": "e-ar-zaan-plor"
+    },
+    {
+      "category": 13,
+      "item": "e-saa-yiz"
+    },
+    {
+      "category": 13,
+      "item": "e-rang"
+    },
+    {
+      "category": 13,
+      "item": "e-ra-seed"
+    },
+    {
+      "category": 13,
+      "item": "e-paa-te-pay-se"
+    },
+    {
+      "category": 13,
+      "item": "e-ba-twa"
+    },
+    {
+      "category": 13,
+      "item": "e-mush-ta-ree"
+    },
+    {
+      "category": 13,
+      "item": "e-plo-run-kay"
+    },
+    {
+      "category": 13,
+      "item": "e-daa-pa-tso-day"
+    },
+    {
+      "category": 13,
+      "item": "e-der-graan-day"
+    },
+    {
+      "category": 13,
+      "item": "e-lag-ye-ar-zaan-ka-ra"
+    },
+    {
+      "category": 13,
+      "item": "e-bal-saa-yiz-la-ray"
+    },
+    {
+      "category": 13,
+      "item": "e-za-yaw-aa-ze-go-ram"
+    },
+    {
+      "category": 13,
+      "item": "e-za-daa-a-khis-tal-ghwaa-ram"
+    },
+    {
+      "category": 13,
+      "item": "e-pa-kaart-pay-se-war-ko-laay-sham"
+    },
+    {
+      "category": 13,
+      "item": "e-nagh-de-pay-se-akh-lay"
+    },
+    {
+      "category": 13,
+      "item": "e-baa-zaar-cher-ta-day"
+    },
+    {
+      "category": 13,
+      "item": "e-daa-pa-tor-rang-la-ray"
+    },
+    {
+      "category": 13,
+      "item": "e-daa-a-ghos-ta-laay-sham"
+    },
+    {
+      "category": 13,
+      "item": "e-daa-akh-lam"
+    },
+    {
+      "category": 13,
+      "item": "e-ra-seed-raa-ko-laay-shay"
+    },
+    {
+      "category": 13,
+      "item": "e-za-dom-ra-pay-se-na-la-ram"
+    },
+    {
+      "category": 13,
+      "item": "e-aa-khir-ye-pa-tso-war-ko-wey"
     }
   ]
 }

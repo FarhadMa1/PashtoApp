@@ -6,7 +6,7 @@ name: Screenshots
 # on an iPhone simulator.
 # Light, dark, and the largest accessibility text size.
 # Light also captures the Greetings list with Bold Text.
-# XL is five tests. Lists include cha-haar-shan-BA. Quiz is the family
+# XL is five tests. Lists include cha-haar-sham-BA. Quiz is the family
 # lesson, the celebration, and the daily word. The note tests open one card each.
 # The shell test is the tabs, Speak, Profile, and the reset dialog.
 # Category overview is captured again on iPhone SE (3rd generation) and an
@@ -17,6 +17,9 @@ name: Screenshots
 # They also capture Saved and the Continue card: learn-saved-row,
 # saved-list, saved-empty, saved-row-expanded, and home-continue,
 # each on iPhone SE and iPhone Pro Max in light, dark, and XL.
+# The same two devices capture Home & Household and Shopping & Money:
+# home-level2-cat12-13, learn-list-home-household, and
+# learn-list-shopping-money, in light, dark, and XL.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
 # maximum has to be at least 400 or Xcode clamps that request.
 # The app a learner launches is unchanged.
@@ -269,6 +272,7 @@ jobs:
                 -resultBundlePath "${results}/category-${slug}.xcresult" \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testCategoryOverview \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testHomeCardsB \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testLevel2Categories \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedRowAndEmpty \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedListAndExpanded \
                 -parallel-testing-enabled NO \
