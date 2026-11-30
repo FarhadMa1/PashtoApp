@@ -112,6 +112,9 @@ final class AppModel {
         startedReview != nil
     }
 
+    /// The installed course. Saved ids that are not in it stay stored.
+    var contentBundle: ContentBundle? { course }
+
     /// Released units for the home, in course order. Practice progress ignores learn and phrases.
     var mainMenu: MainMenu {
         guard let course else {

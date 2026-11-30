@@ -14,6 +14,9 @@ name: Screenshots
 # The same two devices capture the Home category cards as
 # home-cards-b-se-light, home-cards-b-promax-dark, home-cards-b-se-xl,
 # home-cards-b-promax-xl, and the other light, dark, and XL pairs.
+# They also capture Saved and the Continue card: learn-saved-row,
+# saved-list, saved-empty, saved-row-expanded, and home-continue,
+# each on iPhone SE and iPhone Pro Max in light, dark, and XL.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
 # maximum has to be at least 400 or Xcode clamps that request.
 # The app a learner launches is unchanged.
@@ -266,6 +269,8 @@ jobs:
                 -resultBundlePath "${results}/category-${slug}.xcresult" \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testCategoryOverview \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testHomeCardsB \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedRowAndEmpty \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedListAndExpanded \
                 -parallel-testing-enabled NO \
                 -testLanguage en \
                 -testRegion en_US \

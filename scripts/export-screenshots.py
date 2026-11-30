@@ -63,7 +63,39 @@ EXTRA = [
     "home-cards-b-promax-dark.png",
     "home-cards-b-promax-xl.png",
 ]
-EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA
+SAVED = [
+    "learn-saved-row-iphone-se-light.png",
+    "learn-saved-row-iphone-se-dark.png",
+    "learn-saved-row-iphone-se-xl.png",
+    "learn-saved-row-iphone-pro-max-light.png",
+    "learn-saved-row-iphone-pro-max-dark.png",
+    "learn-saved-row-iphone-pro-max-xl.png",
+    "saved-list-iphone-se-light.png",
+    "saved-list-iphone-se-dark.png",
+    "saved-list-iphone-se-xl.png",
+    "saved-list-iphone-pro-max-light.png",
+    "saved-list-iphone-pro-max-dark.png",
+    "saved-list-iphone-pro-max-xl.png",
+    "saved-empty-iphone-se-light.png",
+    "saved-empty-iphone-se-dark.png",
+    "saved-empty-iphone-se-xl.png",
+    "saved-empty-iphone-pro-max-light.png",
+    "saved-empty-iphone-pro-max-dark.png",
+    "saved-empty-iphone-pro-max-xl.png",
+    "saved-row-expanded-iphone-se-light.png",
+    "saved-row-expanded-iphone-se-dark.png",
+    "saved-row-expanded-iphone-se-xl.png",
+    "saved-row-expanded-iphone-pro-max-light.png",
+    "saved-row-expanded-iphone-pro-max-dark.png",
+    "saved-row-expanded-iphone-pro-max-xl.png",
+    "home-continue-iphone-se-light.png",
+    "home-continue-iphone-se-dark.png",
+    "home-continue-iphone-se-xl.png",
+    "home-continue-iphone-pro-max-light.png",
+    "home-continue-iphone-pro-max-dark.png",
+    "home-continue-iphone-pro-max-xl.png",
+]
+EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA + SAVED
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MIN_BYTES = 20_000
 

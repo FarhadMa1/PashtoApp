@@ -363,6 +363,7 @@
 		ABF76D9A0328588F28770586 /* e-lam-baa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0816B3F62331C11A6A25EB29 /* e-lam-baa.m4a */; };
 		AC1EAC1EC352D45239181DDA /* e-ha-gha-tsok-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 09BDD77DAB59BD9F62097C67 /* e-ha-gha-tsok-day.m4a */; };
 		AC2D9E6A727C4746B1710CBD /* e-yaw.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BC3E39045A5E37D9801C14F3 /* e-yaw.m4a */; };
+		AC8814621F0082A70C14D9DB /* SavedScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 788A0817F474E0FDFD07EC8C /* SavedScreen.swift */; };
 		ACA0F93F5A86B3E35EF6AEF0 /* e-staa-pa-lee-do-der-kho-shaa-la-shwam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1B5F1E820DB30165E5120844 /* e-staa-pa-lee-do-der-kho-shaa-la-shwam.m4a */; };
 		ACC1187BC3B6C16844403B88 /* e-hagha-xa-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 30013C94754F2E32EDCB672E /* e-hagha-xa-day.m4a */; };
 		AD0D2667159CE0216C344E98 /* e-dre-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9EB6D0667C305E3753913B90 /* e-dre-yam.m4a */; };
@@ -722,6 +723,7 @@
 		77F9E036F91C03490E8A4D60 /* e-zmaa-wror-la-maa-ma-shar-day.m4a */ = {isa = PBXFileReference; path = "e-zmaa-wror-la-maa-ma-shar-day.m4a"; sourceTree = "<group>"; };
 		784BF9FB43C44675292027B4 /* e-awyaa.m4a */ = {isa = PBXFileReference; path = "e-awyaa.m4a"; sourceTree = "<group>"; };
 		78690B33046550806F60EE97 /* e-no-las.m4a */ = {isa = PBXFileReference; path = "e-no-las.m4a"; sourceTree = "<group>"; };
+		788A0817F474E0FDFD07EC8C /* SavedScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedScreen.swift; sourceTree = "<group>"; };
 		79E5D39F90CA2B170623388C /* e-sabzee.m4a */ = {isa = PBXFileReference; path = "e-sabzee.m4a"; sourceTree = "<group>"; };
 		7A03267A995370F25FE00922 /* e-do-shan-ba.m4a */ = {isa = PBXFileReference; path = "e-do-shan-ba.m4a"; sourceTree = "<group>"; };
 		7A80A3FB95ED102459CD22B5 /* e-saa-ni-ya.m4a */ = {isa = PBXFileReference; path = "e-saa-ni-ya.m4a"; sourceTree = "<group>"; };
@@ -1548,6 +1550,7 @@
 		CE44CDBB94AD9DB399E5CBDE /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				788A0817F474E0FDFD07EC8C /* SavedScreen.swift */,
 				D21AAA7CC3D9B78DB7765A80 /* StorageErrorScreen.swift */,
 				03606A3D0DC163D1BA0057F3 /* UpdateNeededScreen.swift */,
 				43FAB0CAF8C6C464D567E987 /* WelcomeBackScreen.swift */,
@@ -2174,6 +2177,7 @@
 				34530E6D82D36161371A9BEB /* PronunciationText.swift in Sources */,
 				4287AF1D7F6A09BCAFDA908A /* QuizScreen.swift in Sources */,
 				980EAFAB2A22F95D11E40DB6 /* RootView.swift in Sources */,
+				AC8814621F0082A70C14D9DB /* SavedScreen.swift in Sources */,
 				C7FB99C8D9388789E64DC142 /* StorageErrorScreen.swift in Sources */,
 				102C4C95B75514AFA77EE9C8 /* StudyCardScreen.swift in Sources */,
 				7C3CF5EEC47EF612EE538B95 /* UpdateNeededScreen.swift in Sources */,
