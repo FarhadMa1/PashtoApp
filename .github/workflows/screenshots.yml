@@ -24,7 +24,9 @@ name: Screenshots
 # maximum has to be at least 400 or Xcode clamps that request.
 # The app a learner launches is unchanged.
 # SE and Pro Max home cards run after the main set. A slow simulator boot
-# used the whole hour before those Pro Max shots, so the job allows 75 minutes.
+# used the whole hour before those Pro Max shots. Home & Household and
+# Shopping & Money are captured on the same two phones, so the job allows
+# 90 minutes.
 on:
   pull_request:
   workflow_dispatch:
@@ -40,7 +42,7 @@ jobs:
   screenshots:
     name: iOS screenshots
     runs-on: macos-15
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - name: Checkout
         uses: actions/checkout@v4

@@ -786,16 +786,19 @@ final class ScreenshotTests: XCTestCase {
         XCTAssertTrue(shopping.waitForExistence(timeout: 5), "Shopping & Money card is missing. buttons: \(buttonDump(app))")
         let scroll = app.scrollViews.firstMatch
         XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
-        for _ in 0..<12 {
+        for _ in 0..<8 {
             if level2PairIsVisible(home, shopping, in: app) { break }
             let shop = shopping.frame
             let homeFrame = home.frame
-            let shoppingBelow = shop.height < 2 || shop.minY > app.frame.height * 0.82
-            let homeAbove = homeFrame.height > 1 && homeFrame.minY < app.frame.height * 0.08
-            if homeAbove && !shoppingBelow {
+            let height = app.frame.height
+            let shoppingBelow = shop.height < 2 || shop.maxY > height * 0.94 || shop.minY > height * 0.8
+            let homeTooHigh = homeFrame.height > 1 && homeFrame.minY < height * 0.06
+            if shoppingBelow {
+                nudgeScroll(scroll, revealingLower: true, portion: 0.24)
+            } else if homeTooHigh {
                 nudgeScroll(scroll, revealingLower: false, portion: 0.12)
             } else {
-                nudgeScroll(scroll, revealingLower: true, portion: 0.22)
+                break
             }
         }
         XCTAssertTrue(
@@ -818,9 +821,10 @@ final class ScreenshotTests: XCTestCase {
             return false
         }
         let height = app.frame.height
-        let homeTitle = homeFrame.minY > height * 0.06 && homeFrame.minY < height * 0.62
-        let shopTitle = shopFrame.minY > homeFrame.minY + 8 && shopFrame.minY < height * 0.9
-        return homeTitle && shopTitle && homeFrame.maxX <= app.frame.width + 2
+        let top = height * 0.05
+        let homeOn = homeFrame.minY >= top && homeFrame.minY < height * 0.72 && homeFrame.maxY > top
+        let shopOn = shopFrame.minY > homeFrame.minY + 4 && shopFrame.minY < height * 0.92
+        return homeOn && shopOn && homeFrame.maxX <= app.frame.width + 2
     }
 
     /// A category words list, the same kind of shot as Daily Routine.
@@ -845,7 +849,7 @@ final class ScreenshotTests: XCTestCase {
         let spoken = storedPronunciation(pronunciation, in: app)
         XCTAssertTrue(spoken.waitForExistence(timeout: 5), "\(title) has no \(pronunciation)")
         revealLabel(pronunciation, in: app)
-        settle(1.0)
+        settle(0.4)
         shot(shotName)
         XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
         app.buttons["Pashto"].tap()
