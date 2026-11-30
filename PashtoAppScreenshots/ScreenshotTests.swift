@@ -1497,20 +1497,20 @@ final class ScreenshotTests: XCTestCase {
         print("warning: audio screenshot: \(message)")
     }
 
-    /// One match, or nil. A miss does not fail the audio screenshot test.
-    private func audioFound(_ element: XCUIElement, timeout: TimeInterval, name: String) -> XCUIElement? {
-        if element.waitForExistence(timeout: timeout) {
-            return element
+    /// One immediate lookup. A miss does not fail the audio screenshot test.
+    private func audioSeen(_ element: XCUIElement, name: String) -> Bool {
+        if element.exists {
+            return true
         }
         audioWarn("\(name) was not found")
-        return nil
+        return false
     }
 
     /// Taps when the control is on screen. Otherwise logs a warning.
-    private func audioTap(_ element: XCUIElement, timeout: TimeInterval, name: String) {
-        guard let found = audioFound(element, timeout: timeout, name: name) else { return }
-        if found.isHittable {
-            found.tap()
+    private func audioTap(_ element: XCUIElement, name: String) {
+        guard audioSeen(element, name: name) else { return }
+        if element.isHittable {
+            element.tap()
             return
         }
         audioWarn("\(name) was not hittable")
@@ -1519,14 +1519,14 @@ final class ScreenshotTests: XCTestCase {
     /// Opens a list row. One short swipe, then a warning if it still cannot be tapped.
     private func audioOpen(_ identifier: String, in app: XCUIApplication) {
         let button = app.buttons[identifier].firstMatch
-        guard let found = audioFound(button, timeout: 2, name: identifier) else { return }
-        if found.isHittable {
-            found.tap()
+        guard audioSeen(button, name: identifier) else { return }
+        if button.isHittable {
+            button.tap()
             return
         }
         app.swipeUp()
-        if found.exists, found.isHittable {
-            found.tap()
+        if button.exists, button.isHittable {
+            button.tap()
             return
         }
         audioWarn("\(identifier) was not hittable")
@@ -1536,7 +1536,8 @@ final class ScreenshotTests: XCTestCase {
     /// A missing control is a warning. The shot is still taken.
     /// SE and Pro Max only. The playing row is drawn, and no clip is started.
     func testAudioButtons() {
-        executionTimeAllowance = 180
+        // The category step's default of 180 kills this test and restarts the device run.
+        executionTimeAllowance = 520
         let slug = requiredScreenshotDevice()
         let app = XCUIApplication()
         for variant in ["light", "dark", "xl"] {
@@ -1550,56 +1551,61 @@ final class ScreenshotTests: XCTestCase {
             XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
             app.launch()
             let basics = app.buttons["u-cat-1"].firstMatch
-            if audioFound(basics, timeout: 5, name: "home category") == nil {
-                audioTap(app.buttons["Start review"].firstMatch, timeout: 2, name: "Start review")
-                if basics.waitForExistence(timeout: 3) == false {
+            if basics.waitForExistence(timeout: 5) == false {
+                let start = app.buttons["Start review"].firstMatch
+                if start.exists, start.isHittable {
+                    start.tap()
+                }
+                if basics.exists == false {
                     audioWarn("home did not show a category")
                 }
             }
-            if app.staticTexts["Word of the day"].firstMatch.waitForExistence(timeout: 2) == false {
+            if app.staticTexts["Word of the day"].firstMatch.exists == false {
                 audioWarn("home has no Word of the day")
             }
-            if let homePlay = audioFound(app.buttons["Play"].firstMatch, timeout: 2, name: "Word of the day Play") {
-                if homePlay.frame.height < 44 {
-                    audioWarn("Word of the day Play is under 44 pt")
-                }
+            let homePlay = app.buttons["Play"].firstMatch
+            if audioSeen(homePlay, name: "Word of the day Play"), homePlay.frame.height < 44 {
+                audioWarn("Word of the day Play is under 44 pt")
             }
-            if app.buttons["Show meaning"].firstMatch.waitForExistence(timeout: 1) == false {
+            if app.buttons["Show meaning"].firstMatch.exists == false {
                 audioWarn("Show meaning was not found")
             }
-            let pronunciation = app.descendants(matching: .any)
-                .matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
-            if pronunciation.waitForExistence(timeout: 2) == false {
+            let pronunciation = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
+            if pronunciation.exists == false {
                 audioWarn("Word of the day has no pronunciation")
             }
             shot("audio-daily-word-\(slug)-\(variant)")
 
             audioOpen("u-cat-2", in: app)
             audioOpen("l-basics-learn-polite", in: app)
-            if app.buttons["Practice lesson"].firstMatch.waitForExistence(timeout: 2) == false {
+            if app.buttons["Practice lesson"].firstMatch.exists == false {
                 audioWarn("Polite words list did not open")
             }
-            if app.descendants(matching: .any)["e-ho"].firstMatch.waitForExistence(timeout: 2) == false {
+            if app.staticTexts["e-ho"].firstMatch.exists == false, app.buttons["e-ho"].firstMatch.exists == false {
                 audioWarn("playing row was not found")
             }
-            if app.buttons["Play"].firstMatch.waitForExistence(timeout: 2) == false {
+            if app.buttons["Play"].firstMatch.exists == false {
                 audioWarn("Learn list has no Play button")
             }
             shot("audio-learn-playing-\(slug)-\(variant)")
 
-            audioTap(app.buttons["Pashto"].firstMatch, timeout: 2, name: "back")
-            audioTap(tabButton("Learn", in: app).firstMatch, timeout: 2, name: "Learn tab")
-            audioTap(app.buttons["saved-row"].firstMatch, timeout: 2, name: "Saved row")
-            if app.staticTexts["Hello"].firstMatch.waitForExistence(timeout: 2) == false {
+            audioTap(app.buttons["Pashto"].firstMatch, name: "back")
+            let learnTab = app.tabBars.buttons["Learn"].firstMatch
+            if learnTab.exists {
+                audioTap(learnTab, name: "Learn tab")
+            } else {
+                audioTap(app.buttons["Learn"].firstMatch, name: "Learn tab")
+            }
+            audioTap(app.buttons["saved-row"].firstMatch, name: "Saved row")
+            if app.staticTexts["Hello"].firstMatch.exists == false {
                 audioWarn("Saved list has no word with audio")
             }
-            if app.staticTexts["taxi"].firstMatch.waitForExistence(timeout: 1) == false {
+            if app.staticTexts["taxi"].firstMatch.exists == false {
                 audioWarn("Saved list has no word without audio")
             }
-            if let savedPlay = audioFound(app.buttons["Play"].firstMatch, timeout: 2, name: "Saved Play") {
-                if savedPlay.frame.height < 44 {
-                    audioWarn("Saved Play is under 44 pt")
-                }
+            let savedPlay = app.buttons["Play"].firstMatch
+            if audioSeen(savedPlay, name: "Saved Play"), savedPlay.frame.height < 44 {
+                audioWarn("Saved Play is under 44 pt")
             }
             shot("audio-saved-list-\(slug)-\(variant)")
         }
