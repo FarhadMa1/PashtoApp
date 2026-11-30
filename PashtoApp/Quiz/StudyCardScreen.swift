@@ -744,10 +744,14 @@ struct PronunciationPlayButton: View {
 
     var body: some View {
         Button(action: action) {
-            icon
-                .frame(width: 30, height: 30)
-                .background(tint.opacity(0.16), in: Circle())
+            Color.clear
                 .frame(width: 44, height: 44)
+                .overlay {
+                    icon
+                        .frame(width: 30, height: 30)
+                        .background(tint.opacity(0.16), in: Circle())
+                }
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
