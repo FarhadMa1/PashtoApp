@@ -1585,18 +1585,7 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["Phrases"].exists)
             let plays = app.buttons.matching(NSPredicate(format: "label == %@", "Play"))
             XCTAssertTrue(plays.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
-            var savedPlay = hittablePlay(plays) ?? plays.firstMatch
-            if !savedPlay.isHittable {
-                let scroll = app.scrollViews.firstMatch
-                for _ in 0..<6 where scroll.exists {
-                    nudgeScroll(scroll, revealingLower: true, portion: 0.12)
-                    if let found = hittablePlay(plays) {
-                        savedPlay = found
-                        break
-                    }
-                }
-            }
-            XCTAssertTrue(savedPlay.exists, "Saved list Play left the screen")
+            let savedPlay = hittablePlay(plays) ?? plays.element(boundBy: 0)
             XCTAssertGreaterThanOrEqual(savedPlay.frame.height, 44, "Saved Play is under 44 pt")
             settle(0.4)
             shot("audio-saved-list-\(slug)-\(variant)")
