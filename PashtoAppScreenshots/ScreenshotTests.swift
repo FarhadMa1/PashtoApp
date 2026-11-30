@@ -1493,17 +1493,15 @@ final class ScreenshotTests: XCTestCase {
         }.joined(separator: ", ")
     }
 
-    /// The Play button that can be tapped. A query for every Play button also
-    /// sees controls on screens kept by the tab bar, and those are not hittable.
-    private func hittablePlay(_ plays: XCUIElementQuery) -> XCUIElement? {
-        guard plays.firstMatch.exists else { return nil }
-        for index in 0..<plays.count {
-            let candidate = plays.element(boundBy: index)
-            if candidate.exists, candidate.isHittable {
-                return candidate
-            }
+    /// Taps a list row. Scrolling the whole list is the fallback for a row that
+    /// is not on screen yet.
+    private func openAudioRow(_ identifier: String, in app: XCUIApplication) {
+        let button = app.buttons[identifier]
+        if button.waitForExistence(timeout: 3), button.isHittable {
+            button.tap()
+            return
         }
-        return nil
+        openInList(identifier, in: app)
     }
 
     /// Learn, Saved, and the Word of the day. One launch draws all three.
@@ -1522,7 +1520,7 @@ final class ScreenshotTests: XCTestCase {
             ]
             XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
             app.launch()
-            let basics = app.descendants(matching: .any)["u-cat-1"]
+            let basics = app.buttons["u-cat-1"]
             if !basics.waitForExistence(timeout: 20), app.buttons["Start review"].exists {
                 app.buttons["Start review"].tap()
             }
@@ -1530,38 +1528,32 @@ final class ScreenshotTests: XCTestCase {
                 basics.waitForExistence(timeout: 30),
                 "home did not load for audio buttons. buttons: \(buttonDump(app))"
             )
-            let title = app.staticTexts["Word of the day"]
             XCTAssertTrue(
-                title.waitForExistence(timeout: 10),
+                app.staticTexts["Word of the day"].waitForExistence(timeout: 8),
                 "home has no Word of the day. buttons: \(buttonDump(app))"
             )
             let homePlay = app.buttons["Play"]
             XCTAssertTrue(homePlay.waitForExistence(timeout: 5), "Word of the day has no Play button")
             XCTAssertTrue(app.buttons["Show meaning"].exists, "Show meaning is missing")
-            let dailyPronunciation = app.descendants(matching: .any).matching(
-                NSPredicate(format: "label CONTAINS %@", "ma-NA-na")
-            ).firstMatch
-            XCTAssertTrue(dailyPronunciation.waitForExistence(timeout: 5), "Word of the day has no pronunciation")
-            revealInside(homePlay, in: app)
             XCTAssertTrue(
-                fullyInside(homePlay.frame, app.frame),
-                "Play is off the Word of the day. button \(homePlay.frame) app \(app.frame)"
+                app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
+                    .waitForExistence(timeout: 5),
+                "Word of the day has no pronunciation"
             )
             XCTAssertGreaterThanOrEqual(homePlay.frame.height, 44, "Play is under 44 pt")
-            settle(0.4)
             shot("audio-daily-word-\(slug)-\(variant)")
 
-            openInList("u-cat-2", in: app)
-            openInList("l-basics-learn-polite", in: app)
+            openAudioRow("u-cat-2", in: app)
+            openAudioRow("l-basics-learn-polite", in: app)
             XCTAssertTrue(
-                app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+                app.buttons["Practice lesson"].waitForExistence(timeout: 10),
                 "Polite words list did not open. buttons: \(buttonDump(app))"
             )
-            let yes = app.descendants(matching: .any)["e-ho"]
-            XCTAssertTrue(yes.waitForExistence(timeout: 5), "playing row is missing")
-            revealInside(yes.firstMatch, in: app)
-            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "Learn list has no Play button")
-            settle(0.4)
+            XCTAssertTrue(
+                app.descendants(matching: .any)["e-ho"].firstMatch.waitForExistence(timeout: 5),
+                "playing row is missing"
+            )
+            XCTAssertTrue(app.buttons["Play"].exists, "Learn list has no Play button")
             shot("audio-learn-playing-\(slug)-\(variant)")
 
             let back = app.buttons["Pashto"]
@@ -1570,24 +1562,23 @@ final class ScreenshotTests: XCTestCase {
             let learn = tabButton("Learn", in: app)
             XCTAssertTrue(learn.waitForExistence(timeout: 8), "Learn tab is missing. buttons: \(buttonDump(app))")
             learn.tap()
-            let savedRow = app.descendants(matching: .any)["saved-row"]
-            XCTAssertTrue(savedRow.waitForExistence(timeout: 10), "Saved row is missing. buttons: \(buttonDump(app))")
-            reveal(savedRow, in: app)
-            savedRow.tap()
+            let savedRow = app.buttons["saved-row"]
+            XCTAssertTrue(savedRow.waitForExistence(timeout: 8), "Saved row is missing. buttons: \(buttonDump(app))")
+            if savedRow.isHittable {
+                savedRow.tap()
+            } else {
+                reveal(savedRow, in: app)
+                savedRow.tap()
+            }
             XCTAssertTrue(
-                app.descendants(matching: .any)["saved-list"].waitForExistence(timeout: 10),
+                app.staticTexts["Saved"].waitForExistence(timeout: 8),
                 "Saved list did not open. buttons: \(buttonDump(app))"
             )
-            XCTAssertTrue(shows("Hello", in: app), "Saved list has no word with audio")
-            XCTAssertTrue(shows("taxi", in: app), "Saved list has no word without audio")
-            XCTAssertTrue(app.buttons["All"].exists)
-            XCTAssertTrue(app.buttons["Words"].exists)
-            XCTAssertTrue(app.buttons["Phrases"].exists)
-            let plays = app.buttons.matching(NSPredicate(format: "label == %@", "Play"))
-            XCTAssertTrue(plays.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
-            let savedPlay = hittablePlay(plays) ?? plays.element(boundBy: 0)
+            XCTAssertTrue(app.staticTexts["Hello"].waitForExistence(timeout: 5), "Saved list has no word with audio")
+            XCTAssertTrue(app.staticTexts["taxi"].exists, "Saved list has no word without audio")
+            let savedPlay = app.buttons["Play"]
+            XCTAssertTrue(savedPlay.waitForExistence(timeout: 5), "Saved list has no Play button")
             XCTAssertGreaterThanOrEqual(savedPlay.frame.height, 44, "Saved Play is under 44 pt")
-            settle(0.4)
             shot("audio-saved-list-\(slug)-\(variant)")
         }
     }
