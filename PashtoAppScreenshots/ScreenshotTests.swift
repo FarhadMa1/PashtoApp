@@ -1493,6 +1493,19 @@ final class ScreenshotTests: XCTestCase {
         }.joined(separator: ", ")
     }
 
+    /// The Play button that can be tapped. A query for every Play button also
+    /// sees controls on screens kept by the tab bar, and those are not hittable.
+    private func hittablePlay(_ plays: XCUIElementQuery) -> XCUIElement? {
+        guard plays.firstMatch.exists else { return nil }
+        for index in 0..<plays.count {
+            let candidate = plays.element(boundBy: index)
+            if candidate.exists, candidate.isHittable {
+                return candidate
+            }
+        }
+        return nil
+    }
+
     /// Learn, Saved, and the Word of the day. One launch draws all three.
     /// SE and Pro Max only. The playing row is drawn, and no clip is started.
     func testAudioButtons() {
@@ -1572,15 +1585,18 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["Phrases"].exists)
             let plays = app.buttons.matching(NSPredicate(format: "label == %@", "Play"))
             XCTAssertTrue(plays.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
-            var savedPlay = plays.firstMatch
-            for index in 0..<plays.count {
-                let candidate = plays.element(boundBy: index)
-                if candidate.isHittable {
-                    savedPlay = candidate
-                    break
+            var savedPlay = hittablePlay(plays) ?? plays.firstMatch
+            if !savedPlay.isHittable {
+                let scroll = app.scrollViews.firstMatch
+                for _ in 0..<6 where scroll.exists {
+                    nudgeScroll(scroll, revealingLower: true, portion: 0.12)
+                    if let found = hittablePlay(plays) {
+                        savedPlay = found
+                        break
+                    }
                 }
             }
-            revealInside(savedPlay, in: app)
+            XCTAssertTrue(savedPlay.exists, "Saved list Play left the screen")
             XCTAssertGreaterThanOrEqual(savedPlay.frame.height, 44, "Saved Play is under 44 pt")
             settle(0.4)
             shot("audio-saved-list-\(slug)-\(variant)")
