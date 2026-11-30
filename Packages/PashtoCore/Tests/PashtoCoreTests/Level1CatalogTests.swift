@@ -222,7 +222,12 @@ struct Level1CatalogTests {
         #expect(town.map(\.id.rawValue).contains("l-town-1"))
         #expect(town.map(\.id.rawValue).contains("l-travel-1"))
         let money = bundle.units.flatMap(\.lessons).filter { $0.categoryNumber == 13 }
-        #expect(money.map(\.id.rawValue) == ["l-travel-2"])
+        #expect(money.map(\.id.rawValue) == [
+            "l-travel-2",
+            "l-c13-learn-1", "l-c13-learn-2", "l-c13-learn-3",
+            "l-c13-phrases-1", "l-c13-phrases-2",
+            "l-c13-quiz-1", "l-c13-quiz-2", "l-c13-quiz-3", "l-c13-quiz-4",
+        ])
         let work = bundle.units.flatMap(\.lessons).first { $0.id == lessonID("l-conversation-phrases-work") }
         #expect(work?.categoryNumber == 18)
         let today = bundle.units.flatMap(\.lessons).first { $0.id == lessonID("l-conversation-1") }

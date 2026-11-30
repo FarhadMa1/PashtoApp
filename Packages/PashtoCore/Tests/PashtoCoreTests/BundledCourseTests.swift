@@ -62,8 +62,9 @@ struct BundledCourseTests {
         for shared in ["e-tak-see", "e-baa-zaar-cher-ta-day"] {
             #expect(course.bundle.items.filter { $0.id.rawValue == shared }.count == 1)
             #expect(unitIDs(for: shared, role: .introduce) == ["u-town"])
-            #expect(Set(unitIDs(for: shared, role: .present)) == ["u-travel", "u-town"])
         }
+        #expect(Set(unitIDs(for: "e-tak-see", role: .present)) == ["u-travel", "u-town"])
+        #expect(Set(unitIDs(for: "e-baa-zaar-cher-ta-day", role: .present)) == ["u-travel", "u-town", "u-conversation"])
     }
 
     @Test func placementAndReleasedLessonsUseTheReleaseList() {

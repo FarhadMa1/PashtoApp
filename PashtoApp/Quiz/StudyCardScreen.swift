@@ -954,6 +954,40 @@ struct LearnTextColumns: Layout {
     }
 }
 
+/// Back button at the leading edge, title centered on the same line.
+///
+/// The width it asks for is the button, the title, and the button again.
+/// `ViewThatFits` then keeps this row only when the title does not cover
+/// the back button. The title keeps its point size and stays on one line.
+private struct TitleBesideBackButton: Layout {
+    nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
+        let back = subviews[0].sizeThatFits(.unspecified)
+        let title = subviews[1].sizeThatFits(.unspecified)
+        let height = max(back.height, title.height)
+        let needed = back.width + 8 + title.width + 8 + back.width
+        guard let width = proposal.width, width.isFinite else {
+            return CGSize(width: needed, height: height)
+        }
+        return CGSize(width: max(width, needed), height: height)
+    }
+
+    nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
+        _ = proposal
+        let back = subviews[0].sizeThatFits(.unspecified)
+        let title = subviews[1].sizeThatFits(.unspecified)
+        subviews[0].place(
+            at: CGPoint(x: bounds.minX, y: bounds.midY),
+            anchor: .leading,
+            proposal: ProposedViewSize(width: back.width, height: back.height)
+        )
+        subviews[1].place(
+            at: CGPoint(x: bounds.midX, y: bounds.midY),
+            anchor: .center,
+            proposal: ProposedViewSize(width: title.width, height: title.height)
+        )
+    }
+}
+
 /// Scrollable words for one learn lesson.
 ///
 /// English is on the left. Pronunciation is the main text on the right, with
@@ -1036,18 +1070,16 @@ struct LearnListScreen: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 12) {
-            if dynamicTypeSize.isAccessibilitySize {
+            // Beside the back button when the whole title fits. Otherwise the
+            // title takes the next line and wraps, the same as the largest type.
+            ViewThatFits(in: .horizontal) {
+                TitleBesideBackButton {
+                    backButton
+                    titleLine
+                }
                 VStack(alignment: .leading, spacing: 8) {
                     backButton
                     titleBlock
-                }
-            } else {
-                ZStack {
-                    titleBlock
-                    HStack {
-                        backButton
-                        Spacer(minLength: 0)
-                    }
                 }
             }
             progressBar
@@ -1072,6 +1104,16 @@ struct LearnListScreen: View {
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: backTitle))
         .accessibilityAddTraits(.isButton)
+    }
+
+    /// One line, at its own width. `TitleBesideBackButton` uses that width
+    /// to decide whether the title still fits beside the back button.
+    private var titleLine: some View {
+        Text(verbatim: list.title)
+            .font(.headline.weight(.semibold))
+            .foregroundStyle(Lapis.text)
+            .fixedSize(horizontal: true, vertical: true)
+            .accessibilityAddTraits(.isHeader)
     }
 
     private var titleBlock: some View {

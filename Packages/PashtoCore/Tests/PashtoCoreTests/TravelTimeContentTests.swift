@@ -107,10 +107,10 @@ struct TravelTimeContentTests {
         )
         #expect(menu.categories.map(\.id.rawValue) == [
             "u-cat-1", "u-cat-2", "u-cat-3", "u-cat-4", "u-cat-5", "u-cat-6",
-            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-13", "u-cat-14", "u-cat-18",
+            "u-cat-7", "u-cat-8", "u-cat-9", "u-cat-10", "u-cat-11", "u-cat-12", "u-cat-13", "u-cat-14", "u-cat-18",
         ])
         #expect(!menu.categories.map(\.title).contains("Putting it together"))
-        #expect(menu.categories.map(\.level) == [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2])
+        #expect(menu.categories.map(\.level) == [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2])
     }
 
     @Test func familyPicturesResolveOnlyOnLearnCards() throws {
@@ -351,10 +351,10 @@ private let approvedRows: [ApprovedRow] = [
     ApprovedRow(id: "e-ha-waa-yee-da-gar", pashto: "هوایي ډګر", pronunciation: "ha-waa-YEE da-GAR", english: "airport", translit: "hawāyí ḍagár", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-ho-tal", pashto: "هوټل", pronunciation: "ho-TAL", english: "hotel", translit: "hoṭál", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-ti-kat", pashto: "ټکټ", pronunciation: "ti-KAT", english: "ticket", translit: "ṭikáṭ", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-tash-naab", pashto: "تشناب", pronunciation: "tash-NAAB", english: "toilet, bathroom", translit: "tašnā́b", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-pay-se", pashto: "پیسې", pronunciation: "pay-SE", english: "money", translit: "paysé", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-graan", pashto: "ګران", pronunciation: "graan", english: "expensive", translit: "grān", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-ar-zaan", pashto: "ارزان", pronunciation: "ar-ZAAN", english: "cheap", translit: "arzā́n", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-tash-naab", pashto: "تشناب", pronunciation: "tash-NAAB", english: "Toilet, bathroom", translit: "tašnā́b", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-pay-se", pashto: "پیسې", pronunciation: "pay-SE", english: "Money", translit: "paysé", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-graan", pashto: "ګران", pronunciation: "graan", english: "Expensive", translit: "grān", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-ar-zaan", pashto: "ارزان", pronunciation: "ar-ZAAN", english: "Cheap", translit: "arzā́n", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-mras-ta", pashto: "مرسته", pronunciation: "MRAS-ta", english: "help", translit: "mrásta", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-ho-tal-cher-ta-day", pashto: "هوټل چېرته دی؟", pronunciation: "ho-TAL CHER-ta day?", english: "where is the hotel?", translit: "hoṭál čérta day?", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-tash-naab-cher-ta-day", pashto: "تشناب چېرته دی؟", pronunciation: "tash-NAAB CHER-ta day?", english: "where is the toilet?", translit: "tašnā́b čérta day?", kind: .phrase, unit: "u-travel"),
@@ -362,7 +362,7 @@ private let approvedRows: [ApprovedRow] = [
     ApprovedRow(id: "e-dal-ta-wu-dre-ga", pashto: "دلته ودرېږه", pronunciation: "DAL-ta wu-DRE-ga", english: "stop here", translit: "dálta wdréǧa", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-za-ti-kat-ghwaa-ram", pashto: "زه ټکټ غواړم", pronunciation: "za ti-KAT ghwaa-RAM", english: "I would like a ticket", translit: "zə ṭikáṭ ɣwāṛə́m", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-daa-pa-tso-day", pashto: "دا په څو دی؟", pronunciation: "daa pa tso day?", english: "How much is this?", translit: "dā pə tso day?", kind: .phrase, unit: "u-travel"),
-    ApprovedRow(id: "e-der-graan-day", pashto: "ډېر ګران دی", pronunciation: "der graan day", english: "it's too expensive", translit: "ḍer grān day", kind: .phrase, unit: "u-travel"),
+    ApprovedRow(id: "e-der-graan-day", pashto: "ډېر ګران دی", pronunciation: "der graan day", english: "It's too expensive", translit: "ḍer grān day", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-mras-ta-wu-kray", pashto: "مرسته وکړئ!", pronunciation: "MRAS-ta wu-KRAY!", english: "help, please!", translit: "mrásta wkṛəy!", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-wradz", pashto: "ورځ", pronunciation: "wradz", english: "Day", translit: "wradz", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-sa-haar", pashto: "سهار", pronunciation: "sa-HAAR", english: "Morning", translit: "sahā́r", kind: .word, unit: "u-time"),
@@ -370,16 +370,16 @@ private let approvedRows: [ApprovedRow] = [
     ApprovedRow(id: "e-shpa", pashto: "شپه", pronunciation: "shpa", english: "Night", translit: "špa", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-os", pashto: "اوس", pronunciation: "os", english: "Now", translit: "os", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-pa-roon", pashto: "پرون", pronunciation: "pa-ROON", english: "Yesterday", translit: "parún", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-shan-ba", pashto: "شنبه", pronunciation: "shan-BA", english: "Saturday", translit: "šanbá", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-yak-shan-ba", pashto: "یکشنبه", pronunciation: "yak-shan-BA", english: "Sunday", translit: "yakšanbá", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-do-shan-ba", pashto: "دوشنبه", pronunciation: "do-shan-BA", english: "Monday", translit: "došanbá", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-se-shan-ba", pashto: "سه شنبه", pronunciation: "se-shan-BA", english: "Tuesday", translit: "sešanbá", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-cha-haar-shan-ba", pashto: "چهارشنبه", pronunciation: "cha-haar-shan-BA", english: "Wednesday", translit: "čahāršanbá", kind: .word, unit: "u-time"),
-    ApprovedRow(id: "e-panj-shan-ba", pashto: "پنجشنبه", pronunciation: "panj-shan-BA", english: "Thursday", translit: "panjšanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-shan-ba", pashto: "شنبه", pronunciation: "sham-BA", english: "Saturday", translit: "šanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-yak-shan-ba", pashto: "یکشنبه", pronunciation: "yak-sham-BA", english: "Sunday", translit: "yakšanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-do-shan-ba", pashto: "دوشنبه", pronunciation: "do-sham-BA", english: "Monday", translit: "došanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-se-shan-ba", pashto: "سه شنبه", pronunciation: "se-sham-BA", english: "Tuesday", translit: "sešanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-cha-haar-shan-ba", pashto: "چهارشنبه", pronunciation: "cha-haar-sham-BA", english: "Wednesday", translit: "čahāršanbá", kind: .word, unit: "u-time"),
+    ApprovedRow(id: "e-panj-shan-ba", pashto: "پنجشنبه", pronunciation: "panj-sham-BA", english: "Thursday", translit: "panjšanbá", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-ju-ma", pashto: "جمعه", pronunciation: "ju-MA", english: "Friday", translit: "jumá", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-nan-tsa-wradz-da", pashto: "نن څه ورځ ده؟", pronunciation: "nan tsa wradz da?", english: "What day is it today?", translit: "nan tsə wradz da?", kind: .phrase, unit: "u-time"),
     ApprovedRow(id: "e-nan-ju-ma-da", pashto: "نن جمعه ده", pronunciation: "nan ju-MA da", english: "Today is Friday.", translit: "nan jumá da", kind: .phrase, unit: "u-time"),
-    ApprovedRow(id: "e-sa-baa-shan-ba-da", pashto: "سبا شنبه ده", pronunciation: "sa-BAA shan-BA da", english: "Tomorrow is Saturday.", translit: "sabā́ šanbá da", kind: .phrase, unit: "u-time"),
+    ApprovedRow(id: "e-sa-baa-shan-ba-da", pashto: "سبا شنبه ده", pronunciation: "sa-BAA sham-BA da", english: "Tomorrow is Saturday.", translit: "sabā́ šanbá da", kind: .phrase, unit: "u-time"),
     ApprovedRow(id: "e-tso-ba-je-dee", pashto: "څو بجې دي؟", pronunciation: "tso ba-JE dee?", english: "What time is it?", translit: "tso badžé di?", kind: .phrase, unit: "u-time"),
     ApprovedRow(id: "e-sa-haar-mo-pa-khayr", pashto: "سهار مو په خیر", pronunciation: "sa-HAAR mo pa KHAYR", english: "Good morning.", translit: "sahā́r mo pə xayr", kind: .phrase, unit: "u-time"),
     ApprovedRow(id: "e-shpa-mo-pa-khayr", pashto: "شپه مو په خیر", pronunciation: "shpa mo pa KHAYR", english: "Good night (sleep well).", translit: "špa mo pə xayr", kind: .phrase, unit: "u-time"),

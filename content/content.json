@@ -5541,7 +5541,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "toilet, bathroom",
+      "en" : "Toilet, bathroom",
       "id" : "e-tash-naab",
       "kind" : "word",
       "level" : 2,
@@ -5558,7 +5558,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "money",
+      "en" : "Money",
       "id" : "e-pay-se",
       "kind" : "word",
       "level" : 2,
@@ -5575,7 +5575,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "expensive",
+      "en" : "Expensive",
       "id" : "e-graan",
       "kind" : "word",
       "level" : 2,
@@ -5592,7 +5592,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "cheap",
+      "en" : "Cheap",
       "id" : "e-ar-zaan",
       "kind" : "word",
       "level" : 2,
@@ -5733,7 +5733,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "it's too expensive",
+      "en" : "It's too expensive",
       "id" : "e-der-graan-day",
       "kind" : "phrase",
       "level" : 2,
@@ -5878,7 +5878,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "شنبه",
-      "pronunciation" : "shan-BA",
+      "pronunciation" : "sham-BA",
       "translit" : "šanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5895,7 +5895,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "یکشنبه",
-      "pronunciation" : "yak-shan-BA",
+      "pronunciation" : "yak-sham-BA",
       "translit" : "yakšanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5912,7 +5912,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "دوشنبه",
-      "pronunciation" : "do-shan-BA",
+      "pronunciation" : "do-sham-BA",
       "translit" : "došanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5929,7 +5929,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "سه شنبه",
-      "pronunciation" : "se-shan-BA",
+      "pronunciation" : "se-sham-BA",
       "translit" : "sešanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5946,7 +5946,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "چهارشنبه",
-      "pronunciation" : "cha-haar-shan-BA",
+      "pronunciation" : "cha-haar-sham-BA",
       "translit" : "čahāršanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -5963,7 +5963,7 @@
       "kind" : "word",
       "level" : 1,
       "pashto" : "پنجشنبه",
-      "pronunciation" : "panj-shan-BA",
+      "pronunciation" : "panj-sham-BA",
       "translit" : "panjšanbá",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -6034,7 +6034,7 @@
       "kind" : "phrase",
       "level" : 1,
       "pashto" : "سبا شنبه ده",
-      "pronunciation" : "sa-BAA shan-BA da",
+      "pronunciation" : "sa-BAA sham-BA da",
       "translit" : "sabā́ šanbá da",
       "verification" : {
         "checkedBy" : "Farhad",
@@ -8507,7 +8507,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "market",
+      "en" : "Market",
       "id" : "e-baa-zaar",
       "kind" : "word",
       "level" : 2,
@@ -8524,7 +8524,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "shop",
+      "en" : "Shop",
       "id" : "e-doo-kaan",
       "kind" : "word",
       "level" : 2,
@@ -8698,7 +8698,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "where is the market?",
+      "en" : "Where is the market?",
       "id" : "e-baa-zaar-cher-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -10094,6 +10094,1020 @@
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-15",
         "comment" : "Approved by Farhad on 2026-11-15.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Apartment",
+      "id" : "e-a-paart-maan",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "اپارتمان",
+      "pronunciation" : "a-paart-MAAN",
+      "translit" : "a-pārt-mā́n",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Room",
+      "id" : "e-kota",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کوټه",
+      "pronunciation" : "KO-ta",
+      "pronunciationNote" : "ټ: t with the tongue tip curled back.",
+      "translit" : "kó-ta",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Bedroom",
+      "id" : "e-da-khob-ko-ta",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "د خوب کوټه",
+      "pronunciation" : "da khob KO-ta",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. ټ: t with the tongue tip curled back.",
+      "translit" : "da khob kó-ta",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Kitchen",
+      "id" : "e-pakh-lan-dzay",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "پخلنځی",
+      "pronunciation" : "pakh-lan-DZAY",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. ځ: dz as in kids.",
+      "translit" : "pakh-lan-dzáy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Living room",
+      "id" : "e-da-naas-tey-ko-ta",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "د ناستې کوټه",
+      "pronunciation" : "da naas-TEY KO-ta",
+      "pronunciationNote" : "ټ: t with the tongue tip curled back.",
+      "translit" : "da nās-téy kó-ta",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Door",
+      "id" : "e-dar-waa-za",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "دروازه",
+      "pronunciation" : "dar-waa-ZA",
+      "translit" : "dar-wā-zá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Window",
+      "id" : "e-kar-kay",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کړکۍ",
+      "pronunciation" : "kar-KAY",
+      "pronunciationNote" : "ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "kar-káy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Floor",
+      "id" : "e-farsh",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "فرش",
+      "pronunciation" : "farsh",
+      "translit" : "farsh",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Wall",
+      "id" : "e-de-waal",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "دېوال",
+      "pronunciation" : "de-WAAL",
+      "translit" : "de-wā́l",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Ceiling",
+      "id" : "e-chat",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "چت",
+      "pronunciation" : "chat",
+      "translit" : "chat",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Bed",
+      "id" : "e-kat",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کټ",
+      "pronunciation" : "kat",
+      "pronunciationNote" : "ټ: t with the tongue tip curled back.",
+      "translit" : "kat",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Sofa",
+      "id" : "e-kawch",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کوچ",
+      "pronunciation" : "kawch",
+      "translit" : "kawch",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Table",
+      "id" : "e-mez",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "مېز",
+      "pronunciation" : "mez",
+      "translit" : "mez",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Chair",
+      "id" : "e-chaw-kay",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "چوکۍ",
+      "pronunciation" : "chaw-KAY",
+      "translit" : "chaw-káy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Refrigerator",
+      "id" : "e-yakh-chaal",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "یخچال",
+      "pronunciation" : "yakh-CHAAL",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
+      "translit" : "yakh-chā́l",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Stove",
+      "id" : "e-gaaz",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "ګاز",
+      "pronunciation" : "gaaz",
+      "translit" : "gāz",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Washing machine",
+      "id" : "e-da-kaa-lo-meen-dza-lo-maa-sheen",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "د کالو مینځلو ماشین",
+      "pronunciation" : "da kaa-LO meen-dza-LO maa-SHEEN",
+      "pronunciationNote" : "ځ: dz as in kids.",
+      "translit" : "da kā-ló mīn-dza-ló mā-shī́n",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Light",
+      "id" : "e-tsa-raagh",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "څراغ",
+      "pronunciation" : "tsa-RAAGH",
+      "pronunciationNote" : "څ: ts as in cats. غ: gh, a voiced kh, close to French r.",
+      "translit" : "tsa-rā́gh",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Key",
+      "id" : "e-kee-lee",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کیلي",
+      "pronunciation" : "kee-LEE",
+      "translit" : "kī-lī́",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I'm at home.",
+      "id" : "e-za-pa-kor-ke-yam",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه په کور کې یم",
+      "pronunciation" : "za pa kor ke yam",
+      "translit" : "za pa kor ke yam",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Are you home?",
+      "id" : "e-ta-pa-kor-ke-ye",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "ته په کور کې یې؟",
+      "pronunciation" : "ta pa kor ke ye?",
+      "translit" : "ta pa kor ke ye",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Come inside.",
+      "id" : "e-da-na-na-raa-sha",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "دننه راشه",
+      "pronunciation" : "da-NA-na RAA-sha",
+      "translit" : "da-ná-na rā́-sha",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Close the door.",
+      "id" : "e-dar-waa-za-ban-da-ka-ra",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "دروازه بنده کړه",
+      "pronunciation" : "dar-waa-ZA BAN-da ka-RA",
+      "pronunciationNote" : "ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "dar-wā-zá bán-da ka-rá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Open the window.",
+      "id" : "e-kar-kay-khlaa-sa-ka-ra",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "کړکۍ خلاصه کړه",
+      "pronunciation" : "kar-KAY khlaa-SA ka-RA",
+      "pronunciationNote" : "ړ: tongue tip curled back and flicked forward, like a quick r. خ: kh, like ch in Scottish loch. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "kar-káy khlā-sá ka-rá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Turn off the light.",
+      "id" : "e-tsa-raagh-mar-ka-ra",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "څراغ مړ کړه",
+      "pronunciation" : "tsa-RAAGH mar ka-RA",
+      "pronunciationNote" : "څ: ts as in cats. غ: gh, a voiced kh, close to French r. ړ: tongue tip curled back and flicked forward, like a quick r. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "tsa-rā́gh mar ka-rá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Where are my keys?",
+      "id" : "e-zmaa-kee-lee-cher-ta-dee",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زما کیلي چېرته دي؟",
+      "pronunciation" : "zmaa kee-LEE CHER-ta dee?",
+      "translit" : "zmā kī-lī́ chér-ta dī",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Clean your room.",
+      "id" : "e-khpa-la-ko-ta-paa-ka-ka-ra",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "خپله کوټه پاکه کړه",
+      "pronunciation" : "khpa-LA KO-ta PAA-ka ka-RA",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. ټ: t with the tongue tip curled back. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "khpa-lá kó-ta pā́-ka ka-rá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "The house is cold.",
+      "id" : "e-kor-yakh-day",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "کور یخ دی",
+      "pronunciation" : "kor yakh day",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
+      "translit" : "kor yakh day",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I'm in the kitchen.",
+      "id" : "e-za-pa-pakh-lan-dzee-ke-yam",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه په پخلنځي کې یم",
+      "pronunciation" : "za pa pakh-lan-DZEE ke yam",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. ځ: dz as in kids.",
+      "translit" : "za pa pakh-lan-dzī́ ke yam",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Dinner is in the fridge.",
+      "id" : "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "د ماښام ډوډۍ په یخچال کې ده",
+      "pronunciation" : "da maa-KHAAM do-DAY pa yakh-CHAAL ke da",
+      "pronunciationNote" : "ښ: in Kabul close to kh, like ch in Scottish loch. ډ: d with the tongue tip curled back. ډ: d with the tongue tip curled back. خ: kh, like ch in Scottish loch.",
+      "translit" : "da mā-khā́m do-dáy pa yakh-chā́l ke da",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Can you help me clean?",
+      "id" : "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "په پاکولو کې له ما سره مرسته کولای شې؟",
+      "pronunciation" : "pa paa-ka-wa-LO ke la maa sa-RA MRAS-ta ko-LAAY shey?",
+      "translit" : "pa pā-ka-wa-ló ke la mā sa-rá mrás-ta ko-lā́y shey",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I'm going upstairs.",
+      "id" : "e-za-por-ta-dzam",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه پورته ځم",
+      "pronunciation" : "za POR-ta dzam",
+      "pronunciationNote" : "ځ: dz as in kids.",
+      "translit" : "za pór-ta dzam",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "The bathroom is occupied.",
+      "id" : "e-pa-tash-naab-ke-tsok-shta",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "په تشناب کې څوک شته",
+      "pronunciation" : "pa tash-NAAB ke tsok shta",
+      "pronunciationNote" : "څ: ts as in cats.",
+      "translit" : "pa tash-nā́b ke tsok shta",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Store",
+      "id" : "e-ma-ghaa-za",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "مغازه",
+      "pronunciation" : "ma-ghaa-ZA",
+      "pronunciationNote" : "غ: gh, a voiced kh, close to French r.",
+      "translit" : "ma-ghā-zá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Price",
+      "id" : "e-qee-mat",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "قیمت",
+      "pronunciation" : "qee-MAT",
+      "translit" : "qī-mát",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Cash",
+      "id" : "e-nagh-de-pay-se",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "نغدې پیسې",
+      "pronunciation" : "nagh-DE pay-SE",
+      "pronunciationNote" : "غ: gh, a voiced kh, close to French r.",
+      "translit" : "nagh-dé pay-sé",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Card",
+      "id" : "e-kaart",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "کارت",
+      "pronunciation" : "kaart",
+      "translit" : "kārt",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Discount",
+      "id" : "e-takh-feef",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "تخفیف",
+      "pronunciation" : "takh-FEEF",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
+      "translit" : "takh-fī́f",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Sale",
+      "id" : "e-ar-zaan-plor",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "ارزان پلور",
+      "pronunciation" : "ar-ZAAN plor",
+      "translit" : "ar-zā́n plor",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Size",
+      "id" : "e-saa-yiz",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "سایز",
+      "pronunciation" : "saa-YIZ",
+      "translit" : "sā-yíz",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Color",
+      "id" : "e-rang",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "رنګ",
+      "pronunciation" : "rang",
+      "translit" : "rang",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Receipt",
+      "id" : "e-ra-seed",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "رسید",
+      "pronunciation" : "ra-SEED",
+      "translit" : "ra-sī́d",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Change",
+      "id" : "e-paa-te-pay-se",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "پاتې پیسې",
+      "pronunciation" : "paa-TE pay-SE",
+      "translit" : "pā-té pay-sé",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Wallet",
+      "id" : "e-ba-twa",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "بټوه",
+      "pronunciation" : "ba-TWA",
+      "pronunciationNote" : "ټ: t with the tongue tip curled back.",
+      "translit" : "ba-twá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Customer",
+      "id" : "e-mush-ta-ree",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "مشتري",
+      "pronunciation" : "mush-ta-REE",
+      "translit" : "mush-ta-rī́",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Seller",
+      "id" : "e-plo-run-kay",
+      "kind" : "word",
+      "level" : 2,
+      "pashto" : "پلورونکی",
+      "pronunciation" : "plo-RUN-kay",
+      "translit" : "plo-rún-kay",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Can you lower the price?",
+      "id" : "e-lag-ye-ar-zaan-ka-ra",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "لږ یې ارزان کړه",
+      "pronunciation" : "lag ye ar-ZAAN ka-RA",
+      "pronunciationNote" : "ږ: in Kabul close to g in go. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "lag ye ar-zā́n ka-rá",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Do you have another size?",
+      "id" : "e-bal-saa-yiz-la-ray",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "بل سایز لرئ؟",
+      "pronunciation" : "bal saa-YIZ la-RAY?",
+      "translit" : "bal sā-yíz la-ráy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I'm just looking.",
+      "id" : "e-za-yaw-aa-ze-go-ram",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه یوازې ګورم",
+      "pronunciation" : "za yaw-AA-ze GO-ram",
+      "translit" : "za yaw-ā́-ze gó-ram",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I want to buy this.",
+      "id" : "e-za-daa-a-khis-tal-ghwaa-ram",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه دا اخیستل غواړم",
+      "pronunciation" : "za daa a-khis-TAL ghwaa-RAM",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. غ: gh, a voiced kh, close to French r. ړ: tongue tip curled back and flicked forward, like a quick r.",
+      "translit" : "za dā a-khis-tál ghwā-rám",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Can I pay by card?",
+      "id" : "e-pa-kaart-pay-se-war-ko-laay-sham",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "په کارت پیسې ورکولای شم؟",
+      "pronunciation" : "pa kaart pay-SE war-ko-LAAY sham?",
+      "translit" : "pa kārt pay-sé war-ko-lā́y sham",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Do you accept cash?",
+      "id" : "e-nagh-de-pay-se-akh-lay",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "نغدې پیسې اخلئ؟",
+      "pronunciation" : "nagh-DE pay-SE akh-LAY?",
+      "pronunciationNote" : "غ: gh, a voiced kh, close to French r. خ: kh, like ch in Scottish loch.",
+      "translit" : "nagh-dé pay-sé akh-láy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Do you have this in black?",
+      "id" : "e-daa-pa-tor-rang-la-ray",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "دا په تور رنګ لرئ؟",
+      "pronunciation" : "daa pa tor rang la-RAY?",
+      "translit" : "dā pa tor rang la-ráy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Can I try it on?",
+      "id" : "e-daa-a-ghos-ta-laay-sham",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "دا اغوستلای شم؟",
+      "pronunciation" : "daa a-ghos-ta-LAAY sham?",
+      "pronunciationNote" : "غ: gh, a voiced kh, close to French r.",
+      "translit" : "dā a-ghos-ta-lā́y sham",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I'll take it.",
+      "id" : "e-daa-akh-lam",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "دا اخلم",
+      "pronunciation" : "daa AKH-lam",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
+      "translit" : "dā ákh-lam",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "Can I get a receipt?",
+      "id" : "e-ra-seed-raa-ko-laay-shay",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "رسید راکولای شئ؟",
+      "pronunciation" : "ra-SEED raa-ko-LAAY shay?",
+      "translit" : "ra-sī́d rā-ko-lā́y shay",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "I don't have enough money.",
+      "id" : "e-za-dom-ra-pay-se-na-la-ram",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "زه دومره پیسې نه لرم",
+      "pronunciation" : "za dom-RA pay-SE na la-RAM",
+      "translit" : "za dom-rá pay-sé na la-rám",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
+        "status" : "verified"
+      },
+      "verified" : true
+    },
+    {
+      "dialect" : "eastern",
+      "en" : "What's your best price?",
+      "id" : "e-aa-khir-ye-pa-tso-war-ko-wey",
+      "kind" : "phrase",
+      "level" : 2,
+      "pashto" : "آخر یې په څو ورکوې؟",
+      "pronunciation" : "aa-KHIR ye pa tso war-ko-WEY?",
+      "pronunciationNote" : "خ: kh, like ch in Scottish loch. څ: ts as in cats.",
+      "translit" : "ā-khír ye pa tso war-ko-wéy",
+      "verification" : {
+        "checkedBy" : "Farhad",
+        "checkedOn" : "2026-11-28",
+        "comment" : "Approved by Farhad on 2026-11-28.",
         "status" : "verified"
       },
       "verified" : true
@@ -12041,38 +13055,6 @@
       "item" : "e-mras-ta-wu-kray"
     },
     {
-      "category" : 13,
-      "item" : "e-pay-se"
-    },
-    {
-      "category" : 13,
-      "item" : "e-graan"
-    },
-    {
-      "category" : 13,
-      "item" : "e-ar-zaan"
-    },
-    {
-      "category" : 13,
-      "item" : "e-mras-ta"
-    },
-    {
-      "category" : 13,
-      "item" : "e-za-ti-kat-ghwaa-ram"
-    },
-    {
-      "category" : 13,
-      "item" : "e-daa-pa-tso-day"
-    },
-    {
-      "category" : 13,
-      "item" : "e-der-graan-day"
-    },
-    {
-      "category" : 13,
-      "item" : "e-mras-ta-wu-kray"
-    },
-    {
       "category" : 11,
       "item" : "e-paa-tse-dal"
     },
@@ -12195,6 +13177,278 @@
     {
       "category" : 11,
       "item" : "e-maa-khaam-dey-wee-nam"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kor"
+    },
+    {
+      "category" : 12,
+      "item" : "e-a-paart-maan"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kota"
+    },
+    {
+      "category" : 12,
+      "item" : "e-da-khob-ko-ta"
+    },
+    {
+      "category" : 12,
+      "item" : "e-tash-naab"
+    },
+    {
+      "category" : 12,
+      "item" : "e-pakh-lan-dzay"
+    },
+    {
+      "category" : 12,
+      "item" : "e-da-naas-tey-ko-ta"
+    },
+    {
+      "category" : 12,
+      "item" : "e-dar-waa-za"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kar-kay"
+    },
+    {
+      "category" : 12,
+      "item" : "e-farsh"
+    },
+    {
+      "category" : 12,
+      "item" : "e-de-waal"
+    },
+    {
+      "category" : 12,
+      "item" : "e-chat"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kat"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kawch"
+    },
+    {
+      "category" : 12,
+      "item" : "e-mez"
+    },
+    {
+      "category" : 12,
+      "item" : "e-chaw-kay"
+    },
+    {
+      "category" : 12,
+      "item" : "e-yakh-chaal"
+    },
+    {
+      "category" : 12,
+      "item" : "e-gaaz"
+    },
+    {
+      "category" : 12,
+      "item" : "e-da-kaa-lo-meen-dza-lo-maa-sheen"
+    },
+    {
+      "category" : 12,
+      "item" : "e-tsa-raagh"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kee-lee"
+    },
+    {
+      "category" : 12,
+      "item" : "e-za-pa-kor-ke-yam"
+    },
+    {
+      "category" : 12,
+      "item" : "e-ta-pa-kor-ke-ye"
+    },
+    {
+      "category" : 12,
+      "item" : "e-da-na-na-raa-sha"
+    },
+    {
+      "category" : 12,
+      "item" : "e-dar-waa-za-ban-da-ka-ra"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kar-kay-khlaa-sa-ka-ra"
+    },
+    {
+      "category" : 12,
+      "item" : "e-tsa-raagh-mar-ka-ra"
+    },
+    {
+      "category" : 12,
+      "item" : "e-zmaa-kee-lee-cher-ta-dee"
+    },
+    {
+      "category" : 12,
+      "item" : "e-khpa-la-ko-ta-paa-ka-ka-ra"
+    },
+    {
+      "category" : 12,
+      "item" : "e-kor-yakh-day"
+    },
+    {
+      "category" : 12,
+      "item" : "e-za-pa-pakh-lan-dzee-ke-yam"
+    },
+    {
+      "category" : 12,
+      "item" : "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da"
+    },
+    {
+      "category" : 12,
+      "item" : "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey"
+    },
+    {
+      "category" : 12,
+      "item" : "e-za-por-ta-dzam"
+    },
+    {
+      "category" : 12,
+      "item" : "e-pa-tash-naab-ke-tsok-shta"
+    },
+    {
+      "category" : 13,
+      "item" : "e-doo-kaan"
+    },
+    {
+      "category" : 13,
+      "item" : "e-baa-zaar"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ma-ghaa-za"
+    },
+    {
+      "category" : 13,
+      "item" : "e-qee-mat"
+    },
+    {
+      "category" : 13,
+      "item" : "e-pay-se"
+    },
+    {
+      "category" : 13,
+      "item" : "e-nagh-de-pay-se"
+    },
+    {
+      "category" : 13,
+      "item" : "e-kaart"
+    },
+    {
+      "category" : 13,
+      "item" : "e-graan"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ar-zaan"
+    },
+    {
+      "category" : 13,
+      "item" : "e-takh-feef"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ar-zaan-plor"
+    },
+    {
+      "category" : 13,
+      "item" : "e-saa-yiz"
+    },
+    {
+      "category" : 13,
+      "item" : "e-rang"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ra-seed"
+    },
+    {
+      "category" : 13,
+      "item" : "e-paa-te-pay-se"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ba-twa"
+    },
+    {
+      "category" : 13,
+      "item" : "e-mush-ta-ree"
+    },
+    {
+      "category" : 13,
+      "item" : "e-plo-run-kay"
+    },
+    {
+      "category" : 13,
+      "item" : "e-daa-pa-tso-day"
+    },
+    {
+      "category" : 13,
+      "item" : "e-der-graan-day"
+    },
+    {
+      "category" : 13,
+      "item" : "e-lag-ye-ar-zaan-ka-ra"
+    },
+    {
+      "category" : 13,
+      "item" : "e-bal-saa-yiz-la-ray"
+    },
+    {
+      "category" : 13,
+      "item" : "e-za-yaw-aa-ze-go-ram"
+    },
+    {
+      "category" : 13,
+      "item" : "e-za-daa-a-khis-tal-ghwaa-ram"
+    },
+    {
+      "category" : 13,
+      "item" : "e-pa-kaart-pay-se-war-ko-laay-sham"
+    },
+    {
+      "category" : 13,
+      "item" : "e-nagh-de-pay-se-akh-lay"
+    },
+    {
+      "category" : 13,
+      "item" : "e-baa-zaar-cher-ta-day"
+    },
+    {
+      "category" : 13,
+      "item" : "e-daa-pa-tor-rang-la-ray"
+    },
+    {
+      "category" : 13,
+      "item" : "e-daa-a-ghos-ta-laay-sham"
+    },
+    {
+      "category" : 13,
+      "item" : "e-daa-akh-lam"
+    },
+    {
+      "category" : 13,
+      "item" : "e-ra-seed-raa-ko-laay-shay"
+    },
+    {
+      "category" : 13,
+      "item" : "e-za-dom-ra-pay-se-na-la-ram"
+    },
+    {
+      "category" : 13,
+      "item" : "e-aa-khir-ye-pa-tso-war-ko-wey"
     }
   ],
   "nonDistractorGroups" : [
@@ -19391,6 +20645,767 @@
 
           ],
           "title" : "Daily Routine quiz"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-learn-1",
+          "items" : [
+            {
+              "item" : "e-kor",
+              "role" : "present"
+            },
+            {
+              "item" : "e-a-paart-maan",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kota",
+              "role" : "present"
+            },
+            {
+              "item" : "e-da-khob-ko-ta",
+              "role" : "present"
+            },
+            {
+              "item" : "e-tash-naab",
+              "role" : "present"
+            },
+            {
+              "item" : "e-pakh-lan-dzay",
+              "role" : "present"
+            },
+            {
+              "item" : "e-da-naas-tey-ko-ta",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Home & Household words"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-learn-2",
+          "items" : [
+            {
+              "item" : "e-dar-waa-za",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kar-kay",
+              "role" : "present"
+            },
+            {
+              "item" : "e-farsh",
+              "role" : "present"
+            },
+            {
+              "item" : "e-de-waal",
+              "role" : "present"
+            },
+            {
+              "item" : "e-chat",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kat",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kawch",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Home & Household words"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-learn-3",
+          "items" : [
+            {
+              "item" : "e-mez",
+              "role" : "present"
+            },
+            {
+              "item" : "e-chaw-kay",
+              "role" : "present"
+            },
+            {
+              "item" : "e-yakh-chaal",
+              "role" : "present"
+            },
+            {
+              "item" : "e-gaaz",
+              "role" : "present"
+            },
+            {
+              "item" : "e-da-kaa-lo-meen-dza-lo-maa-sheen",
+              "role" : "present"
+            },
+            {
+              "item" : "e-tsa-raagh",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kee-lee",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Home & Household words"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-phrases-1",
+          "items" : [
+            {
+              "item" : "e-za-pa-kor-ke-yam",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ta-pa-kor-ke-ye",
+              "role" : "present"
+            },
+            {
+              "item" : "e-da-na-na-raa-sha",
+              "role" : "present"
+            },
+            {
+              "item" : "e-dar-waa-za-ban-da-ka-ra",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kar-kay-khlaa-sa-ka-ra",
+              "role" : "present"
+            },
+            {
+              "item" : "e-tsa-raagh-mar-ka-ra",
+              "role" : "present"
+            },
+            {
+              "item" : "e-zmaa-kee-lee-cher-ta-dee",
+              "role" : "present"
+            }
+          ],
+          "kind" : "phrases",
+          "letters" : [
+
+          ],
+          "title" : "Home & Household phrases"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-phrases-2",
+          "items" : [
+            {
+              "item" : "e-khpa-la-ko-ta-paa-ka-ka-ra",
+              "role" : "present"
+            },
+            {
+              "item" : "e-kor-yakh-day",
+              "role" : "present"
+            },
+            {
+              "item" : "e-za-pa-pakh-lan-dzee-ke-yam",
+              "role" : "present"
+            },
+            {
+              "item" : "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da",
+              "role" : "present"
+            },
+            {
+              "item" : "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey",
+              "role" : "present"
+            },
+            {
+              "item" : "e-za-por-ta-dzam",
+              "role" : "present"
+            },
+            {
+              "item" : "e-pa-tash-naab-ke-tsok-shta",
+              "role" : "present"
+            }
+          ],
+          "kind" : "phrases",
+          "letters" : [
+
+          ],
+          "title" : "Home & Household phrases"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-quiz-1",
+          "items" : [
+            {
+              "item" : "e-a-paart-maan",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kota",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-da-khob-ko-ta",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-pakh-lan-dzay",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-da-naas-tey-ko-ta",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-dar-waa-za",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kar-kay",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Home & Household quiz"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-quiz-2",
+          "items" : [
+            {
+              "item" : "e-farsh",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-de-waal",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-chat",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kat",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kawch",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-mez",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-chaw-kay",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Home & Household quiz"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-quiz-3",
+          "items" : [
+            {
+              "item" : "e-yakh-chaal",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-gaaz",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-da-kaa-lo-meen-dza-lo-maa-sheen",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-tsa-raagh",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kee-lee",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-pa-kor-ke-yam",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-ta-pa-kor-ke-ye",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Home & Household quiz"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-quiz-4",
+          "items" : [
+            {
+              "item" : "e-da-na-na-raa-sha",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-dar-waa-za-ban-da-ka-ra",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kar-kay-khlaa-sa-ka-ra",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-tsa-raagh-mar-ka-ra",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-zmaa-kee-lee-cher-ta-dee",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-khpa-la-ko-ta-paa-ka-ka-ra",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Home & Household quiz"
+        },
+        {
+          "categoryNumber" : 12,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c12-quiz-5",
+          "items" : [
+            {
+              "item" : "e-kor-yakh-day",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-pa-pakh-lan-dzee-ke-yam",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-por-ta-dzam",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-pa-tash-naab-ke-tsok-shta",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Home & Household quiz"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-learn-1",
+          "items" : [
+            {
+              "item" : "e-doo-kaan",
+              "role" : "present"
+            },
+            {
+              "item" : "e-baa-zaar",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ma-ghaa-za",
+              "role" : "present"
+            },
+            {
+              "item" : "e-qee-mat",
+              "role" : "present"
+            },
+            {
+              "item" : "e-pay-se",
+              "role" : "present"
+            },
+            {
+              "item" : "e-nagh-de-pay-se",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money words"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-learn-2",
+          "items" : [
+            {
+              "item" : "e-kaart",
+              "role" : "present"
+            },
+            {
+              "item" : "e-graan",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ar-zaan",
+              "role" : "present"
+            },
+            {
+              "item" : "e-takh-feef",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ar-zaan-plor",
+              "role" : "present"
+            },
+            {
+              "item" : "e-saa-yiz",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money words"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-learn-3",
+          "items" : [
+            {
+              "item" : "e-rang",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ra-seed",
+              "role" : "present"
+            },
+            {
+              "item" : "e-paa-te-pay-se",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ba-twa",
+              "role" : "present"
+            },
+            {
+              "item" : "e-mush-ta-ree",
+              "role" : "present"
+            },
+            {
+              "item" : "e-plo-run-kay",
+              "role" : "present"
+            }
+          ],
+          "kind" : "learn",
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money words"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-phrases-1",
+          "items" : [
+            {
+              "item" : "e-daa-pa-tso-day",
+              "role" : "present"
+            },
+            {
+              "item" : "e-der-graan-day",
+              "role" : "present"
+            },
+            {
+              "item" : "e-lag-ye-ar-zaan-ka-ra",
+              "role" : "present"
+            },
+            {
+              "item" : "e-bal-saa-yiz-la-ray",
+              "role" : "present"
+            },
+            {
+              "item" : "e-za-yaw-aa-ze-go-ram",
+              "role" : "present"
+            },
+            {
+              "item" : "e-za-daa-a-khis-tal-ghwaa-ram",
+              "role" : "present"
+            },
+            {
+              "item" : "e-pa-kaart-pay-se-war-ko-laay-sham",
+              "role" : "present"
+            },
+            {
+              "item" : "e-nagh-de-pay-se-akh-lay",
+              "role" : "present"
+            }
+          ],
+          "kind" : "phrases",
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money phrases"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-phrases-2",
+          "items" : [
+            {
+              "item" : "e-baa-zaar-cher-ta-day",
+              "role" : "present"
+            },
+            {
+              "item" : "e-daa-pa-tor-rang-la-ray",
+              "role" : "present"
+            },
+            {
+              "item" : "e-daa-a-ghos-ta-laay-sham",
+              "role" : "present"
+            },
+            {
+              "item" : "e-daa-akh-lam",
+              "role" : "present"
+            },
+            {
+              "item" : "e-ra-seed-raa-ko-laay-shay",
+              "role" : "present"
+            },
+            {
+              "item" : "e-za-dom-ra-pay-se-na-la-ram",
+              "role" : "present"
+            },
+            {
+              "item" : "e-aa-khir-ye-pa-tso-war-ko-wey",
+              "role" : "present"
+            }
+          ],
+          "kind" : "phrases",
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money phrases"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-quiz-1",
+          "items" : [
+            {
+              "item" : "e-ma-ghaa-za",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-qee-mat",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-nagh-de-pay-se",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-kaart",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-takh-feef",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-ar-zaan-plor",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-saa-yiz",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money quiz"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-quiz-2",
+          "items" : [
+            {
+              "item" : "e-rang",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-ra-seed",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-paa-te-pay-se",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-ba-twa",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-mush-ta-ree",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-plo-run-kay",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money quiz"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-quiz-3",
+          "items" : [
+            {
+              "item" : "e-lag-ye-ar-zaan-ka-ra",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-bal-saa-yiz-la-ray",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-yaw-aa-ze-go-ram",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-daa-a-khis-tal-ghwaa-ram",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-pa-kaart-pay-se-war-ko-laay-sham",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-nagh-de-pay-se-akh-lay",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money quiz"
+        },
+        {
+          "categoryNumber" : 13,
+          "dialogs" : [
+
+          ],
+          "id" : "l-c13-quiz-4",
+          "items" : [
+            {
+              "item" : "e-daa-pa-tor-rang-la-ray",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-daa-a-ghos-ta-laay-sham",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-daa-akh-lam",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-ra-seed-raa-ko-laay-shay",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-za-dom-ra-pay-se-na-la-ram",
+              "role" : "introduce"
+            },
+            {
+              "item" : "e-aa-khir-ye-pa-tso-war-ko-wey",
+              "role" : "introduce"
+            }
+          ],
+          "letters" : [
+
+          ],
+          "title" : "Shopping & Money quiz"
         }
       ],
       "title" : "Putting it together",

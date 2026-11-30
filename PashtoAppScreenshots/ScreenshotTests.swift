@@ -284,6 +284,68 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    /// Home & Household and Shopping & Money, plus each words list.
+    /// Runs on iPhone SE and iPhone Pro Max. The device is in the filename.
+    func testLevel2Categories() {
+        executionTimeAllowance = 520
+        let slug = requiredScreenshotDevice()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            let basics = showHome(
+                app,
+                variant: variant,
+                failure: "level 2 home did not load. buttons: \(buttonDump(app))"
+            )
+            captureLevel2Home(app, variant: variant, slug: slug)
+            captureCategoryLearnList(
+                app,
+                category: "u-cat-12",
+                lesson: "l-c12-learn-1",
+                title: "Home & Household words",
+                pronunciation: "a-paart-MAAN",
+                count: "0 of 7 words",
+                shotName: "learn-list-home-household-\(slug)-\(variant)"
+            )
+            popToHome(app, basics: basics)
+            captureCategoryLearnList(
+                app,
+                category: "u-cat-13",
+                lesson: "l-c13-learn-1",
+                title: "Shopping & Money words",
+                pronunciation: "doo-KAAN",
+                count: "0 of 6 words",
+                shotName: "learn-list-shopping-money-\(slug)-\(variant)"
+            )
+            popToHome(app, basics: basics)
+            if slug == "iphone-se", variant == "light" {
+                captureLongestCategoryTitle(app)
+                popToHome(app, basics: basics)
+            }
+        }
+    }
+
+    /// Basic Responses & Expressions is the longest category title on a learn list.
+    /// On iPhone SE the title has to sit under the back button, still at full size.
+    private func captureLongestCategoryTitle(_ app: XCUIApplication) {
+        let title = "Basic Responses & Expressions words"
+        openInList("u-cat-2", in: app)
+        openInList("l-c2-learn-1", in: app)
+        XCTAssertTrue(
+            app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+            "longest category title did not open. buttons: \(buttonDump(app))"
+        )
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), "missing \(title)")
+        XCTAssertTrue(app.staticTexts["0 of 8 words"].waitForExistence(timeout: 5))
+        assertTitleClearsBackButton(title, in: app, stacksOnSE: true)
+        settle(0.3)
+        shot("learn-list-longest-title-iphone-se-light")
+        XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
+        app.buttons["Pashto"].tap()
+    }
+
     /// `iphone-se` and `iphone-pro-max` become the short names in the file.
     private func homeCardsDeviceToken() -> String {
         switch screenshotDeviceSlug() {
@@ -739,6 +801,84 @@ final class ScreenshotTests: XCTestCase {
         popToHome(app, basics: basics)
     }
 
+    /// Scrolls until Home & Household and Shopping & Money are both on the home list.
+    private func captureLevel2Home(_ app: XCUIApplication, variant: String, slug: String) {
+        let home = app.descendants(matching: .any)["u-cat-12"]
+        let shopping = app.descendants(matching: .any)["u-cat-13"]
+        XCTAssertTrue(home.waitForExistence(timeout: 15), "Home & Household card is missing. buttons: \(buttonDump(app))")
+        XCTAssertTrue(shopping.waitForExistence(timeout: 5), "Shopping & Money card is missing. buttons: \(buttonDump(app))")
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(scroll.waitForExistence(timeout: 5), "home list is missing. buttons: \(buttonDump(app))")
+        for _ in 0..<8 {
+            if level2PairIsVisible(home, shopping, in: app) { break }
+            let shop = shopping.frame
+            let homeFrame = home.frame
+            let height = app.frame.height
+            let shoppingBelow = shop.height < 2 || shop.maxY > height * 0.94 || shop.minY > height * 0.8
+            let homeTooHigh = homeFrame.height > 1 && homeFrame.minY < height * 0.06
+            if shoppingBelow {
+                nudgeScroll(scroll, revealingLower: true, portion: 0.24)
+            } else if homeTooHigh {
+                nudgeScroll(scroll, revealingLower: false, portion: 0.12)
+            } else {
+                break
+            }
+        }
+        XCTAssertTrue(
+            level2PairIsVisible(home, shopping, in: app),
+            "Home & Household and Shopping & Money are not both on screen. home \(home.frame) shopping \(shopping.frame) app \(app.frame)"
+        )
+        XCTAssertTrue(home.label.contains("Home & Household"), "home label \(home.label)")
+        XCTAssertTrue(shopping.label.contains("Shopping & Money"), "shopping label \(shopping.label)")
+        XCTAssertFalse(home.label.contains("\u{00AD}"), "Home & Household is hyphenated. \(home.label)")
+        XCTAssertFalse(shopping.label.contains("\u{00AD}"), "Shopping & Money is hyphenated. \(shopping.label)")
+        settle(0.4)
+        shot("home-level2-cat12-13-\(slug)-\(variant)")
+    }
+
+    /// Both titles are on screen, with Home & Household above Shopping & Money.
+    private func level2PairIsVisible(_ home: XCUIElement, _ shopping: XCUIElement, in app: XCUIApplication) -> Bool {
+        let homeFrame = home.frame
+        let shopFrame = shopping.frame
+        guard homeFrame.width > 1, homeFrame.height > 1, shopFrame.width > 1, shopFrame.height > 1 else {
+            return false
+        }
+        let height = app.frame.height
+        let top = height * 0.05
+        let homeOn = homeFrame.minY >= top && homeFrame.minY < height * 0.72 && homeFrame.maxY > top
+        let shopOn = shopFrame.minY > homeFrame.minY + 4 && shopFrame.minY < height * 0.92
+        return homeOn && shopOn && homeFrame.maxX <= app.frame.width + 2
+    }
+
+    /// A category words list, the same kind of shot as Daily Routine.
+    private func captureCategoryLearnList(
+        _ app: XCUIApplication,
+        category: String,
+        lesson: String,
+        title: String,
+        pronunciation: String,
+        count: String,
+        shotName: String
+    ) {
+        openInList(category, in: app)
+        openInList(lesson, in: app)
+        XCTAssertTrue(
+            app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+            "\(title) did not open. buttons: \(buttonDump(app))"
+        )
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), "missing title \(title)")
+        XCTAssertTrue(app.staticTexts[count].waitForExistence(timeout: 5), "missing \(count)")
+        XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "\(title) has no Play button")
+        let spoken = storedPronunciation(pronunciation, in: app)
+        XCTAssertTrue(spoken.waitForExistence(timeout: 5), "\(title) has no \(pronunciation)")
+        revealLabel(pronunciation, in: app)
+        assertTitleClearsBackButton(title, in: app, stacksOnSE: true)
+        settle(0.4)
+        shot(shotName)
+        XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
+        app.buttons["Pashto"].tap()
+    }
+
     /// The Food & Drinks learn list: juice is the first word.
     private func captureFoodDrinksLearn(_ app: XCUIApplication, basics: XCUIElement) {
         tap("u-cat-9", in: app)
@@ -972,30 +1112,30 @@ final class ScreenshotTests: XCTestCase {
             app.buttons["Practice lesson"].waitForExistence(timeout: 15),
             "Time days list did not open. buttons: \(buttonDump(app))"
         )
-        let longWord = storedPronunciation("cha-haar-shan-BA", in: app)
+        let longWord = storedPronunciation("cha-haar-sham-BA", in: app)
         XCTAssertTrue(
             longWord.waitForExistence(timeout: 5),
             "Time days list has no long pronunciation"
         )
-        let shortWord = storedPronunciation("shan-BA", in: app)
+        let shortWord = storedPronunciation("sham-BA", in: app)
         XCTAssertTrue(shortWord.waitForExistence(timeout: 5), "Time days list has no short pronunciation")
-        revealLabel("shan-BA", in: app)
+        revealLabel("sham-BA", in: app)
         let shortHeight = shortWord.frame.height
-        revealLabel("cha-haar-shan-BA", in: app)
+        revealLabel("cha-haar-sham-BA", in: app)
         let longFrame = longWord.frame
-        XCTAssertGreaterThan(shortHeight, 1, "shan-BA was not measured")
+        XCTAssertGreaterThan(shortHeight, 1, "sham-BA was not measured")
         XCTAssertGreaterThan(longFrame.width, 1)
         XCTAssertGreaterThan(longFrame.height, 1)
         XCTAssertGreaterThanOrEqual(
             longFrame.height,
             shortHeight * 1.75,
-            "cha-haar-shan-BA stayed on one line. frame \(longFrame) short \(shortHeight)"
+            "cha-haar-sham-BA stayed on one line. frame \(longFrame) short \(shortHeight)"
         )
         XCTAssertGreaterThanOrEqual(longFrame.minX, app.frame.minX - 1)
         XCTAssertLessThanOrEqual(
             longFrame.maxX,
             app.frame.maxX + 1,
-            "cha-haar-shan-BA is clipped on the right. frame \(longFrame) screen \(app.frame)"
+            "cha-haar-sham-BA is clipped on the right. frame \(longFrame) screen \(app.frame)"
         )
         XCTAssertGreaterThanOrEqual(longFrame.minY, -1)
         settle(1.0)
@@ -1220,6 +1360,31 @@ final class ScreenshotTests: XCTestCase {
             basics.waitForExistence(timeout: 15),
             "home did not return from the category. buttons: \(buttonDump(app))"
         )
+    }
+
+    /// The title stays whole. On iPhone SE a long category title sits under Pashto
+    /// instead of covering it. Nothing is shrunk or cut off.
+    private func assertTitleClearsBackButton(_ title: String, in app: XCUIApplication, stacksOnSE: Bool) {
+        let back = app.buttons["Pashto"]
+        let heading = app.staticTexts[title]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Pashto back button is missing")
+        XCTAssertEqual(heading.label, title, "title was truncated: \(heading.label)")
+        let backFrame = back.frame
+        let titleFrame = heading.frame
+        let overlap = backFrame.intersection(titleFrame)
+        XCTAssertTrue(
+            overlap.isNull || overlap.width < 1 || overlap.height < 1,
+            "\(title) covers Pashto. back \(backFrame) title \(titleFrame)"
+        )
+        XCTAssertGreaterThanOrEqual(titleFrame.minX, -1)
+        XCTAssertLessThanOrEqual(titleFrame.maxX, app.frame.maxX + 1)
+        if stacksOnSE, requiredScreenshotDevice() == "iphone-se" {
+            XCTAssertGreaterThanOrEqual(
+                titleFrame.minY,
+                backFrame.maxY - 2,
+                "\(title) should sit below Pashto. back \(backFrame) title \(titleFrame)"
+            )
+        }
     }
 
     /// The stored pronunciation. Syllables are drawn separately in lowercase,

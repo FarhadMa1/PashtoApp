@@ -244,6 +244,8 @@ struct LearnListTests {
         #expect(body.contains("alignment: .trailing"))
         #expect(body.contains("pashtoLine(row, alignment: .leading)"))
         #expect(body.contains("breaksAtHyphens: stacksRow"))
+        #expect(body.contains("ViewThatFits(in: .horizontal)"))
+        #expect(body.contains("TitleBesideBackButton"))
         #expect(!body.contains("minimumScaleFactor"))
         #expect(!body.contains("width: 0.5"))
         #expect(!body.contains(".translit"))
@@ -274,7 +276,7 @@ struct LearnListTests {
         for name in names {
             ids.insert(try #require(ItemID(rawValue: name)))
         }
-        #expect(ids.count == 458)
+        #expect(ids.count == 524)
         return ids
     }
 

@@ -180,7 +180,7 @@ struct SavedLibraryTests {
         #expect(title.contains("ContinueTitle.line"))
     }
 
-    @Test func screenshotExportKeepsTheSavedShotsAndTheSeventyFiveMinuteLimit() throws {
+    @Test func screenshotExportKeepsTheSavedShotsAndTheNinetyMinuteLimit() throws {
         let root = repositoryRoot()
         let exporter = try String(contentsOf: root.appendingPathComponent("scripts/export-screenshots.py"), encoding: .utf8)
         let workflow = try String(contentsOf: root.appendingPathComponent(".github/workflows/screenshots.yml"), encoding: .utf8)
@@ -200,7 +200,7 @@ struct SavedLibraryTests {
                 }
             }
         }
-        #expect(workflow.contains("timeout-minutes: 75"))
+        #expect(workflow.contains("timeout-minutes: 90"))
         #expect(workflow.contains("testSavedRowAndEmpty"))
         #expect(workflow.contains("testSavedListAndExpanded"))
         #expect(workflow.contains("testHomeCardsB"))
