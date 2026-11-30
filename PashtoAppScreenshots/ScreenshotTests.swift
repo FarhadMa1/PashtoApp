@@ -1546,7 +1546,7 @@ final class ScreenshotTests: XCTestCase {
             )
             let yes = app.descendants(matching: .any)["e-ho"]
             XCTAssertTrue(yes.waitForExistence(timeout: 5), "playing row is missing")
-            revealInside(yes, in: app)
+            revealInside(yes.firstMatch, in: app)
             XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "Learn list has no Play button")
             settle(0.4)
             shot("audio-learn-playing-\(slug)-\(variant)")
