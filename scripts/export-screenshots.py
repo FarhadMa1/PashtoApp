@@ -80,6 +80,7 @@ EXTRA = [
     "learn-list-shopping-money-iphone-pro-max-light.png",
     "learn-list-shopping-money-iphone-pro-max-dark.png",
     "learn-list-shopping-money-iphone-pro-max-xl.png",
+    "learn-list-longest-title-iphone-se-light.png",
 ]
 SAVED = [
     "learn-saved-row-iphone-se-light.png",

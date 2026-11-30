@@ -5541,7 +5541,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "toilet, bathroom",
+      "en" : "Toilet, bathroom",
       "id" : "e-tash-naab",
       "kind" : "word",
       "level" : 2,
@@ -5558,7 +5558,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "money",
+      "en" : "Money",
       "id" : "e-pay-se",
       "kind" : "word",
       "level" : 2,
@@ -5575,7 +5575,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "expensive",
+      "en" : "Expensive",
       "id" : "e-graan",
       "kind" : "word",
       "level" : 2,
@@ -5592,7 +5592,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "cheap",
+      "en" : "Cheap",
       "id" : "e-ar-zaan",
       "kind" : "word",
       "level" : 2,
@@ -5733,7 +5733,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "it's too expensive",
+      "en" : "It's too expensive",
       "id" : "e-der-graan-day",
       "kind" : "phrase",
       "level" : 2,
@@ -8507,7 +8507,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "market",
+      "en" : "Market",
       "id" : "e-baa-zaar",
       "kind" : "word",
       "level" : 2,
@@ -8524,7 +8524,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "shop",
+      "en" : "Shop",
       "id" : "e-doo-kaan",
       "kind" : "word",
       "level" : 2,
@@ -8698,7 +8698,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "where is the market?",
+      "en" : "Where is the market?",
       "id" : "e-baa-zaar-cher-ta-day",
       "kind" : "phrase",
       "level" : 2,

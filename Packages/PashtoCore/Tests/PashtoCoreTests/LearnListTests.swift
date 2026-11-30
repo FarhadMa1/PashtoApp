@@ -244,6 +244,8 @@ struct LearnListTests {
         #expect(body.contains("alignment: .trailing"))
         #expect(body.contains("pashtoLine(row, alignment: .leading)"))
         #expect(body.contains("breaksAtHyphens: stacksRow"))
+        #expect(body.contains("ViewThatFits(in: .horizontal)"))
+        #expect(body.contains("TitleBesideBackButton"))
         #expect(!body.contains("minimumScaleFactor"))
         #expect(!body.contains("width: 0.5"))
         #expect(!body.contains(".translit"))

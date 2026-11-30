@@ -20,8 +20,11 @@ name: Screenshots
 # The same two devices capture Home & Household and Shopping & Money:
 # home-level2-cat12-13, learn-list-home-household, and
 # learn-list-shopping-money, in light, dark, and XL.
+# iPhone SE light also captures the longest category title,
+# learn-list-longest-title-iphone-se-light.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
-# maximum has to be at least 400 or Xcode clamps that request.
+# maximum has to be at least 400 or Xcode clamps that request. The level 2
+# device test requests 520, and that step's maximum matches it.
 # The app a learner launches is unchanged.
 # SE and Pro Max home cards run after the main set. A slow simulator boot
 # used the whole hour before those Pro Max shots. Home & Household and
@@ -282,7 +285,7 @@ jobs:
                 -testRegion en_US \
                 -test-timeouts-enabled YES \
                 -default-test-execution-time-allowance 180 \
-                -maximum-test-execution-time-allowance 400 \
+                -maximum-test-execution-time-allowance 520 \
                 CODE_SIGNING_ALLOWED=NO \
                 CODE_SIGNING_REQUIRED=NO \
                 CODE_SIGN_IDENTITY=""

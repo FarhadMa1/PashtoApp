@@ -137,32 +137,32 @@ struct HomeShoppingContentTests {
         let bathroom = try #require(items["e-tash-naab"])
         #expect(bathroom.pashto == "تشناب")
         #expect(bathroom.pronunciation == "tash-NAAB")
-        #expect(bathroom.en == "toilet, bathroom")
+        #expect(bathroom.en == "Toilet, bathroom")
 
         let shopWord = try #require(items["e-doo-kaan"])
         #expect(shopWord.pashto == "دوکان")
         #expect(shopWord.pronunciation == "doo-KAAN")
-        #expect(shopWord.en == "shop")
+        #expect(shopWord.en == "Shop")
 
         let market = try #require(items["e-baa-zaar"])
         #expect(market.pashto == "بازار")
         #expect(market.pronunciation == "baa-ZAAR")
-        #expect(market.en == "market")
+        #expect(market.en == "Market")
 
         let money = try #require(items["e-pay-se"])
         #expect(money.pashto == "پیسې")
         #expect(money.pronunciation == "pay-SE")
-        #expect(money.en == "money")
+        #expect(money.en == "Money")
 
         let expensive = try #require(items["e-graan"])
         #expect(expensive.pashto == "ګران")
         #expect(expensive.pronunciation == "graan")
-        #expect(expensive.en == "expensive")
+        #expect(expensive.en == "Expensive")
 
         let cheap = try #require(items["e-ar-zaan"])
         #expect(cheap.pashto == "ارزان")
         #expect(cheap.pronunciation == "ar-ZAAN")
-        #expect(cheap.en == "cheap")
+        #expect(cheap.en == "Cheap")
 
         let price = try #require(items["e-daa-pa-tso-day"])
         #expect(price.pashto == "دا په څو دی؟")
@@ -173,12 +173,12 @@ struct HomeShoppingContentTests {
         let tooMuch = try #require(items["e-der-graan-day"])
         #expect(tooMuch.pashto == "ډېر ګران دی")
         #expect(tooMuch.pronunciation == "der graan day")
-        #expect(tooMuch.en == "it's too expensive")
+        #expect(tooMuch.en == "It's too expensive")
 
         let whereMarket = try #require(items["e-baa-zaar-cher-ta-day"])
         #expect(whereMarket.pashto == "بازار چېرته دی؟")
         #expect(whereMarket.pronunciation == "baa-ZAAR CHER-ta day?")
-        #expect(whereMarket.en == "where is the market?")
+        #expect(whereMarket.en == "Where is the market?")
 
         let audio = audioDirectory()
         for id in home + shop {
@@ -270,6 +270,93 @@ struct HomeShoppingContentTests {
             #expect(items[id]?.pronunciation == pronunciation, "\(id)")
         }
         #expect(bundle.items.allSatisfy { !$0.pronunciation.contains("shan-BA") })
+    }
+
+    /// One English string per id, so every lesson and quiz that shows the id
+    /// shows this casing. A sentence keeps the shared word in lowercase.
+    @Test func reusedEnglishIsSentenceCaseWhereverTheItemAppears() throws {
+        let bundle = try loadCourse()
+        let items = Dictionary(uniqueKeysWithValues: bundle.items.map { ($0.id.rawValue, $0) })
+        let words = [
+            "e-doo-kaan": "Shop",
+            "e-baa-zaar": "Market",
+            "e-pay-se": "Money",
+            "e-tash-naab": "Toilet, bathroom",
+            "e-graan": "Expensive",
+            "e-ar-zaan": "Cheap",
+        ]
+        for (id, english) in words {
+            #expect(items[id]?.en == english, "\(id)")
+            #expect(bundle.items.filter { $0.id.rawValue == id }.count == 1, "\(id)")
+        }
+        #expect(items["e-der-graan-day"]?.en == "It's too expensive")
+        #expect(items["e-der-graan-day"]?.en?.contains("Expensive") == false)
+        #expect(items["e-baa-zaar-cher-ta-day"]?.en == "Where is the market?")
+        #expect(items["e-baa-zaar-cher-ta-day"]?.en?.contains("Market") == false)
+        #expect(items["e-daa-pa-tso-day"]?.en == "How much is this?")
+        #expect(items["e-kor"]?.en == "Home")
+        for id in homeWordIDs + homePhraseIDs + shopWordIDs + shopPhraseIDs {
+            let english = try #require(items[id]?.en, "\(id) english")
+            #expect(english.first?.isUppercase == true, "\(id) \(english)")
+        }
+        #expect(lessonTitles(containing: "e-doo-kaan", in: bundle) == [
+            "Places in town",
+            "Practice: Places in town",
+            "Shopping & Money words",
+        ])
+        #expect(lessonTitles(containing: "e-baa-zaar", in: bundle) == [
+            "Places in town",
+            "Practice: Places in town",
+            "Shopping & Money words",
+        ])
+        #expect(lessonTitles(containing: "e-pay-se", in: bundle) == [
+            "Getting around and money",
+            "Practice: Buying and help",
+            "Shopping & Money words",
+        ])
+        #expect(lessonTitles(containing: "e-graan", in: bundle) == [
+            "Getting around and money",
+            "Practice: Buying and help",
+            "Shopping & Money words",
+        ])
+        #expect(lessonTitles(containing: "e-ar-zaan", in: bundle) == [
+            "Getting around and money",
+            "Practice: Buying and help",
+            "Shopping & Money words",
+        ])
+        #expect(lessonTitles(containing: "e-tash-naab", in: bundle) == [
+            "Getting around and money",
+            "Practice: Getting around",
+            "Home & Household words",
+        ])
+        #expect(lessonTitles(containing: "e-der-graan-day", in: bundle) == [
+            "Where is …? Buying and help",
+            "Practice: Buying and help",
+            "Shopping & Money phrases",
+        ])
+        #expect(lessonTitles(containing: "e-baa-zaar-cher-ta-day", in: bundle) == [
+            "Where is …? Buying and help",
+            "Where is it? Going places",
+            "Practice: Places in town",
+            "Shopping & Money phrases",
+        ])
+        #expect(lessonTitles(containing: "e-daa-pa-tso-day", in: bundle) == [
+            "Where is …? Buying and help",
+            "Practice: Buying and help",
+            "Common Questions phrases",
+            "Shopping & Money phrases",
+        ])
+        #expect(lessonTitles(containing: "e-kor", in: bundle) == [
+            "Introducing Yourself words",
+            "Introducing Yourself quiz",
+            "Home & Household words",
+        ])
+    }
+
+    private func lessonTitles(containing id: String, in bundle: ContentBundle) -> [String] {
+        bundle.units.flatMap(\.lessons).compactMap { lesson in
+            lesson.items.contains { $0.item.rawValue == id } ? lesson.title : nil
+        }
     }
 
     private func expectLesson(

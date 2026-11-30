@@ -287,7 +287,7 @@ final class ScreenshotTests: XCTestCase {
     /// Home & Household and Shopping & Money, plus each words list.
     /// Runs on iPhone SE and iPhone Pro Max. The device is in the filename.
     func testLevel2Categories() {
-        executionTimeAllowance = 400
+        executionTimeAllowance = 520
         let slug = requiredScreenshotDevice()
         let app = XCUIApplication()
         for variant in ["light", "dark", "xl"] {
@@ -320,7 +320,30 @@ final class ScreenshotTests: XCTestCase {
                 shotName: "learn-list-shopping-money-\(slug)-\(variant)"
             )
             popToHome(app, basics: basics)
+            if slug == "iphone-se", variant == "light" {
+                captureLongestCategoryTitle(app)
+                popToHome(app, basics: basics)
+            }
         }
+    }
+
+    /// Basic Responses & Expressions is the longest category title on a learn list.
+    /// On iPhone SE the title has to sit under the back button, still at full size.
+    private func captureLongestCategoryTitle(_ app: XCUIApplication) {
+        let title = "Basic Responses & Expressions words"
+        openInList("u-cat-2", in: app)
+        openInList("l-c2-learn-1", in: app)
+        XCTAssertTrue(
+            app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+            "longest category title did not open. buttons: \(buttonDump(app))"
+        )
+        XCTAssertTrue(app.staticTexts[title].waitForExistence(timeout: 5), "missing \(title)")
+        XCTAssertTrue(app.staticTexts["0 of 8 words"].waitForExistence(timeout: 5))
+        assertTitleClearsBackButton(title, in: app, stacksOnSE: true)
+        settle(0.3)
+        shot("learn-list-longest-title-iphone-se-light")
+        XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
+        app.buttons["Pashto"].tap()
     }
 
     /// `iphone-se` and `iphone-pro-max` become the short names in the file.
@@ -849,6 +872,7 @@ final class ScreenshotTests: XCTestCase {
         let spoken = storedPronunciation(pronunciation, in: app)
         XCTAssertTrue(spoken.waitForExistence(timeout: 5), "\(title) has no \(pronunciation)")
         revealLabel(pronunciation, in: app)
+        assertTitleClearsBackButton(title, in: app, stacksOnSE: true)
         settle(0.4)
         shot(shotName)
         XCTAssertTrue(app.buttons["Pashto"].waitForExistence(timeout: 5))
@@ -1336,6 +1360,31 @@ final class ScreenshotTests: XCTestCase {
             basics.waitForExistence(timeout: 15),
             "home did not return from the category. buttons: \(buttonDump(app))"
         )
+    }
+
+    /// The title stays whole. On iPhone SE a long category title sits under Pashto
+    /// instead of covering it. Nothing is shrunk or cut off.
+    private func assertTitleClearsBackButton(_ title: String, in app: XCUIApplication, stacksOnSE: Bool) {
+        let back = app.buttons["Pashto"]
+        let heading = app.staticTexts[title]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Pashto back button is missing")
+        XCTAssertEqual(heading.label, title, "title was truncated: \(heading.label)")
+        let backFrame = back.frame
+        let titleFrame = heading.frame
+        let overlap = backFrame.intersection(titleFrame)
+        XCTAssertTrue(
+            overlap.isNull || overlap.width < 1 || overlap.height < 1,
+            "\(title) covers Pashto. back \(backFrame) title \(titleFrame)"
+        )
+        XCTAssertGreaterThanOrEqual(titleFrame.minX, -1)
+        XCTAssertLessThanOrEqual(titleFrame.maxX, app.frame.maxX + 1)
+        if stacksOnSE, requiredScreenshotDevice() == "iphone-se" {
+            XCTAssertGreaterThanOrEqual(
+                titleFrame.minY,
+                backFrame.maxY - 2,
+                "\(title) should sit below Pashto. back \(backFrame) title \(titleFrame)"
+            )
+        }
     }
 
     /// The stored pronunciation. Syllables are drawn separately in lowercase,
