@@ -187,6 +187,74 @@ extension TextSizeStep {
     }
 }
 
+/// Screenshot-only clip state. Release builds ignore the arguments.
+///
+/// `-PashtoScreenshotPlayingItem <itemID>` draws that Learn row as playing
+/// and does not start audio. `-PashtoScreenshotAudioButtons` shows a learned
+/// word on Home and a Saved list that mixes a clip with a row that has none.
+enum ScreenshotAudioLaunch {
+    static var playingItemID: String? {
+        #if DEBUG
+        return argument(after: "-PashtoScreenshotPlayingItem")
+        #else
+        return nil
+        #endif
+    }
+
+    static var savedIDs: Set<ItemID>? {
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("-PashtoScreenshotAudioButtons") else {
+            return nil
+        }
+        return Set(["e-salam", "e-tak-see"].compactMap(ItemID.init(rawValue:)))
+        #else
+        return nil
+        #endif
+    }
+
+    static var dailyWord: DailyWord? {
+        #if DEBUG
+        guard ProcessInfo.processInfo.arguments.contains("-PashtoScreenshotAudioButtons") else {
+            return nil
+        }
+        return bundledDailyWord()
+        #else
+        return nil
+        #endif
+    }
+
+    #if DEBUG
+    private static func argument(after flag: String) -> String? {
+        let arguments = ProcessInfo.processInfo.arguments
+        guard let index = arguments.firstIndex(of: flag) else { return nil }
+        let next = arguments.index(after: index)
+        guard next < arguments.endIndex else { return nil }
+        let value = arguments[next]
+        guard !value.isEmpty, !value.hasPrefix("-") else { return nil }
+        return value
+    }
+
+    /// The stored Thanks card, so the Home shot is a real bundled word.
+    private static func bundledDailyWord() -> DailyWord? {
+        guard
+            let bundle = SavedScreenshotCourse.bundle(),
+            let id = ItemID(rawValue: "e-manana"),
+            let item = bundle.items.first(where: { $0.id == id })
+        else {
+            return nil
+        }
+        let pronunciation = item.pronunciation.trimmingCharacters(in: .whitespacesAndNewlines)
+        let meaning = item.en?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return DailyWord(
+            itemID: id,
+            pashto: item.pashto,
+            pronunciation: pronunciation.isEmpty ? nil : pronunciation,
+            meaning: meaning
+        )
+    }
+    #endif
+}
+
 /// `-uiTestOpenItem <id>`. `-uiTestNoteStaysAtTop` skips the jump to the first tip.
 /// Both are absent on a normal launch, and on the other screenshot launches.
 enum UITestLaunch {

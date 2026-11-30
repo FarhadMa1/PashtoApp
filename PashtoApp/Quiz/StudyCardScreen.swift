@@ -1,4 +1,5 @@
 import AVFoundation
+import Observation
 import PashtoCore
 import SwiftUI
 import UIKit
@@ -639,13 +640,24 @@ private enum StudyCopy {
 
 /// Plays one bundled clip at a time. Nothing starts until `play` is called.
 ///
-/// The session stays up while a clip is playing. It is released when that clip
-/// ends, when the file cannot be read, or when `stop` runs, so other audio can
-/// resume. A callback from an older player does not release the session a newer
-/// clip is using.
+/// `playingURL` is set when a clip starts and cleared when that clip ends,
+/// when the file cannot be read, or when `stop` runs. A callback from an
+/// older player does not clear a newer clip.
+///
+/// The audio session stays up while a clip is playing. It is released when
+/// that clip ends, when the file cannot be read, or when `stop` runs, so
+/// other audio can resume.
 @MainActor
+@Observable
 final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
-    private var player: AVAudioPlayer?
+    private(set) var playingURL: URL?
+    @ObservationIgnored private var player: AVAudioPlayer?
+    @ObservationIgnored private var playback = ClipPlayback<URL, ObjectIdentifier>()
+
+    func isPlaying(_ url: URL?) -> Bool {
+        guard let url else { return false }
+        return playingURL == url
+    }
 
     func play(_ url: URL, rate: Float) {
         haltPlayer()
@@ -658,16 +670,28 @@ final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
             next.rate = rate
             next.delegate = self
             player = next
+            playback.begin(url, player: ObjectIdentifier(next))
+            playingURL = playback.clip
             next.prepareToPlay()
-            next.play()
+            if !next.play() {
+                playback.fail()
+                playingURL = nil
+                player = nil
+                next.delegate = nil
+                deactivate()
+            }
         } catch {
             player = nil
+            playback.fail()
+            playingURL = nil
             deactivate()
         }
     }
 
     func stop() {
         haltPlayer()
+        playback.stop()
+        playingURL = nil
         deactivate()
     }
 
@@ -694,13 +718,52 @@ final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
     }
 
     private func releaseIfCurrent(_ finished: ObjectIdentifier) {
-        guard let player, ObjectIdentifier(player) == finished else { return }
-        self.player = nil
+        let before = playback.clip
+        playback.finish(player: finished)
+        playingURL = playback.clip
+        guard before != nil, playback.clip == nil else { return }
+        player = nil
         deactivate()
     }
 
     private func deactivate() {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+}
+
+/// 30 pt speaker in a 44 pt hit area. The circle uses the tint at 16% opacity.
+///
+/// While its clip is playing, the icon is filled. Reduce Motion keeps that
+/// fill still. The spoken name is Play.
+struct PronunciationPlayButton: View {
+    var isPlaying: Bool
+    var tint: Color
+    var action: () -> Void
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        Button(action: action) {
+            icon
+                .frame(width: 30, height: 30)
+                .background(tint.opacity(0.16), in: Circle())
+                .frame(width: 44, height: 44)
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text(verbatim: ModuleCopy.play))
+        .accessibilityAddTraits(.isButton)
+    }
+
+    private var icon: some View {
+        speaker
+            .symbolEffect(.variableColor.iterative, isActive: isPlaying && !reduceMotion)
+    }
+
+    private var speaker: some View {
+        Image(systemName: isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2")
+            .font(.system(size: 15, weight: .semibold))
+            .foregroundStyle(tint)
     }
 }
 
@@ -1286,7 +1349,12 @@ struct LearnListScreen: View {
     @ViewBuilder
     private func playSlot(_ row: LearnListRow) -> some View {
         if row.showsPlayButton, let url = clipURL(for: row.itemID) {
-            playButton(url)
+            PronunciationPlayButton(
+                isPlaying: isPlaying(url, itemID: row.itemID),
+                tint: hue
+            ) {
+                clipPlayer.play(url, rate: greetingsRate)
+            }
         } else {
             Color.clear
                 .frame(width: 44, height: 44)
@@ -1294,22 +1362,11 @@ struct LearnListScreen: View {
         }
     }
 
-    /// Outline speaker. Nothing plays until this button is tapped.
-    private func playButton(_ url: URL) -> some View {
-        Button {
-            clipPlayer.play(url, rate: greetingsRate)
-        } label: {
-            Image(systemName: "speaker.wave.2")
-                .font(.system(size: 15, weight: .semibold))
-                .foregroundStyle(hue)
-                .frame(width: 30, height: 30)
-                .background(hue.opacity(0.16), in: Circle())
-                .frame(width: 44, height: 44)
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: ModuleCopy.play))
-        .accessibilityAddTraits(.isButton)
+    /// The clip that is actually playing, or the screenshot row marked as playing.
+    /// The marker only draws the icon. It does not start audio.
+    private func isPlaying(_ url: URL, itemID: ItemID) -> Bool {
+        if clipPlayer.isPlaying(url) { return true }
+        return ScreenshotAudioLaunch.playingItemID == itemID.rawValue
     }
 
     private var footer: some View {

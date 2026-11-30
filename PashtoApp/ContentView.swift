@@ -1338,8 +1338,13 @@ private struct DailyWordCard: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var face: DailyWordFace = .front
+    /// Plays only from the speaker. Showing the meaning does not start or stop it.
+    @State private var clipPlayer = GreetingsClipPlayer()
+    @AppStorage(ProfileSettingsStore.audioSpeedKey) private var audioSpeedRaw = AudioSpeed.normal.rawValue
     @ScaledMetric(relativeTo: .largeTitle) private var pronunciationSize: CGFloat = CGFloat(DailyWordLayout.pronunciationPointSize)
     @ScaledMetric(relativeTo: .body) private var pashtoSize: CGFloat = CGFloat(DailyWordLayout.pashtoPointSize)
+
+    private var greetingsRate: Float { GreetingsPlaybackRate.rate(for: audioSpeedRaw) }
 
     private var presentation: DailyWordPresentation {
         DailyWordPresentation(face: face, reduceMotion: reduceMotion)
@@ -1382,20 +1387,53 @@ private struct DailyWordCard: View {
             RoundedRectangle(cornerRadius: CGFloat(DailyWordLayout.cornerRadius), style: .continuous)
                 .strokeBorder(Lapis.primary, lineWidth: CGFloat(DailyWordLayout.borderWidth))
         }
+        .onDisappear {
+            clipPlayer.stop()
+        }
     }
 
     private var frontFace: some View {
-        pashtoLine
+        frontWords
             .padding(.vertical, 8)
             .modifier(DailyWordSpin(
                 angle: presentation.frontAngle,
                 shown: presentation.showsFront,
                 spins: presentation.flip.rotates
             ))
+            .allowsHitTesting(presentation.showsFront)
+    }
+
+    /// Pronunciation, with Play beside it when this word has a clip.
+    /// The button does not turn the card.
+    @ViewBuilder
+    private var frontWords: some View {
+        if let url = clipURL {
+            HStack(alignment: .center, spacing: 8) {
+                spokenWord
+                    .frame(maxWidth: .infinity)
+                PronunciationPlayButton(
+                    isPlaying: clipPlayer.playingURL == url,
+                    tint: Lapis.text
+                ) {
+                    clipPlayer.play(url, rate: greetingsRate)
+                }
+                .accessibilityHidden(!presentation.showsFront)
+            }
+        } else {
+            spokenWord
+        }
+    }
+
+    private var spokenWord: some View {
+        pashtoLine
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: DailyWordSpeech.active(word: word, face: .front)))
             .accessibilityHidden(!presentation.showsFront)
-            .allowsHitTesting(false)
+    }
+
+    private var clipURL: URL? {
+        guard let directory = Bundle.main.resourceURL else { return nil }
+        return GreetingsAudio.url(for: word.itemID, in: directory)
     }
 
     private var backFace: some View {

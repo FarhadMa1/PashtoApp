@@ -114,7 +114,13 @@ SAVED = [
     "home-continue-iphone-pro-max-dark.png",
     "home-continue-iphone-pro-max-xl.png",
 ]
-EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA + SAVED
+AUDIO = [
+    f"audio-{screen}-{device}-{variant}.png"
+    for screen in ("learn-playing", "saved-list", "daily-word")
+    for device in ("iphone-se", "iphone-pro-max")
+    for variant in VARIANTS
+]
+EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA + SAVED + AUDIO
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MIN_BYTES = 20_000
 

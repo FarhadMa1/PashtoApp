@@ -4,6 +4,7 @@ import XCTest
 /// the Greetings, Travel, and Daily Routine learn lists, the Family screens, a quiz, the
 /// celebration, and the word of the day. Light also opens the Greetings list
 /// with Bold Text. XL is five tests, so each stays under the runner's limit.
+/// Audio buttons are one more test, on SE and Pro Max only.
 /// The Time days list is part of XL lists. The shell is tabs, Speak, Profile, and reset.
 /// The pronunciation note is its own XL test, plus one note with no letter.
 @MainActor
@@ -1490,5 +1491,91 @@ final class ScreenshotTests: XCTestCase {
         app.buttons.allElementsBoundByIndex.prefix(25).map { button in
             button.identifier.isEmpty ? button.label : "\(button.identifier) (\(button.label))"
         }.joined(separator: ", ")
+    }
+
+    /// Learn, Saved, and the Word of the day. One launch draws all three.
+    /// SE and Pro Max only. The playing row is drawn, and no clip is started.
+    func testAudioButtons() {
+        executionTimeAllowance = 400
+        let slug = requiredScreenshotDevice()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            app.launchArguments = launchArguments(for: variant) + [
+                "-PashtoScreenshotAudioButtons",
+                "-PashtoScreenshotPlayingItem", "e-ho",
+            ]
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            app.launch()
+            let basics = app.descendants(matching: .any)["u-cat-1"]
+            if !basics.waitForExistence(timeout: 20), app.buttons["Start review"].exists {
+                app.buttons["Start review"].tap()
+            }
+            XCTAssertTrue(
+                basics.waitForExistence(timeout: 30),
+                "home did not load for audio buttons. buttons: \(buttonDump(app))"
+            )
+            let title = app.staticTexts["Word of the day"]
+            XCTAssertTrue(
+                title.waitForExistence(timeout: 10),
+                "home has no Word of the day. buttons: \(buttonDump(app))"
+            )
+            let homePlay = app.buttons["Play"]
+            XCTAssertTrue(homePlay.waitForExistence(timeout: 5), "Word of the day has no Play button")
+            XCTAssertTrue(app.buttons["Show meaning"].exists, "Show meaning is missing")
+            let dailyPronunciation = app.descendants(matching: .any).matching(
+                NSPredicate(format: "label CONTAINS %@", "ma-NA-na")
+            ).firstMatch
+            XCTAssertTrue(dailyPronunciation.waitForExistence(timeout: 5), "Word of the day has no pronunciation")
+            revealInside(homePlay, in: app)
+            XCTAssertTrue(
+                fullyInside(homePlay.frame, app.frame),
+                "Play is off the Word of the day. button \(homePlay.frame) app \(app.frame)"
+            )
+            XCTAssertGreaterThanOrEqual(homePlay.frame.height, 44, "Play is under 44 pt")
+            settle(0.4)
+            shot("audio-daily-word-\(slug)-\(variant)")
+
+            openInList("u-cat-2", in: app)
+            openInList("l-basics-learn-polite", in: app)
+            XCTAssertTrue(
+                app.buttons["Practice lesson"].waitForExistence(timeout: 15),
+                "Polite words list did not open. buttons: \(buttonDump(app))"
+            )
+            let yes = app.descendants(matching: .any)["e-ho"]
+            XCTAssertTrue(yes.waitForExistence(timeout: 5), "playing row is missing")
+            revealInside(yes, in: app)
+            XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5), "Learn list has no Play button")
+            settle(0.4)
+            shot("audio-learn-playing-\(slug)-\(variant)")
+
+            let back = app.buttons["Pashto"]
+            XCTAssertTrue(back.waitForExistence(timeout: 5), "Learn list has no back button. buttons: \(buttonDump(app))")
+            back.tap()
+            let learn = tabButton("Learn", in: app)
+            XCTAssertTrue(learn.waitForExistence(timeout: 8), "Learn tab is missing. buttons: \(buttonDump(app))")
+            learn.tap()
+            let savedRow = app.descendants(matching: .any)["saved-row"]
+            XCTAssertTrue(savedRow.waitForExistence(timeout: 10), "Saved row is missing. buttons: \(buttonDump(app))")
+            reveal(savedRow, in: app)
+            savedRow.tap()
+            XCTAssertTrue(
+                app.descendants(matching: .any)["saved-list"].waitForExistence(timeout: 10),
+                "Saved list did not open. buttons: \(buttonDump(app))"
+            )
+            XCTAssertTrue(shows("Hello", in: app), "Saved list has no word with audio")
+            XCTAssertTrue(shows("taxi", in: app), "Saved list has no word without audio")
+            XCTAssertTrue(app.buttons["All"].exists)
+            XCTAssertTrue(app.buttons["Words"].exists)
+            XCTAssertTrue(app.buttons["Phrases"].exists)
+            let savedPlay = app.buttons.matching(NSPredicate(format: "label == %@ AND hittable == true", "Play"))
+            XCTAssertTrue(savedPlay.firstMatch.waitForExistence(timeout: 5), "Saved list has no Play button")
+            revealInside(savedPlay.firstMatch, in: app)
+            XCTAssertGreaterThanOrEqual(savedPlay.firstMatch.frame.height, 44, "Saved Play is under 44 pt")
+            settle(0.4)
+            shot("audio-saved-list-\(slug)-\(variant)")
+        }
     }
 }

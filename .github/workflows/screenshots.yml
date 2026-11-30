@@ -280,6 +280,7 @@ jobs:
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testLevel2Categories \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedRowAndEmpty \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedListAndExpanded \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testAudioButtons \
                 -parallel-testing-enabled NO \
                 -testLanguage en \
                 -testRegion en_US \
