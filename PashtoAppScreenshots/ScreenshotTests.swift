@@ -1536,7 +1536,7 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(homePlay.waitForExistence(timeout: 5), "Word of the day has no Play button")
             XCTAssertTrue(app.buttons["Show meaning"].exists, "Show meaning is missing")
             XCTAssertTrue(
-                app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
+                app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
                     .waitForExistence(timeout: 5),
                 "Word of the day has no pronunciation"
             )
