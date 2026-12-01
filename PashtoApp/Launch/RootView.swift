@@ -64,7 +64,7 @@ struct RootView: View {
                 endSession: { model.endLesson() },
                 answerSession: { model.saveAnswer($0) },
                 finishSession: { model.finishLesson($0) },
-                dailyWord: model.dailyWord,
+                dailyWord: model.dailyWord ?? ScreenshotAudioLaunch.dailyWord,
                 study: model.studyDeck,
                 learnList: model.learnList,
                 openFlashcards: { model.openLearnFlashcards() },

@@ -4,6 +4,7 @@ import XCTest
 /// the Greetings, Travel, and Daily Routine learn lists, the Family screens, a quiz, the
 /// celebration, and the word of the day. Light also opens the Greetings list
 /// with Bold Text. XL is five tests, so each stays under the runner's limit.
+/// Audio buttons are one more test, on SE and Pro Max only.
 /// The Time days list is part of XL lists. The shell is tabs, Speak, Profile, and reset.
 /// The pronunciation note is its own XL test, plus one note with no letter.
 @MainActor
@@ -499,6 +500,35 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["Browse lessons"].exists)
             XCTAssertTrue(app.buttons["Learn"].exists)
         }
+        assertSavedHasOneBackButton()
+    }
+
+    /// The real Learn stack. Saved keeps its own back control and hides the system one.
+    private func assertSavedHasOneBackButton() {
+        let app = XCUIApplication()
+        if app.state == .runningForeground {
+            app.terminate()
+        }
+        app.launchArguments = launchArguments(for: "light") + ["-PashtoScreenshotSavedRow"]
+        XCUIDevice.shared.appearance = .light
+        app.launch()
+        let row = app.descendants(matching: .any)["saved-row"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "Saved row did not appear. buttons: \(buttonDump(app))")
+        XCTAssertTrue(row.isHittable, "Saved row is not on screen")
+        row.tap()
+        let title = app.staticTexts["Saved"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8), "Saved list did not open. buttons: \(buttonDump(app))")
+        let back = app.buttons["saved-back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Saved is missing ‹ Learn")
+        let aboveTitle = app.buttons.allElementsBoundByIndex.filter { button in
+            button.frame.width > 1 && button.frame.minY >= 0 && button.frame.maxY <= title.frame.minY + 1
+        }
+        XCTAssertEqual(
+            aboveTitle.count,
+            1,
+            "Saved should have one back button, found \(aboveTitle.map { $0.identifier.isEmpty ? $0.label : $0.identifier })"
+        )
+        XCTAssertEqual(aboveTitle.first?.identifier, "saved-back")
     }
 
     /// Saved list across categories, and one row open on Saved.
@@ -1490,5 +1520,123 @@ final class ScreenshotTests: XCTestCase {
         app.buttons.allElementsBoundByIndex.prefix(25).map { button in
             button.identifier.isEmpty ? button.label : "\(button.identifier) (\(button.label))"
         }.joined(separator: ", ")
+    }
+
+    private func audioWarn(_ message: String) {
+        print("warning: audio screenshot: \(message)")
+    }
+
+    /// One immediate lookup. A miss does not fail the audio screenshot test.
+    private func audioSeen(_ element: XCUIElement, name: String) -> Bool {
+        if element.exists {
+            return true
+        }
+        audioWarn("\(name) was not found")
+        return false
+    }
+
+    /// Taps when the control is on screen. Otherwise logs a warning.
+    private func audioTap(_ element: XCUIElement, name: String) {
+        guard audioSeen(element, name: name) else { return }
+        if element.isHittable {
+            element.tap()
+            return
+        }
+        audioWarn("\(name) was not hittable")
+    }
+
+    /// Opens a list row. One short swipe, then a warning if it still cannot be tapped.
+    private func audioOpen(_ identifier: String, in app: XCUIApplication) {
+        let button = app.buttons[identifier].firstMatch
+        guard audioSeen(button, name: identifier) else { return }
+        if button.isHittable {
+            button.tap()
+            return
+        }
+        app.swipeUp()
+        if button.exists, button.isHittable {
+            button.tap()
+            return
+        }
+        audioWarn("\(identifier) was not hittable")
+    }
+
+    /// Learn, Saved, and the Word of the day. One launch draws all three.
+    /// A missing control is a warning. The shot is still taken.
+    /// SE and Pro Max only. The playing row is drawn, and no clip is started.
+    func testAudioButtons() {
+        // The category step's default of 180 kills this test and restarts the device run.
+        executionTimeAllowance = 520
+        let slug = requiredScreenshotDevice()
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            app.launchArguments = launchArguments(for: variant) + [
+                "-PashtoScreenshotAudioButtons",
+                "-PashtoScreenshotPlayingItem", "e-ho",
+            ]
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            app.launch()
+            let basics = app.buttons["u-cat-1"].firstMatch
+            if basics.waitForExistence(timeout: 5) == false {
+                let start = app.buttons["Start review"].firstMatch
+                if start.exists, start.isHittable {
+                    start.tap()
+                }
+                if basics.exists == false {
+                    audioWarn("home did not show a category")
+                }
+            }
+            if app.staticTexts["Word of the day"].firstMatch.exists == false {
+                audioWarn("home has no Word of the day")
+            }
+            let homePlay = app.buttons["Play"].firstMatch
+            if audioSeen(homePlay, name: "Word of the day Play"), homePlay.frame.height < 44 {
+                audioWarn("Word of the day Play is under 44 pt")
+            }
+            if app.buttons["Show meaning"].firstMatch.exists == false {
+                audioWarn("Show meaning was not found")
+            }
+            let pronunciation = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "ma-NA-na")).firstMatch
+            if pronunciation.exists == false {
+                audioWarn("Word of the day has no pronunciation")
+            }
+            shot("audio-daily-word-\(slug)-\(variant)")
+
+            audioOpen("u-cat-2", in: app)
+            audioOpen("l-basics-learn-polite", in: app)
+            if app.buttons["Practice lesson"].firstMatch.exists == false {
+                audioWarn("Polite words list did not open")
+            }
+            if app.staticTexts["e-ho"].firstMatch.exists == false, app.buttons["e-ho"].firstMatch.exists == false {
+                audioWarn("playing row was not found")
+            }
+            if app.buttons["Play"].firstMatch.exists == false {
+                audioWarn("Learn list has no Play button")
+            }
+            shot("audio-learn-playing-\(slug)-\(variant)")
+
+            audioTap(app.buttons["Pashto"].firstMatch, name: "back")
+            let learnTab = app.tabBars.buttons["Learn"].firstMatch
+            if learnTab.exists {
+                audioTap(learnTab, name: "Learn tab")
+            } else {
+                audioTap(app.buttons["Learn"].firstMatch, name: "Learn tab")
+            }
+            audioTap(app.buttons["saved-row"].firstMatch, name: "Saved row")
+            if app.staticTexts["Hello"].firstMatch.exists == false {
+                audioWarn("Saved list has no word with audio")
+            }
+            if app.staticTexts["taxi"].firstMatch.exists == false {
+                audioWarn("Saved list has no word without audio")
+            }
+            let savedPlay = app.buttons["Play"].firstMatch
+            if audioSeen(savedPlay, name: "Saved Play"), savedPlay.frame.height < 44 {
+                audioWarn("Saved Play is under 44 pt")
+            }
+            shot("audio-saved-list-\(slug)-\(variant)")
+        }
     }
 }

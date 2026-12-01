@@ -1,5 +1,6 @@
 import PashtoCore
 import SwiftUI
+import UIKit
 
 /// Save or Saved. At least 44 points, and VoiceOver reads the name and the state.
 struct SavedToggleButton: View {
@@ -112,6 +113,9 @@ struct SavedScreen: View {
     @State private var stored: Set<ItemID>
     @State private var filter: SavedFilter = .all
     @State private var expanded: ItemID?
+    /// One player for the list. A second tap starts that clip again.
+    @State private var clipPlayer = GreetingsClipPlayer()
+    @AppStorage(ProfileSettingsStore.audioSpeedKey) private var audioSpeedRaw = AudioSpeed.normal.rawValue
 
     init(
         bundle: ContentBundle?,
@@ -125,9 +129,18 @@ struct SavedScreen: View {
         self.startsExpanded = startsExpanded
         self.onBack = onBack
         self.onBrowseLessons = onBrowseLessons
-        let initial = previewIDs ?? SavedItemStore.load(from: .standard)
+        let initial = previewIDs ?? ScreenshotAudioLaunch.savedIDs ?? SavedItemStore.load(from: .standard)
         _stored = State(initialValue: initial)
         _expanded = State(initialValue: startsExpanded)
+    }
+
+    private var playbackRate: Float { GreetingsPlaybackRate.rate(for: audioSpeedRaw) }
+
+    /// The leading slot is a list choice. One visible clip keeps it, including on rows with none.
+    private var showsPlayColumn: Bool {
+        groups.contains { group in
+            group.items.contains { clipURL(for: $0.id) != nil }
+        }
     }
 
     private var palette: CategoryOverviewPalette {
@@ -177,7 +190,14 @@ struct SavedScreen: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(palette.background.ignoresSafeArea())
+        .navigationBarBackButtonHidden(true)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .background(SavedNavigationBarSpace())
         .onAppear(perform: loadStored)
+        .onDisappear {
+            clipPlayer.stop()
+        }
     }
 
     private var header: some View {
@@ -295,6 +315,13 @@ struct SavedScreen: View {
                         saved: stored.contains(entry.id),
                         expanded: expanded == entry.id,
                         accent: palette.accent,
+                        showsPlayColumn: showsPlayColumn,
+                        clipURL: clipURL(for: entry.id),
+                        isPlaying: clipPlayer.isPlaying(clipURL(for: entry.id)),
+                        onPlay: {
+                            guard let url = clipURL(for: entry.id) else { return }
+                            clipPlayer.play(url, rate: playbackRate)
+                        },
                         onExpand: { toggleExpanded(entry.id) },
                         onToggle: { toggle(entry.id) }
                     )
@@ -340,8 +367,13 @@ struct SavedScreen: View {
     }
 
     private func loadStored() {
-        guard previewIDs == nil else { return }
+        if previewIDs != nil || ScreenshotAudioLaunch.savedIDs != nil { return }
         stored = SavedItemStore.load(from: .standard)
+    }
+
+    private func clipURL(for id: ItemID) -> URL? {
+        guard let directory = Bundle.main.resourceURL else { return nil }
+        return GreetingsAudio.url(for: id, in: directory)
     }
 
     private func toggleExpanded(_ id: ItemID) {
@@ -365,6 +397,10 @@ private struct SavedWordRow: View {
     var saved: Bool
     var expanded: Bool
     var accent: Color
+    var showsPlayColumn: Bool
+    var clipURL: URL?
+    var isPlaying: Bool
+    var onPlay: () -> Void
     var onExpand: () -> Void
     var onToggle: () -> Void
 
@@ -378,37 +414,51 @@ private struct SavedWordRow: View {
     private var stacksRow: Bool { dynamicTypeSize >= .xxxLarge }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Group {
-                if stacksRow {
-                    VStack(alignment: .leading, spacing: 4) {
-                        english
-                        pronunciation(.leading)
-                        pashto(.leading)
-                    }
-                } else {
-                    LearnTextColumns(leadingFraction: 0.42) {
-                        english
-                        VStack(alignment: .trailing, spacing: 2) {
-                            pronunciation(.trailing)
-                            pashto(.trailing)
+        HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+            if showsPlayColumn {
+                playSlot
+            }
+            VStack(alignment: .leading, spacing: 0) {
+                Group {
+                    if stacksRow {
+                        VStack(alignment: .leading, spacing: 4) {
+                            english
+                            pronunciation(.leading)
+                            pashto(.leading)
+                        }
+                    } else {
+                        LearnTextColumns(leadingFraction: 0.42) {
+                            english
+                            VStack(alignment: .trailing, spacing: 2) {
+                                pronunciation(.trailing)
+                                pashto(.trailing)
+                            }
                         }
                     }
                 }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-            .onTapGesture(perform: onExpand)
-            .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
-            .accessibilityAction(named: Text(verbatim: "Show save"), onExpand)
-            .accessibilityIdentifier(entry.id.rawValue)
-            if expanded {
-                SavedToggleButton(saved: saved, accent: accent, action: onToggle)
-                    .id(SavedScrollAnchor.button(entry.id))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .onTapGesture(perform: onExpand)
+                .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
+                .accessibilityAction(named: Text(verbatim: "Show save"), onExpand)
+                .accessibilityIdentifier(entry.id.rawValue)
+                if expanded {
+                    SavedToggleButton(saved: saved, accent: accent, action: onToggle)
+                        .id(SavedScrollAnchor.button(entry.id))
+                }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+    }
+
+    /// The same Play control on every row. No clip draws it invisibly, so the
+    /// words stay on the line of a row that can play. That empty control does not expand the row.
+    private var playSlot: some View {
+        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, action: onPlay)
+            .opacity(clipURL == nil ? 0 : 1)
+            .allowsHitTesting(clipURL != nil)
+            .accessibilityHidden(clipURL == nil)
     }
 
     private var english: some View {
@@ -564,5 +614,48 @@ enum SavedScreenshotCourse {
     private static func bundled(_ resource: String) -> Data? {
         guard let url = Bundle.main.url(forResource: resource, withExtension: "json") else { return nil }
         return try? Data(contentsOf: url)
+    }
+}
+
+/// The navigation bar stays present so the edge swipe can pop Saved.
+/// Its height is removed from the safe area, and it does not take taps,
+/// so only ‹ Learn shows in that space.
+private struct SavedNavigationBarSpace: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Controller {
+        let controller = Controller()
+        controller.view.backgroundColor = .clear
+        controller.view.isUserInteractionEnabled = false
+        return controller
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.collapseBarSpace()
+    }
+
+    final class Controller: UIViewController {
+        private weak var adjusted: UIViewController?
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            collapseBarSpace()
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            navigationController?.navigationBar.isUserInteractionEnabled = true
+            adjusted?.additionalSafeAreaInsets.top = 0
+            adjusted = nil
+        }
+
+        func collapseBarSpace() {
+            guard let nav = navigationController, let host = nav.topViewController else { return }
+            guard let windowTop = host.view.window?.safeAreaInsets.top else { return }
+            nav.navigationBar.isUserInteractionEnabled = false
+            let extra = nav.navigationBar.frame.maxY - windowTop
+            let correction = extra > 0.5 ? -extra : 0
+            guard abs(host.additionalSafeAreaInsets.top - correction) > 0.5 else { return }
+            host.additionalSafeAreaInsets.top = correction
+            adjusted = host
+        }
     }
 }
