@@ -656,7 +656,7 @@ struct MergeTests {
             ("ʿ", "e-o-mar", "عمر", "o-MAR", "Age", "u-numbers"),
             ("ṇ", "e-ma-na", "مڼه", "ma-NA", "Apple", "u-food"),
             ("q", "e-kah-wa", "قهوه", "kah-WA", "Coffee", "u-food"),
-            ("ṭ", "e-tak-see", "ټکسي", "tak-SEE", "taxi", "u-town"),
+            ("ṭ", "e-tak-see", "ټکسي", "tak-SEE", "Taxi", "u-town"),
             ("ž", "e-zha-ba", "ژبه", "ZHA-ba", "Language", "u-conversation"),
         ]
         let sounds = try #require(bundle.units.first { $0.id.rawValue == "u-sounds" }?.lessons.first { $0.id.rawValue == "l-sounds-1" })

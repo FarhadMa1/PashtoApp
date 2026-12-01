@@ -462,7 +462,7 @@ struct MultipleChoiceTests {
         #expect(!greetingsIDs.contains("e-za"))
         #expect(!greetingsIDs.contains("e-xa"))
         let hello = try #require(greetings.first { $0.targetID.rawValue == "e-salam" && $0.kind == .meaningPashtoToEnglish })
-        #expect(hello.usage == "common greeting")
+        #expect(hello.usage == "Common greeting")
         #expect(!hello.options.map(\.itemID.rawValue).contains("e-stare-ma-she"))
         #expect(!hello.options.map(\.itemID.rawValue).contains("e-assalamu-alaykum"))
     }

@@ -47,14 +47,14 @@ struct QuizPolicyTests {
 
     @Test func sameSoundPairsUseTheExactHintsAndStayWhenPronunciationIsOff() {
         #expect(LetterContrasts.entries.map(\.hint) == [
-            "da, plain, no ring",
-            "da with a ring (tongue curled back)",
-            "ta, two dots, no ring",
-            "ta with a ring (tongue curled back)",
-            "ra, plain, no ring",
-            "ra with a ring (tongue curled back)",
-            "za, dot on the da shape",
-            "za, dot on the ra shape",
+            "Da, plain, no ring",
+            "Da with a ring (tongue curled back)",
+            "Ta, two dots, no ring",
+            "Ta with a ring (tongue curled back)",
+            "Ra, plain, no ring",
+            "Ra with a ring (tongue curled back)",
+            "Za, dot on the da shape",
+            "Za, dot on the ra shape",
         ])
 
         for showsPronunciation in [true, false] {

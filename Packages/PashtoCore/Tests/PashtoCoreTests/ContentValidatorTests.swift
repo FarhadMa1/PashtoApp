@@ -703,12 +703,12 @@ struct ContentValidatorTests {
         let plain = letterItem("e-letter-dal", pashto: "د", hint: nil)
         #expect(validate(makeBundle(items: [plain])).isEmpty)
 
-        let exact = letterItem("e-letter-dal", pashto: "د", hint: "da, plain, no ring")
+        let exact = letterItem("e-letter-dal", pashto: "د", hint: "Da, plain, no ring")
         #expect(validate(makeBundle(items: [exact])).isEmpty)
 
         let wrong = letterItem("e-letter-dal", pashto: "د", hint: "da")
         let wrongIssues = validate(makeBundle(items: [wrong]))
-        #expect(wrongIssues.contains { $0.field == "contrastHint" && $0.message == "contrastHint must be \"da, plain, no ring\"." })
+        #expect(wrongIssues.contains { $0.field == "contrastHint" && $0.message == "contrastHint must be \"Da, plain, no ring\"." })
 
         let blank = letterItem("e-letter-be", pashto: "ب", hint: "  ")
         #expect(validate(makeBundle(items: [blank])).contains { $0.field == "contrastHint" })

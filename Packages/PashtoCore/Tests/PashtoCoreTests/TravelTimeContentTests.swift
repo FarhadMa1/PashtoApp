@@ -45,7 +45,7 @@ struct TravelTimeContentTests {
         let taxi = try #require(bundle.items.first { $0.id.rawValue == "e-tak-see" })
         #expect(taxi.pashto == "ټکسي")
         #expect(taxi.pronunciation == "tak-SEE")
-        #expect(taxi.en == "taxi")
+        #expect(taxi.en == "Taxi")
         let market = try #require(bundle.items.first { $0.id.rawValue == "e-baa-zaar-cher-ta-day" })
         #expect(market.pashto == "بازار چېرته دی؟")
         #expect(market.pronunciation == "baa-ZAAR CHER-ta day?")
@@ -153,7 +153,7 @@ struct TravelTimeContentTests {
             #expect(FileManager.default.fileExists(atPath: asset.path))
         }
         #expect(FamilyPictures.picture(for: itemID("e-tak-see"), english: "taxi", lessonKind: .learn) == nil)
-        #expect(FamilyPictures.picture(for: itemID("e-tak-see"), english: "taxi", lessonKind: .learn, unitID: unitID("u-town"))?.accessibilityLabel == "taxi")
+        #expect(FamilyPictures.picture(for: itemID("e-tak-see"), english: "Taxi", lessonKind: .learn, unitID: unitID("u-town"))?.accessibilityLabel == "Taxi")
 
         let phrases = try #require(StudyCourse.deck(for: lessonID("l-family-phrases-this"), in: bundle))
         #expect(phrases.cards.allSatisfy {
@@ -348,22 +348,22 @@ private struct ApprovedRow {
 }
 
 private let approvedRows: [ApprovedRow] = [
-    ApprovedRow(id: "e-ha-waa-yee-da-gar", pashto: "هوایي ډګر", pronunciation: "ha-waa-YEE da-GAR", english: "airport", translit: "hawāyí ḍagár", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-ho-tal", pashto: "هوټل", pronunciation: "ho-TAL", english: "hotel", translit: "hoṭál", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-ti-kat", pashto: "ټکټ", pronunciation: "ti-KAT", english: "ticket", translit: "ṭikáṭ", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-ha-waa-yee-da-gar", pashto: "هوایي ډګر", pronunciation: "ha-waa-YEE da-GAR", english: "Airport", translit: "hawāyí ḍagár", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-ho-tal", pashto: "هوټل", pronunciation: "ho-TAL", english: "Hotel", translit: "hoṭál", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-ti-kat", pashto: "ټکټ", pronunciation: "ti-KAT", english: "Ticket", translit: "ṭikáṭ", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-tash-naab", pashto: "تشناب", pronunciation: "tash-NAAB", english: "Toilet, bathroom", translit: "tašnā́b", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-pay-se", pashto: "پیسې", pronunciation: "pay-SE", english: "Money", translit: "paysé", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-graan", pashto: "ګران", pronunciation: "graan", english: "Expensive", translit: "grān", kind: .word, unit: "u-travel"),
     ApprovedRow(id: "e-ar-zaan", pashto: "ارزان", pronunciation: "ar-ZAAN", english: "Cheap", translit: "arzā́n", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-mras-ta", pashto: "مرسته", pronunciation: "MRAS-ta", english: "help", translit: "mrásta", kind: .word, unit: "u-travel"),
-    ApprovedRow(id: "e-ho-tal-cher-ta-day", pashto: "هوټل چېرته دی؟", pronunciation: "ho-TAL CHER-ta day?", english: "where is the hotel?", translit: "hoṭál čérta day?", kind: .phrase, unit: "u-travel"),
-    ApprovedRow(id: "e-tash-naab-cher-ta-day", pashto: "تشناب چېرته دی؟", pronunciation: "tash-NAAB CHER-ta day?", english: "where is the toilet?", translit: "tašnā́b čérta day?", kind: .phrase, unit: "u-travel"),
+    ApprovedRow(id: "e-mras-ta", pashto: "مرسته", pronunciation: "MRAS-ta", english: "Help", translit: "mrásta", kind: .word, unit: "u-travel"),
+    ApprovedRow(id: "e-ho-tal-cher-ta-day", pashto: "هوټل چېرته دی؟", pronunciation: "ho-TAL CHER-ta day?", english: "Where is the hotel?", translit: "hoṭál čérta day?", kind: .phrase, unit: "u-travel"),
+    ApprovedRow(id: "e-tash-naab-cher-ta-day", pashto: "تشناب چېرته دی؟", pronunciation: "tash-NAAB CHER-ta day?", english: "Where is the toilet?", translit: "tašnā́b čérta day?", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-za-ha-waa-yee-da-gar-ta-dzam", pashto: "زه هوایي ډګر ته ځم", pronunciation: "za ha-waa-YEE da-GAR ta dzam", english: "I am going to the airport", translit: "zə hawāyí ḍagár tə dzəm", kind: .phrase, unit: "u-travel"),
-    ApprovedRow(id: "e-dal-ta-wu-dre-ga", pashto: "دلته ودرېږه", pronunciation: "DAL-ta wu-DRE-ga", english: "stop here", translit: "dálta wdréǧa", kind: .phrase, unit: "u-travel"),
+    ApprovedRow(id: "e-dal-ta-wu-dre-ga", pashto: "دلته ودرېږه", pronunciation: "DAL-ta wu-DRE-ga", english: "Stop here", translit: "dálta wdréǧa", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-za-ti-kat-ghwaa-ram", pashto: "زه ټکټ غواړم", pronunciation: "za ti-KAT ghwaa-RAM", english: "I would like a ticket", translit: "zə ṭikáṭ ɣwāṛə́m", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-daa-pa-tso-day", pashto: "دا په څو دی؟", pronunciation: "daa pa tso day?", english: "How much is this?", translit: "dā pə tso day?", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-der-graan-day", pashto: "ډېر ګران دی", pronunciation: "der graan day", english: "It's too expensive", translit: "ḍer grān day", kind: .phrase, unit: "u-travel"),
-    ApprovedRow(id: "e-mras-ta-wu-kray", pashto: "مرسته وکړئ!", pronunciation: "MRAS-ta wu-KRAY!", english: "help, please!", translit: "mrásta wkṛəy!", kind: .phrase, unit: "u-travel"),
+    ApprovedRow(id: "e-mras-ta-wu-kray", pashto: "مرسته وکړئ!", pronunciation: "MRAS-ta wu-KRAY!", english: "Help, please!", translit: "mrásta wkṛəy!", kind: .phrase, unit: "u-travel"),
     ApprovedRow(id: "e-wradz", pashto: "ورځ", pronunciation: "wradz", english: "Day", translit: "wradz", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-sa-haar", pashto: "سهار", pronunciation: "sa-HAAR", english: "Morning", translit: "sahā́r", kind: .word, unit: "u-time"),
     ApprovedRow(id: "e-maa-khaam", pashto: "ماښام", pronunciation: "maa-KHAAM", english: "Evening", translit: "māx̌ā́m", kind: .word, unit: "u-time"),

@@ -1629,7 +1629,7 @@ final class ScreenshotTests: XCTestCase {
             if app.staticTexts["Hello"].firstMatch.exists == false {
                 audioWarn("Saved list has no word with audio")
             }
-            if app.staticTexts["taxi"].firstMatch.exists == false {
+            if app.staticTexts["Taxi"].firstMatch.exists == false {
                 audioWarn("Saved list has no word without audio")
             }
             let savedPlay = app.buttons["Play"].firstMatch

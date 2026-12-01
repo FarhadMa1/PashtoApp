@@ -27,14 +27,14 @@ public struct LetterContrastEntry: Hashable, Sendable {
 /// translates.
 public enum LetterContrasts {
     public static let entries: [LetterContrastEntry] = [
-        entry("د", "da, plain, no ring", "quiz.letterHint.da.plain", nil, "ډ"),
-        entry("ډ", "da with a ring (tongue curled back)", "quiz.letterHint.da.ring", .ring, "د"),
-        entry("ت", "ta, two dots, no ring", "quiz.letterHint.ta.plain", nil, "ټ"),
-        entry("ټ", "ta with a ring (tongue curled back)", "quiz.letterHint.ta.ring", .ring, "ت"),
-        entry("ر", "ra, plain, no ring", "quiz.letterHint.ra.plain", nil, "ړ"),
-        entry("ړ", "ra with a ring (tongue curled back)", "quiz.letterHint.ra.ring", .ring, "ر"),
-        entry("ذ", "za, dot on the da shape", "quiz.letterHint.za.dalDot", .dot, "ز"),
-        entry("ز", "za, dot on the ra shape", "quiz.letterHint.za.raDot", .dot, "ذ"),
+        entry("د", "Da, plain, no ring", "quiz.letterHint.da.plain", nil, "ډ"),
+        entry("ډ", "Da with a ring (tongue curled back)", "quiz.letterHint.da.ring", .ring, "د"),
+        entry("ت", "Ta, two dots, no ring", "quiz.letterHint.ta.plain", nil, "ټ"),
+        entry("ټ", "Ta with a ring (tongue curled back)", "quiz.letterHint.ta.ring", .ring, "ت"),
+        entry("ر", "Ra, plain, no ring", "quiz.letterHint.ra.plain", nil, "ړ"),
+        entry("ړ", "Ra with a ring (tongue curled back)", "quiz.letterHint.ra.ring", .ring, "ر"),
+        entry("ذ", "Za, dot on the da shape", "quiz.letterHint.za.dalDot", .dot, "ز"),
+        entry("ز", "Za, dot on the ra shape", "quiz.letterHint.za.raDot", .dot, "ذ"),
     ]
 
     public static func entry(matching glyph: String) -> LetterContrastEntry? {

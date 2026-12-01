@@ -188,7 +188,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "da, plain, no ring"
+            "value" : "Da, plain, no ring"
           }
         }
       }
@@ -200,7 +200,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "da with a ring (tongue curled back)"
+            "value" : "Da with a ring (tongue curled back)"
           }
         }
       }
@@ -212,7 +212,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ra, plain, no ring"
+            "value" : "Ra, plain, no ring"
           }
         }
       }
@@ -224,7 +224,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ra with a ring (tongue curled back)"
+            "value" : "Ra with a ring (tongue curled back)"
           }
         }
       }
@@ -236,7 +236,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ta, two dots, no ring"
+            "value" : "Ta, two dots, no ring"
           }
         }
       }
@@ -248,7 +248,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ta with a ring (tongue curled back)"
+            "value" : "Ta with a ring (tongue curled back)"
           }
         }
       }
@@ -260,7 +260,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "za, dot on the da shape"
+            "value" : "Za, dot on the da shape"
           }
         }
       }
@@ -272,7 +272,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "za, dot on the ra shape"
+            "value" : "Za, dot on the ra shape"
           }
         }
       }
