@@ -12,6 +12,7 @@
 		01F6ACDAC2634EE67B5C81A2 /* e-jor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 459F5A98D5842C1D0EFE4D84 /* e-jor.m4a */; };
 		02139B55CEF77EFD7B2DE223 /* e-sa-baa-ba-sa-ra-wu-wee-no.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97EDF1E254836624CFEF9C37 /* e-sa-baa-ba-sa-ra-wu-wee-no.m4a */; };
 		029BCC6125284471F4AED1F9 /* e-za-kah-wa-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 09ED5C282F0018AE27BFB184 /* e-za-kah-wa-ghwaa-ram.m4a */; };
+		02C1B1C1B5D9679B9F900C32 /* e-za-ti-kat-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B45612BC561ADE6D3F99054B /* e-za-ti-kat-ghwaa-ram.m4a */; };
 		032B023AC75941649E7C337F /* e-pi-yaa-da-tlal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 59A0CD795F157FCCB166D0A2 /* e-pi-yaa-da-tlal.m4a */; };
 		036DCA6B12F34DDC53EFF1C4 /* e-khpa-la-ko-ta-paa-ka-ka-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E320C8C08CF1C163D694133D /* e-khpa-la-ko-ta-paa-ka-ka-ra.m4a */; };
 		038DFBF77C0CD39A6848ED40 /* e-ta-cher-ta-dzey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 561D879274CBB5D0B1EDD7BE /* e-ta-cher-ta-dzey.m4a */; };
@@ -25,10 +26,13 @@
 		06F9AEE83E3FF0EF25DE6006 /* e-mor-de-tsanga-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EEEBA20E3F013F0CAF8A0F6C /* e-mor-de-tsanga-da.m4a */; };
 		07D0C67BFB4E3C0EFDDDE405 /* e-zmung-kor-ta-kha-raagh-laast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 37D8E29F4526D599CDD7C520 /* e-zmung-kor-ta-kha-raagh-laast.m4a */; };
 		0910F3C2423A6B887FE579D1 /* e-nan-dey-chi-shay-paa-kha-kral.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AD8ED3B211D442473F11BA68 /* e-nan-dey-chi-shay-paa-kha-kral.m4a */; };
+		091540D47FD51BDA89301479 /* e-ho-tal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF8E7896C2DDB1D41B20E2BF /* e-ho-tal.m4a */; };
 		09242F6DAB07342BFFEE99B6 /* e-ka-chaa-loo.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2831B296C077582BC24587E6 /* e-ka-chaa-loo.m4a */; };
 		0933C082236762686F4CDB98 /* e-za-daa-a-khis-tal-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AA1B2143B4ECA5352FA6C66B /* e-za-daa-a-khis-tal-ghwaa-ram.m4a */; };
+		094CA95187AC80779DD7B45E /* e-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 686B224475FC0245E97B73BA /* e-da.m4a */; };
 		096B70D54E3354D984E154E3 /* e-xa-raghlast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EE29101395AC9D1702069D48 /* e-xa-raghlast.m4a */; };
 		0A7578B657F2AB300AA99C9C /* e-za-chaay-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1143C56CD6F874ED9560F5CF /* e-za-chaay-ghwaa-ram.m4a */; };
+		0AADCA4313C43DCD6B5D04F5 /* e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D8E7A0E1522FE038C06A2200 /* e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a */; };
 		0B701C485F0CCB511953B7B3 /* e-la-kaar-wrus-ta-ba-dar-ta-zang-wu-wa-ham.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2339605A0D4EA9022DE4AD41 /* e-la-kaar-wrus-ta-ba-dar-ta-zang-wu-wa-ham.m4a */; };
 		0BA7E5FCB0CDADC718983062 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C68F5BB7EA4FECFADB4FAE86 /* Localizable.xcstrings */; };
 		0BE0B51A28272870D9B1306C /* e-mor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DC4147B9DD2A8B500B1F4AC9 /* e-mor.m4a */; };
@@ -42,6 +46,7 @@
 		0E1A8283A87ECA8268FBA0E2 /* e-ha-gha-zmaa-dost-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 117D46D6E4E026E275DCD772 /* e-ha-gha-zmaa-dost-day.m4a */; };
 		0E4C458464A3F0FA58E671D2 /* e-daa-zmaa-kha-dza-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1D3C2DA5AEA4C47C8CD8906F /* e-daa-zmaa-kha-dza-da.m4a */; };
 		0E59E761BD15889FB25F9FB3 /* e-koraney.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 497716C4658157EB812526FF /* e-koraney.m4a */; };
+		0F048E18C688D6C32035DFF9 /* e-dal-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 898874F8DFDAF97762BDB5E5 /* e-dal-ta.m4a */; };
 		0F0E446967917550FAA7368A /* e-zhar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 96C9615DF2F907FF81EB4D02 /* e-zhar.m4a */; };
 		0F22B2ED72C6E4E5CC237614 /* e-joos.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 59D2D7B08ADC40302B200CE0 /* e-joos.m4a */; };
 		102C4C95B75514AFA77EE9C8 /* StudyCardScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB7ED6423871DB620D934F9 /* StudyCardScreen.swift */; };
@@ -61,13 +66,16 @@
 		1575EEC3CBC32A9629B0C6F4 /* e-za-ghwaa-ram-wee-da-sham.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BE34316397D392AE55964CE3 /* e-za-ghwaa-ram-wee-da-sham.m4a */; };
 		15C68473E14DDCF291C50F90 /* e-wale-q.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D94CCA8CD6DADDEF61003C2D /* e-wale-q.m4a */; };
 		15F048FDBAC68494AFA3859C /* e-za-wee-da-ke-gam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 315FA061E67EBE35F6D233B9 /* e-za-wee-da-ke-gam.m4a */; };
+		16549245D77AA0C82E958778 /* e-ye.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D12AD27D27865CB1A6DF0F47 /* e-ye.m4a */; };
 		1725025E881BCF43ECB020A2 /* e-manana.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 65419D23C784426B9B23C73E /* e-manana.m4a */; };
+		177210BE0140E0802397F8F3 /* e-za-sa-baa-baa-zaar-ta-dzam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 443C2D31C541988B88618EF8 /* e-za-sa-baa-baa-zaar-ta-dzam.m4a */; };
 		17CEF604C74638764E39F14C /* e-wror.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3327064CF60B34376A3735E3 /* e-wror.m4a */; };
 		17E0410AB140EE00B97E0397 /* e-wugay-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 833554D258C7F2C0AE0C73DC /* e-wugay-yam.m4a */; };
 		1806334E518FA242C3F30461 /* e-ta-ka-la-raa-dzey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8D196967889C8650A01DD252 /* e-ta-ka-la-raa-dzey.m4a */; };
 		19148B6B8308EF59909E19CF /* e-dzwaab.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F908869B2DD9BC6D3F959D85 /* e-dzwaab.m4a */; };
 		1A3A0E4C3EAE09E9029FE171 /* e-tsom-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1662CB41D441D1BC78796DAF /* e-tsom-ra.m4a */; };
 		1AACFDF2A6CDEC91976A51CF /* e-o-wa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 748D95FEC7F044F881A4BF8E /* e-o-wa.m4a */; };
+		1AD20C6243696FA59753A812 /* e-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5E6EF0DD516173FE4A3CDD2F /* e-ghwaa-ram.m4a */; };
 		1B665B28D71B27CA5824D913 /* e-nan-chi-shay-ka-wey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 201F57EE03B70E467685977D /* e-nan-chi-shay-ka-wey.m4a */; };
 		1B85723CDA5A6E0699CC804F /* content.json in Resources */ = {isa = PBXBuildFile; fileRef = 2E7E47B640D712A33D52EC82 /* content.json */; };
 		1BBC75F77A8A8F14BEB276A2 /* e-farsh.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1FA52AFDCAC40599C5554958 /* e-farsh.m4a */; };
@@ -82,7 +90,9 @@
 		20B21F6D6311852FB41A89BB /* e-za-ham-daa-os-raa-paa-tse-dam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 21ABFC25DAC36327CD810BEF /* e-za-ham-daa-os-raa-paa-tse-dam.m4a */; };
 		20CD06E42EDBE10441222E33 /* e-myaasht.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9185B5BBC087496E52E57EDE /* e-myaasht.m4a */; };
 		20E8B5B23086C90D848A135A /* e-pa-maxa-de-xa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2E3B32F55091A5C9F56EF56F /* e-pa-maxa-de-xa.m4a */; };
+		20F51A5783841F184A65370E /* e-baa-zaar-dal-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9F639268AB271FAA72EF092A /* e-baa-zaar-dal-ta-day.m4a */; };
 		21A05073FF4D4CB0BA403D07 /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87592241A3F002CDC42374F0 /* Motion.swift */; };
+		224850C3D121EF4A2084A0E9 /* e-wro-wro-kha-ba-rey-wa-kray.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CD3CEB308B7F028AA01AEC14 /* e-wro-wro-kha-ba-rey-wa-kray.m4a */; };
 		22600659B58E9D096E0AFE7B /* e-dwo-las.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A178D4D0A1717C38166EFB52 /* e-dwo-las.m4a */; };
 		24409B8E61028932300A33A9 /* e-chi-shay-wu-shwal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8670B6F9BE6E26B587AC5C90 /* e-chi-shay-wu-shwal.m4a */; };
 		2474908316EE9A4478E72E43 /* e-ke-la.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5DC7004AEB8271E9B3FC9ABD /* e-ke-la.m4a */; };
@@ -102,6 +112,7 @@
 		2A661F88CD547E49626DCCC2 /* e-baa-zaar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FF4AE2B01593DE2BE013E4D6 /* e-baa-zaar.m4a */; };
 		2ADD3D1FBD8C43F251B50968 /* release-units.json in Resources */ = {isa = PBXBuildFile; fileRef = 652503DE42EB750727E88CEF /* release-units.json */; };
 		2B16B8C478BD39E2725ABC1D /* e-daaktar-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 599F8871DB6CDD34C3D3D0CC /* e-daaktar-yam.m4a */; };
+		2B662394EE7DA4B037FF91E0 /* e-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8B2CA76B1D70A2484B659B9A /* e-day.m4a */; };
 		2C44472725DE6D049599AC64 /* e-za-afghana-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9238B73FFC7DA98A0826ED50 /* e-za-afghana-yam.m4a */; };
 		2C503E55D4BBBEB0CCB2BCE2 /* e-dars-wa-yal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BEDC9A7A782A0889DAF4509A /* e-dars-wa-yal.m4a */; };
 		2C979065013883C1E2878CA3 /* e-pin-dza.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 306E4F70E7CBD3848F5DA3FB /* e-pin-dza.m4a */; };
@@ -124,6 +135,7 @@
 		34530E6D82D36161371A9BEB /* PronunciationText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E981A13C47486F0067ACF42 /* PronunciationText.swift */; };
 		352B018574CF4691470B0FDB /* e-ka-la-ka-la.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 64643403B917D9866E5DDA30 /* e-ka-la-ka-la.m4a */; };
 		3530111B87046DF5440D3C30 /* GlyphCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D495562C86BCA8E4FAAAE18 /* GlyphCard.swift */; };
+		35653CE5C69960A078A1FA0C /* e-ho-tal-cher-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 64402FC202247160C2905C2F /* e-ho-tal-cher-ta-day.m4a */; };
 		359FF12DD318D16F377BA064 /* e-mas-te.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 03C17BA387A6B3221C7B9226 /* e-mas-te.m4a */; };
 		36132FC38CDF179643686D08 /* e-daa-sta-wror-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0054FCC539A2A7A0242675A7 /* e-daa-sta-wror-day.m4a */; };
 		3689276D9B56BD1C74964DA1 /* e-za-ham-daa-se-fikr-ka-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8675DB42E343A546F7D1A112 /* e-za-ham-daa-se-fikr-ka-wam.m4a */; };
@@ -145,11 +157,14 @@
 		3D81033AFDD7E2F961861EBE /* e-khaam-khaa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 387B347010348B8C1E6F66EC /* e-khaam-khaa.m4a */; };
 		3DF5EE990C19F584129B57C8 /* e-za-os-dzam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0F3EA5DD990C28F778EA1E9E /* e-za-os-dzam.m4a */; };
 		3EA8BBCE16654523A40CFA9F /* e-der-graan-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 43E103C35A811333873E51C4 /* e-der-graan-day.m4a */; };
+		3EC02E188A7306B283CBF258 /* e-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EDF6A9C866AC0B101CE28621 /* e-yam.m4a */; };
 		3EC441EA34DC877C30DDA0DE /* e-za-kha-yam-ma-na-na.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A1D5D7BDD3781EC90733DAC5 /* e-za-kha-yam-ma-na-na.m4a */; };
 		3F1E148C6CFC5DBD2AD99779 /* e-ko-ra-nay-me-de-ra-yaa-de-gee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 24C90BBA5F51FF98CEFF5716 /* e-ko-ra-nay-me-de-ra-yaa-de-gee.m4a */; };
+		3FDCF09104D024ECBE737BF1 /* e-khee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 54570F52083622FC29E27E7D /* e-khee.m4a */; };
 		3FE5410AF2E1C99AF90DF36B /* e-khwa-ral.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A0D0558661FC4EA0D526473B /* e-khwa-ral.m4a */; };
 		3FF449B7C0146F084D4C88C3 /* e-ta-chi-shay-ka-wey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9D30CAA00FDED38C9E451567 /* e-ta-chi-shay-ka-wey.m4a */; };
 		406E363D97A349E437760273 /* e-daa-staa-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BB8D7AD915FE92541F86A668 /* e-daa-staa-day.m4a */; };
+		408CC29415C7FB8C3496B0A6 /* e-tak-see.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 108169A7DB6E08C7FCE63F0C /* e-tak-see.m4a */; };
 		412E510362285606BFA90E23 /* e-ghwag-ni-wal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A5001C9F10AD57458FDEC81B /* e-ghwag-ni-wal.m4a */; };
 		42077785B97D964A277F3D9E /* e-sal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A143520545BADC0E65E42BFA /* e-sal.m4a */; };
 		425F08DBC73D710D24E802E2 /* e-da-chaa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 91E90DA4BE4EEF5146D4097B /* e-da-chaa.m4a */; };
@@ -169,6 +184,7 @@
 		49ABDCD5B29753F19646EE92 /* e-pa-roon.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 67B5793193FD1AA771DB449E /* e-pa-roon.m4a */; };
 		4AC2288D1C53FD9D42923E4F /* e-za-dom-ra-pay-se-na-la-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 97515E03C666A990F3B4CCBA /* e-za-dom-ra-pay-se-na-la-ram.m4a */; };
 		4AF8EB27CFA50DD9E8EFB47C /* e-ho-zma-wror-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7B12DCEA0BEED449979D39A0 /* e-ho-zma-wror-day.m4a */; };
+		4B2EEE52A7577193977C1FB2 /* e-taso-xa-yast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C16AA3428E0BD14D5843D04 /* e-taso-xa-yast.m4a */; };
 		4B6F7D40C9F5BF04F30A3A10 /* e-paa-te-pay-se.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 26B7AD04CF8BB41359240570 /* e-paa-te-pay-se.m4a */; };
 		4B8AAD2680C4D81606246DEE /* e-chat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C6749248FFF98A19D86E9BA8 /* e-chat.m4a */; };
 		4B8B32E345008B3C35B3A71B /* e-byaa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4877EA8A03AE0AEDA6873B29 /* e-byaa.m4a */; };
@@ -178,6 +194,7 @@
 		4C6141D5F16DCB67C4637772 /* e-chaay-shta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A6485877AD95907D4C685957 /* e-chaay-shta.m4a */; };
 		4C6B0236B1A94B49C4084977 /* e-na-zma-zoy-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9E21D368915A1B533508F0BA /* e-na-zma-zoy-day.m4a */; };
 		4C77F2BDE7561CA433FFAA16 /* e-maalga.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2762E13153B71083D927EF77 /* e-maalga.m4a */; };
+		4D376DB5D1D1EAC1FCC18765 /* e-daa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4168C4EDE8503ED516894F63 /* e-daa.m4a */; };
 		4D610460A097DEF1AB4E90D6 /* e-sta-num-tsa-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 03ED44F075D0DADBB4C16BBA /* e-sta-num-tsa-day.m4a */; };
 		4DCA0A60D043CC88176D30E1 /* e-ho-al-bat-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BA4506495E8BF26DD18BB521 /* e-ho-al-bat-ta.m4a */; };
 		4EEDC5119245F22C10C44F66 /* e-zmaa-khor-la-maa-ka-sha-ra-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9C9ED7F3A2BCB77EA1B96C09 /* e-zmaa-khor-la-maa-ka-sha-ra-da.m4a */; };
@@ -198,6 +215,7 @@
 		531AA25D2B730A33BE35D5C8 /* e-khadza.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BAF07089658F1AAFF4A68BF2 /* e-khadza.m4a */; };
 		5406BFBCF448BC8B70013DBB /* e-atyaa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5D8D670971204A27B0CE155E /* e-atyaa.m4a */; };
 		553568DE12A69B71500FA8A7 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E9032BBBE0603F628A79CF3 /* AppModel.swift */; };
+		556351CEB325CA3272F86F9D /* e-na-shta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F483314B3CE717D7CFC131CB /* e-na-shta.m4a */; };
 		55FE967A2DD783F639914F9C /* e-maashoom.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C77A118FEBCC65361E5EF786 /* e-maashoom.m4a */; };
 		568BE4CC9AD0579C174ACC8F /* e-za-shal-ka-lan-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F04B00B7D15489961895F372 /* e-za-shal-ka-lan-yam.m4a */; };
 		56AB58C8F7291FFB613FB857 /* e-koom-yaw-ghwaa-rey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 74BFBBECC43189FF036BA0CD /* e-koom-yaw-ghwaa-rey.m4a */; };
@@ -224,8 +242,11 @@
 		5E67FD7A142A7B744889C163 /* e-zhar-ba-dar-sham.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 2221CC54DBA8CA81D1759A79 /* e-zhar-ba-dar-sham.m4a */; };
 		5F049A6C58000FE45C944C36 /* e-awyaa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 784BF9FB43C44675292027B4 /* e-awyaa.m4a */; };
 		60B2D1D324D7BB068400E1FD /* e-za-gaiz-ma-ray-jo-ra-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3AC78B4A7D3AEAE183604203 /* e-za-gaiz-ma-ray-jo-ra-wam.m4a */; };
+		60DD8E739E74B5A01C1DA0D6 /* e-chap.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 195BA0FF7BCD9DF890995EA5 /* e-chap.m4a */; };
 		61B8E26EE8B035495F2DBE97 /* e-koom.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C31D6BB5706A0AE027A5BF24 /* e-koom.m4a */; };
 		61E5635A0C5E6CBF7EB36E59 /* e-na-ha.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 92CA80F9D80AC4767189B8A2 /* e-na-ha.m4a */; };
+		62056536F714469C1B974077 /* e-dal-ta-wu-dre-ga.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 92C6978F74027385183DDEB0 /* e-dal-ta-wu-dre-ga.m4a */; };
+		6266B4CFEDA1E70D10858FC4 /* e-daa-khaar-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 12774B25BA281017DA3D47FF /* e-daa-khaar-day.m4a */; };
 		62C80FF956ED6210587A2D22 /* e-ha-gha-zmaa-khor-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CABD5A925FC6EA6B84AB1589 /* e-ha-gha-zmaa-khor-da.m4a */; };
 		635FFB4F03D0D14424251993 /* e-tsa-lor-ka-saan-dee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 14954FEBA595DFD09FA11847 /* e-tsa-lor-ka-saan-dee.m4a */; };
 		6362B41192977689020BDABF /* e-onay.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A692B9E55363EB3EEF2F8CAF /* e-onay.m4a */; };
@@ -271,6 +292,7 @@
 		730C8936B90888A7EABE6CF3 /* e-rikh-tyaa-2.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 00EA6D044093FBF761BDC1B5 /* e-rikh-tyaa-2.m4a */; };
 		73197A0D0A51FBED2F080E17 /* e-hisaab.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BC024231074352165F6AAC92 /* e-hisaab.m4a */; };
 		734141A972F3C24B0ACAE065 /* e-panj-shan-ba.m4a in Resources */ = {isa = PBXBuildFile; fileRef = DF01B16C93CAF32FFD6B3208 /* e-panj-shan-ba.m4a */; };
+		73466C81BFB1C09F73120600 /* e-yast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 932E8AB813C18CA4B6F5B954 /* e-yast.m4a */; };
 		73C2EA11F434236973679103 /* e-tsanga-q.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 841E87F7ED019B26C47D1E40 /* e-tsanga-q.m4a */; };
 		73C6595FCE367389E7BA3B09 /* e-kha-yam-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 27FFD5904AB62A60E4DB5EDF /* e-kha-yam-ta.m4a */; };
 		756DB0CEEFF47290341F1540 /* e-gham-ma-ka-wa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B9E8EC4806F787C06DEC18B3 /* e-gham-ma-ka-wa.m4a */; };
@@ -285,6 +307,7 @@
 		780224D18D6CE108227EA3F1 /* e-wraa-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D52A51CB989796EB7BB92954 /* e-wraa-ra.m4a */; };
 		783B03E9A4F55DDA169FFDD5 /* e-do-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 905CAF0DB1E7A4477F6E1776 /* e-do-day.m4a */; };
 		794B8CEC88B6DB5E80A55ED8 /* e-dost.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 346A18A5912613D021E5ED62 /* e-dost.m4a */; };
+		79A7D2F30E9531F849668B69 /* e-rogh-toon.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1E81F2FC583FD9C866DF0FEE /* e-rogh-toon.m4a */; };
 		7A12D3FF330EDA6272DB88CD /* e-do-day-de-ra-khwand-wa-ra-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A57C2C68E99DD884BC485DCC /* e-do-day-de-ra-khwand-wa-ra-da.m4a */; };
 		7A51D702B1F573BE5D948F6C /* e-zmaa-wror-la-maa-ma-shar-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 77F9E036F91C03490E8A4D60 /* e-zmaa-wror-la-maa-ma-shar-day.m4a */; };
 		7AAD0A1AAF70EF35957988A2 /* e-sifr.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 17898B9C147E18DBD842C8D5 /* e-sifr.m4a */; };
@@ -294,6 +317,7 @@
 		7C3CF5EEC47EF612EE538B95 /* UpdateNeededScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03606A3D0DC163D1BA0057F3 /* UpdateNeededScreen.swift */; };
 		7C55A1006FBA38705EFB7532 /* e-pi-yaaz.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A4DBFC38C4A9301DC36C3157 /* e-pi-yaaz.m4a */; };
 		7D36F003A8E2F1D10F1E4438 /* e-maa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 231C9416404B9C5A2EB35CE0 /* e-maa.m4a */; };
+		7D68FC5A9C214359D281A8E5 /* e-tash-naab-cher-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 834715773C55BFCFC97C51BB /* e-tash-naab-cher-ta-day.m4a */; };
 		7D770CFDCCDB1FDF810C37D2 /* e-da-dzaan-khyaal-saa-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 982CA1D1DE355EE343EF1592 /* e-da-dzaan-khyaal-saa-ta.m4a */; };
 		7E0E91B0048BADB2C7301259 /* e-shal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 73AED40EBFD9A3D48A971554 /* e-shal.m4a */; };
 		7E13578B0CBBD8E1C0492204 /* e-kha-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 80712368E217942FE861BBF8 /* e-kha-da.m4a */; };
@@ -302,6 +326,7 @@
 		7E6A68F66FDF397FD89A56E2 /* e-dwa-baje.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3A3F7E38BBED9066D2752034 /* e-dwa-baje.m4a */; };
 		7EE288A30DA6909DABE625AD /* e-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D7F39AAD2A2111F06362CFC9 /* e-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a */; };
 		7F4B58F24BA06B656DC49C59 /* e-gha-lat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D113D2F41868F9CCA341BF08 /* e-gha-lat.m4a */; };
+		8060EC892868511AAC797634 /* e-ang-lee-see.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F12FFA25129FF5A0D4FC7D92 /* e-ang-lee-see.m4a */; };
 		806A67272C53DEBC1B17736F /* e-gaiz-ma-ray.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8C681BF31692CB9CE70B2FF7 /* e-gaiz-ma-ray.m4a */; };
 		8072EA970764D13C40D468C0 /* e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 927D31DBAA51FDB989F06286 /* e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a */; };
 		8124164A9A642AE0829D0693 /* e-da-na-na-raa-sha.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CCB6BA50B59CE38397786C92 /* e-da-na-na-raa-sha.m4a */; };
@@ -309,6 +334,7 @@
 		8218877B7B023A36F99E537C /* e-mi-li-yat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F1EF52D63788CA1952FCECDE /* e-mi-li-yat.m4a */; };
 		8285088E13E4AB8A1B94283C /* e-za-pa-taa-po-he-gam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B48038559C480A537B794419 /* e-za-pa-taa-po-he-gam.m4a */; };
 		8285CD0B5FC36D6440E640C6 /* e-paa-tse-dal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BC2116F33629B9BC0EA8CF49 /* e-paa-tse-dal.m4a */; };
+		8298BE9571A4567FEBB32CE4 /* e-mras-ta-wu-kray.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4597ACB3BE24608AA6776330 /* e-mras-ta-wu-kray.m4a */; };
 		837855E0F94A1053A4EB87AD /* e-staa-pakh-lay-me-der-khwakh-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 53A4BB08CED79A9DD98EC397 /* e-staa-pakh-lay-me-der-khwakh-day.m4a */; };
 		83A3680201E505D1061EAE60 /* e-mor-aw-plaar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F8BE2299E47D1E31F3B55703 /* e-mor-aw-plaar.m4a */; };
 		847CAAA3C462F89877CD489B /* e-daa-zma-xor-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B1B70B380A786E000971F503 /* e-daa-zma-xor-da.m4a */; };
@@ -317,6 +343,7 @@
 		8506086CA2E29D02855D1A2A /* e-khu-wal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B0966E673D64AD2C68349CC1 /* e-khu-wal.m4a */; };
 		851A5CB01E92CC85E2E4A669 /* e-dwa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BA0100CF0B64E0677DCEC8AC /* e-dwa.m4a */; };
 		856575ACF3DB94F986F16392 /* e-ho-chaay-shta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 864FCD5CBB17C969535A4F68 /* e-ho-chaay-shta.m4a */; };
+		85B2921620DD4DEAE8CFF326 /* e-za-kor-ta-dzam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E4D4C0036417FEC1A4A6A01D /* e-za-kor-ta-dzam.m4a */; };
 		86846233B96AF0649D063F93 /* e-da-khob-ko-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FEB8067CB6AA90AACBE4577D /* e-da-khob-ko-ta.m4a */; };
 		86F63BF42150DF548AA9EDD2 /* e-o-mar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B74695AF3A8134A63B84352E /* e-o-mar.m4a */; };
 		871302A0099DE083C1C693F7 /* e-de-ta-wu-go-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ED21C161EE6A5D23ADEEB027 /* e-de-ta-wu-go-ra.m4a */; };
@@ -336,10 +363,12 @@
 		8DB7A5FFB81BB98A894B5308 /* e-os.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C8E2E4260A96D6C635BD889A /* e-os.m4a */; };
 		8DD535D3D4E0A580D02633EE /* e-pindzos.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 230085AC69DBABD95792673A /* e-pindzos.m4a */; };
 		8E78ED144AB73CD9F3E1A437 /* PashtoPersistence in Frameworks */ = {isa = PBXBuildFile; productRef = BD251F923BB6C48D5AF2E09E /* PashtoPersistence */; };
+		8ECA2431DB09DCC750F48676 /* e-rogh-toon-hal-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FE953EB0C73FCD485AEB6821 /* e-rogh-toon-hal-ta-day.m4a */; };
 		8EEFBADA148950FC1429430D /* e-maaspakheen.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A8ABB40E7B1A29A1F8506F22 /* e-maaspakheen.m4a */; };
 		8FC3432E1F66416B25B2FE20 /* e-cha-haar-shan-ba.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 22617F80D0BD3693E072F746 /* e-cha-haar-shan-ba.m4a */; };
 		8FC7919F9BABAC0B0201502C /* e-za-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0C8503B6BB8F9B546730A6BE /* e-za-yam.m4a */; };
 		909768AE881D37D1D44F9CE6 /* e-chaay-tsa-khey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B427010A04B1588F0CBB92BE /* e-chaay-tsa-khey.m4a */; };
+		90C9C557F71266EEF4AF0840 /* e-za-baa-zaar-ta-dzam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4D69BE7D088A952165C3BC1F /* e-za-baa-zaar-ta-dzam.m4a */; };
 		91A8DE2DE686FC13A5F03AE8 /* e-ta-pa-kor-ke-ye.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7C599141E73B22DDC062021D /* e-ta-pa-kor-ke-ye.m4a */; };
 		91EA7C14F126E75A90BCF650 /* e-shpa-mo-pa-khayr.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CC4003F16599CDEC6E978938 /* e-shpa-mo-pa-khayr.m4a */; };
 		9228F6D0730DD963B1A9D612 /* e-se-shan-ba.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7450EDD3902CCF06E88DFE87 /* e-se-shan-ba.m4a */; };
@@ -363,6 +392,7 @@
 		99E8A559E2D8BAE449B486E9 /* e-xwar-ma-she.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5CDA27C05C0521AD180981D6 /* e-xwar-ma-she.m4a */; };
 		9A2333478DC436D1DDF18D99 /* e-dwa-ghwaa-ram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BAC54EB3FA6C42BED18AA59C /* e-dwa-ghwaa-ram.m4a */; };
 		9A550BE23B403A9829537296 /* e-za-afghan-na-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BD21ACAF90E7BE90ACAEE023 /* e-za-afghan-na-yam.m4a */; };
+		9A6E29D9558E4423C02BE435 /* e-shta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 3D7EC883A1A9C373BE9E7874 /* e-shta.m4a */; };
 		9A970A0B925D0D1851300E15 /* e-shaayad.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 29B26807F10621B6CE0142AE /* e-shaayad.m4a */; };
 		9AAC108FFDD8AFA3FF2D32B4 /* e-mras-ta-ka-wal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 15F9E262A912E522D8AC7A3D /* e-mras-ta-ka-wal.m4a */; };
 		9AFD3B1B0645310FF7A80456 /* e-plar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C663E737F04F263760DC07E3 /* e-plar.m4a */; };
@@ -386,6 +416,7 @@
 		9EA9BB2DC4B83D2C9472090C /* e-man-da-wa-hal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C77DE4BB4A400B3BB8DB51C /* e-man-da-wa-hal.m4a */; };
 		9EB51A4FBCEE5E7A1A057D91 /* e-zdakawoonkay.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA944D0F6FC350BCAB109045 /* e-zdakawoonkay.m4a */; };
 		9F051A7A641EE9B83C12DC34 /* e-ya-keen-la-rey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = ACCE8DACC911F725C9972E76 /* e-ya-keen-la-rey.m4a */; };
+		9FB363C44E28AACFBAC8B632 /* e-za-ha-waa-yee-da-gar-ta-dzam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6B7BEF7D209BF501A2C5FD51 /* e-za-ha-waa-yee-da-gar-ta-dzam.m4a */; };
 		A0FC983CE1588DA45A85380D /* e-tsa-q.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A50D48CB37D5759AEBF973DE /* e-tsa-q.m4a */; };
 		A2546508CAD5F35A32B6AFB1 /* e-plaar-dey-cher-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D7AC305E7094AA1B7238FFF5 /* e-plaar-dey-cher-ta-day.m4a */; };
 		A271CD9A852ED10C81F2A9CB /* e-dwaham.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1DFF8FDD9CAEC4E56DE88205 /* e-dwaham.m4a */; };
@@ -417,11 +448,13 @@
 		AE732C0B1E6C07979D2ED378 /* e-wa-le-na.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C8EB33047A2278A6E9FD98E5 /* e-wa-le-na.m4a */; };
 		AED8B24811C4D54D12B67D7D /* e-ghokha-na-khoram.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0F8C7E432C526EC4789EBA8F /* e-ghokha-na-khoram.m4a */; };
 		AEF8B19DF65B98B0CC6A6DF2 /* e-de-waal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E14128DB781CB52FA90C0026 /* e-de-waal.m4a */; };
+		AF2A3767630CCE1C9E6C589C /* e-ha-waa-yee-da-gar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 983C72EAC7E2968A65FE2383 /* e-ha-waa-yee-da-gar.m4a */; };
 		AF740FE6A5198ECE802865A3 /* e-staso-num-tsa-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 87E2D21D687C01865C05E966 /* e-staso-num-tsa-day.m4a */; };
 		AF9B72CEC1F7F188EA9C93F5 /* e-shaa-yad-wros-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5519ED44392A892DC54598DA /* e-shaa-yad-wros-ta.m4a */; };
 		AFDB2F82B91394B4C5892CF0 /* e-nan-shpa-ba-dar-ta-zang-wu-wa-ham.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0F88913558EF7522F517F481 /* e-nan-shpa-ba-dar-ta-zang-wu-wa-ham.m4a */; };
 		B07FA69F2C3634010A209D47 /* e-cher-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9BFAD0FB379C413E3FD6E030 /* e-cher-ta.m4a */; };
 		B11F15FAE3CB92DC68761010 /* e-las-da-kee-ke-sabr-wu-ka-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 1CBA6B8BAE4326BBAEB36346 /* e-las-da-kee-ke-sabr-wu-ka-ra.m4a */; };
+		B13741182D2F585CD61C5215 /* e-bas.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 885D70411260735D47F7F1C5 /* e-bas.m4a */; };
 		B1E8BCAD0DF25951EFF10ADA /* e-neem.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A45B84D3D412ADE2B44C76CB /* e-neem.m4a */; };
 		B21ABAD293521B6C0225516A /* e-jor-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = E3EA26DA48066EE2D3ED2BD0 /* e-jor-yam.m4a */; };
 		B24FED4A28369B80A7C0F23B /* e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 71DC28EADA5A10D83BBCAACF /* e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a */; };
@@ -444,15 +477,18 @@
 		BA734EF09BBD84B644D3B59E /* e-kor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 428C2066011F7E76341A80A7 /* e-kor.m4a */; };
 		BAF31E679F0ADEE684B6D45F /* e-khaar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 340C8B32A1A737C3A04CE76C /* e-khaar.m4a */; };
 		BB191772E489E48E64EB2A4E /* e-mung-ni-ka-aw-a-naa-ta-dzoo.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A22BE6950963D3EC9C08B0CD /* e-mung-ni-ka-aw-a-naa-ta-dzoo.m4a */; };
+		BBF7ADFB81EF5A7104B2D01A /* e-hal-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 72E180D1DA0CD313435E33E6 /* e-hal-ta.m4a */; };
 		BC919BD6891CE7B0B0D9EAF7 /* e-ta-ye.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7C69DD3EB18728A00623B967 /* e-ta-ye.m4a */; };
 		BCC8C3831A9620873BFA160E /* e-no-las.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 78690B33046550806F60EE97 /* e-no-las.m4a */; };
 		BCD7837F49649E1CC18920B8 /* e-daa-tsa-maa-na-la-ree.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CE9C084D1E80CA01EB3E4A63 /* e-daa-tsa-maa-na-la-ree.m4a */; };
+		BD3DAD7E7CE102F090281E43 /* e-rogh-toon-cher-ta-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CF978F16B2F5083A2B1CEB9C /* e-rogh-toon-cher-ta-day.m4a */; };
 		BE7A1B17C29CF6EC5A8ED196 /* e-la-mung-sa-ra-raa-sha.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C29DC733EA275331CE8A8711 /* e-la-mung-sa-ra-raa-sha.m4a */; };
 		BEB2A42F4CE57A590D4E6996 /* e-pa-khayr-raaghle.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 122A1D124A7BC6C910819CBE /* e-pa-khayr-raaghle.m4a */; };
 		BEBDD7DC3D72BAFA980E9AD5 /* e-tswaar-las.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5C76AA0E33965AF123F2D6A1 /* e-tswaar-las.m4a */; };
 		BECE750E152D029C422DF68D /* e-ar-zaan-plor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 49677A31504271D81F457476 /* e-ar-zaan-plor.m4a */; };
 		BF0C43F0BF6EA5AF6AB785A8 /* e-za-lag-lag-pakh-to-waa-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B77F3C3BC7ABEE84C5889476 /* e-za-lag-lag-pakh-to-waa-yam.m4a */; };
 		BF457C822E6910220FD010A6 /* e-do-shan-ba.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7A03267A995370F25FE00922 /* e-do-shan-ba.m4a */; };
+		C07F756747DE9FE7B3BEC7EC /* e-sa-rak.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8F2DEBA51364D5DD7BC91E04 /* e-sa-rak.m4a */; };
 		C0A8428C31B424AE261DAAE6 /* e-maa-khaam-dey-wee-nam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 201955639B72B35282C1CC52 /* e-maa-khaam-dey-wee-nam.m4a */; };
 		C0BFFACBB8AF7348AB09416F /* e-ar-zaan.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7F4A7DAA16A6120B13029EAA /* e-ar-zaan.m4a */; };
 		C2447437006DB035273DBB13 /* e-a-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BAA2004E2AD6CC2C25C2EEBB /* e-a-ta.m4a */; };
@@ -478,6 +514,7 @@
 		CD2EBE5CD6A6126878F9F3F8 /* e-zda-ka-woon-kay.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 676AF9BF05AAD6B929F205D8 /* e-zda-ka-woon-kay.m4a */; };
 		CD9FA77DEC8CC30B8666A132 /* e-yakh-chaal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7FA161118B927275627F418A /* e-yakh-chaal.m4a */; };
 		CF4137359BDA436B13246249 /* e-tsa-raagh-mar-ka-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 98A40AC1F16C03E26BC5AA47 /* e-tsa-raagh-mar-ka-ra.m4a */; };
+		D0415AD5FCCB94818335D1BF /* e-mras-ta.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 66EF12D371C0AF4FAA2A7CCE /* e-mras-ta.m4a */; };
 		D0F66F86817A975317714289 /* e-lag-ye-ar-zaan-ka-ra.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FD470ACCFEF8581B338D2307 /* e-lag-ye-ar-zaan-ka-ra.m4a */; };
 		D44CE2C9578D87F45E85FF71 /* e-charga.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A4E06481B0D4BBD3A6340CAD /* e-charga.m4a */; };
 		D5149F9E22376DD98491DDDD /* e-bil-kul.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8C5BAA1C7E8611D2A0122F15 /* e-bil-kul.m4a */; };
@@ -504,6 +541,7 @@
 		E2B55BBC38E45C2C4A78031B /* e-o-wa-las.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A3F1150A7A5E135FE62C91FC /* e-o-wa-las.m4a */; };
 		E5008791CF38008836477EAD /* e-ta-khwin-de-la-rey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 886116BB5D77715CFE139B9B /* e-ta-khwin-de-la-rey.m4a */; };
 		E520FAD0CF89519C47ECA535 /* e-stare-ma-she.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 13B721F21A74528F432A0E92 /* e-stare-ma-she.m4a */; };
+		E61A36F0C0FD967E2506E14E /* e-kha-ba-rey.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F427FA375803EE500165C03A /* e-kha-ba-rey.m4a */; };
 		E623FA443554F9153ADBCD46 /* e-sa-baa-shan-ba-da.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 544C06AB75293B8C53F3C1A9 /* e-sa-baa-shan-ba-da.m4a */; };
 		E6A0BA82AD5D6B23A9F26B89 /* e-za-pa-roon-mas-roof-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = B0ABF0DDD8A7E3D63F2D0576 /* e-za-pa-roon-mas-roof-wam.m4a */; };
 		E6B643EAB163CCE4583FC94C /* e-mez.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A71224DCE7B42DBF7EF51C98 /* e-mez.m4a */; };
@@ -522,12 +560,15 @@
 		ED90C18706BF64A0BBCFF241 /* e-pin-dza-las.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 8D9CA7C967B29B697C686F1F /* e-pin-dza-las.m4a */; };
 		EDB8477829F3F488F982B8A4 /* e-za-nan-kaar-ka-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = C6AEAD86C44D3AA57BB01BC8 /* e-za-nan-kaar-ka-wam.m4a */; };
 		EDED515A7D4127982E2F7E38 /* e-dera-manana.m4a in Resources */ = {isa = PBXBuildFile; fileRef = A4A51C8511BF186A7DBF0F5C /* e-dera-manana.m4a */; };
+		EE29C9CDFED07E79EBEA5042 /* e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BFB3BC5FD161B44A9044AF5F /* e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a */; };
 		EE4BE45F71561F4BCA732FCC /* e-zda-ka-wal.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5B53DF319E90749AA2FE0E3F /* e-zda-ka-wal.m4a */; };
 		EE72D7FEC9B7E8569CFE354A /* e-o-ba.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F2C46645ACBEABC492B41FE3 /* e-o-ba.m4a */; };
 		EEA7B7A3DD8F529D007279FF /* e-bas-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 58C0297A952404EC51ABA6E7 /* e-bas-day.m4a */; };
 		EF52A3831C7D35060A7BFCA0 /* e-yawa-baja.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D5FBDC1731662858B183B75A /* e-yawa-baja.m4a */; };
 		F01B3862CD512FC06206263D /* e-tso-ka-saan-raa-dzee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F39DF670067618D8EBE2D34D /* e-tso-ka-saan-raa-dzee.m4a */; };
 		F0379022FBD9B711439C9687 /* e-nagh-de-pay-se.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5CA17F2681BA3A5D333E6E54 /* e-nagh-de-pay-se.m4a */; };
+		F078108C3E992AFC12D91BCA /* e-byaa-wa-waa-yaast.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AD0CC1D92A7348FD2836EF9E /* e-byaa-wa-waa-yaast.m4a */; };
+		F0A12846766E9AB1D3E1F8C1 /* e-ti-kat.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FA7154646D3CF7A460F8ED0C /* e-ti-kat.m4a */; };
 		F0F72D98693A8FE44209640B /* e-dwa-wrona.m4a in Resources */ = {isa = PBXBuildFile; fileRef = CA2265FE4F5D7BBD2766D7B5 /* e-dwa-wrona.m4a */; };
 		F21677356E445EC96583A4F0 /* e-kee-lee.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 9E2E0FFA50C26E06B2372EB9 /* e-kee-lee.m4a */; };
 		F2997EC4CB65B1C4BB73365C /* e-shpa.m4a in Resources */ = {isa = PBXBuildFile; fileRef = FB2E7B774DE82C7E14F73A35 /* e-shpa.m4a */; };
@@ -545,6 +586,7 @@
 		F8DB56990AA8B2A7C6960C67 /* e-yaw-bal-pa-kaar-day.m4a in Resources */ = {isa = PBXBuildFile; fileRef = EE1514EEFE0E7A421D992CAA /* e-yaw-bal-pa-kaar-day.m4a */; };
 		FA7282962D28A1AE9122E0EA /* e-ho.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 5E4FADA001A54E1B52DCAC1A /* e-ho.m4a */; };
 		FA90E887FBC7EE3D0645D859 /* e-za-na-yam.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 6852E52BAB6B9A6DD37C471E /* e-za-na-yam.m4a */; };
+		FAF6D00CF15CF90955EE4003 /* e-wro-wro.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 0D5CD91BBC616FA380AA34F6 /* e-wro-wro.m4a */; };
 		FB0E3EE98281384FC4B56412 /* e-tar-boor.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F2CBB5F45FCD9130BB289688 /* e-tar-boor.m4a */; };
 		FB3AF14F0E0EB18EDCB270C8 /* WelcomeBackScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43FAB0CAF8C6C464D567E987 /* WelcomeBackScreen.swift */; };
 		FB4F95E7778DFDE051287B6C /* e-kaar.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 74CDF03ED619323499B7C350 /* e-kaar.m4a */; };
@@ -595,6 +637,7 @@
 		0BA27D86D8BECE6033D2092E /* e-walaykum-salam.m4a */ = {isa = PBXFileReference; path = "e-walaykum-salam.m4a"; sourceTree = "<group>"; };
 		0BFD3AC6BFBEC770441B8E88 /* e-maa-ham-daa-os-kaar-kha-laas-kar.m4a */ = {isa = PBXFileReference; path = "e-maa-ham-daa-os-kaar-kha-laas-kar.m4a"; sourceTree = "<group>"; };
 		0C8503B6BB8F9B546730A6BE /* e-za-yam.m4a */ = {isa = PBXFileReference; path = "e-za-yam.m4a"; sourceTree = "<group>"; };
+		0D5CD91BBC616FA380AA34F6 /* e-wro-wro.m4a */ = {isa = PBXFileReference; path = "e-wro-wro.m4a"; sourceTree = "<group>"; };
 		0DEECA47D0727F70FE1D76A0 /* e-meh-ra-baa-nee-wu-ka-ra-maal-ga-raa-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-meh-ra-baa-nee-wu-ka-ra-maal-ga-raa-ka-ra.m4a"; sourceTree = "<group>"; };
 		0EE65A0FBFA549202CECE8CB /* e-kar-kay.m4a */ = {isa = PBXFileReference; path = "e-kar-kay.m4a"; sourceTree = "<group>"; };
 		0F3EA5DD990C28F778EA1E9E /* e-za-os-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-os-dzam.m4a"; sourceTree = "<group>"; };
@@ -602,9 +645,11 @@
 		0F88913558EF7522F517F481 /* e-nan-shpa-ba-dar-ta-zang-wu-wa-ham.m4a */ = {isa = PBXFileReference; path = "e-nan-shpa-ba-dar-ta-zang-wu-wa-ham.m4a"; sourceTree = "<group>"; };
 		0F8C7E432C526EC4789EBA8F /* e-ghokha-na-khoram.m4a */ = {isa = PBXFileReference; path = "e-ghokha-na-khoram.m4a"; sourceTree = "<group>"; };
 		0FFF46C6F4B64E332853632F /* e-ni-ma-shpa.m4a */ = {isa = PBXFileReference; path = "e-ni-ma-shpa.m4a"; sourceTree = "<group>"; };
+		108169A7DB6E08C7FCE63F0C /* e-tak-see.m4a */ = {isa = PBXFileReference; path = "e-tak-see.m4a"; sourceTree = "<group>"; };
 		1143C56CD6F874ED9560F5CF /* e-za-chaay-ghwaa-ram.m4a */ = {isa = PBXFileReference; path = "e-za-chaay-ghwaa-ram.m4a"; sourceTree = "<group>"; };
 		117D46D6E4E026E275DCD772 /* e-ha-gha-zmaa-dost-day.m4a */ = {isa = PBXFileReference; path = "e-ha-gha-zmaa-dost-day.m4a"; sourceTree = "<group>"; };
 		122A1D124A7BC6C910819CBE /* e-pa-khayr-raaghle.m4a */ = {isa = PBXFileReference; path = "e-pa-khayr-raaghle.m4a"; sourceTree = "<group>"; };
+		12774B25BA281017DA3D47FF /* e-daa-khaar-day.m4a */ = {isa = PBXFileReference; path = "e-daa-khaar-day.m4a"; sourceTree = "<group>"; };
 		12F949172F3B945037B6F616 /* e-daa-tsok-day.m4a */ = {isa = PBXFileReference; path = "e-daa-tsok-day.m4a"; sourceTree = "<group>"; };
 		13B721F21A74528F432A0E92 /* e-stare-ma-she.m4a */ = {isa = PBXFileReference; path = "e-stare-ma-she.m4a"; sourceTree = "<group>"; };
 		146D5F855D22DE0D4B03E844 /* e-lo-be-ka-wal.m4a */ = {isa = PBXFileReference; path = "e-lo-be-ka-wal.m4a"; sourceTree = "<group>"; };
@@ -620,11 +665,13 @@
 		18E6E29CA29E6E63BBC09780 /* e-mas-roof.m4a */ = {isa = PBXFileReference; path = "e-mas-roof.m4a"; sourceTree = "<group>"; };
 		192C52D43E5D738B42D8909A /* e-mu-ja-rad.m4a */ = {isa = PBXFileReference; path = "e-mu-ja-rad.m4a"; sourceTree = "<group>"; };
 		192F0A311570E8ED6DD83822 /* e-za-drey-wro-na-la-ram.m4a */ = {isa = PBXFileReference; path = "e-za-drey-wro-na-la-ram.m4a"; sourceTree = "<group>"; };
+		195BA0FF7BCD9DF890995EA5 /* e-chap.m4a */ = {isa = PBXFileReference; path = "e-chap.m4a"; sourceTree = "<group>"; };
 		19A4616E3591B67D1CA74CAA /* e-ta-sam-waa-yey.m4a */ = {isa = PBXFileReference; path = "e-ta-sam-waa-yey.m4a"; sourceTree = "<group>"; };
 		1B5F1E820DB30165E5120844 /* e-staa-pa-lee-do-der-kho-shaa-la-shwam.m4a */ = {isa = PBXFileReference; path = "e-staa-pa-lee-do-der-kho-shaa-la-shwam.m4a"; sourceTree = "<group>"; };
 		1CBA6B8BAE4326BBAEB36346 /* e-las-da-kee-ke-sabr-wu-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-las-da-kee-ke-sabr-wu-ka-ra.m4a"; sourceTree = "<group>"; };
 		1D3C2DA5AEA4C47C8CD8906F /* e-daa-zmaa-kha-dza-da.m4a */ = {isa = PBXFileReference; path = "e-daa-zmaa-kha-dza-da.m4a"; sourceTree = "<group>"; };
 		1DFF8FDD9CAEC4E56DE88205 /* e-dwaham.m4a */ = {isa = PBXFileReference; path = "e-dwaham.m4a"; sourceTree = "<group>"; };
+		1E81F2FC583FD9C866DF0FEE /* e-rogh-toon.m4a */ = {isa = PBXFileReference; path = "e-rogh-toon.m4a"; sourceTree = "<group>"; };
 		1F2921815B465BF7C67B6260 /* e-za-xa-yam.m4a */ = {isa = PBXFileReference; path = "e-za-xa-yam.m4a"; sourceTree = "<group>"; };
 		1FA52AFDCAC40599C5554958 /* e-farsh.m4a */ = {isa = PBXFileReference; path = "e-farsh.m4a"; sourceTree = "<group>"; };
 		2010F4AE78CB26D7C6B00F5D /* e-nika.m4a */ = {isa = PBXFileReference; path = "e-nika.m4a"; sourceTree = "<group>"; };
@@ -690,11 +737,13 @@
 		3C9CFF651F3DEAF3509A6260 /* e-poheygam.m4a */ = {isa = PBXFileReference; path = "e-poheygam.m4a"; sourceTree = "<group>"; };
 		3D495562C86BCA8E4FAAAE18 /* GlyphCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlyphCard.swift; sourceTree = "<group>"; };
 		3D644117947096919EFFDB22 /* e-kah-wa.m4a */ = {isa = PBXFileReference; path = "e-kah-wa.m4a"; sourceTree = "<group>"; };
+		3D7EC883A1A9C373BE9E7874 /* e-shta.m4a */ = {isa = PBXFileReference; path = "e-shta.m4a"; sourceTree = "<group>"; };
 		3E173A29C834DC86F739B429 /* e-lee-dal.m4a */ = {isa = PBXFileReference; path = "e-lee-dal.m4a"; sourceTree = "<group>"; };
 		3E2DD5B8D6DE03B23DB286AB /* PashtoCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = PashtoCore; path = Packages/PashtoCore; sourceTree = SOURCE_ROOT; };
 		3EEA45257A856754D8E14D5E /* e-daa-tsok-da.m4a */ = {isa = PBXFileReference; path = "e-daa-tsok-da.m4a"; sourceTree = "<group>"; };
 		3FC4C02FA7DB8DEC3F4BF440 /* e-alhamdulillah.m4a */ = {isa = PBXFileReference; path = "e-alhamdulillah.m4a"; sourceTree = "<group>"; };
 		4121224C264D798E2102200E /* e-za-naa-wakh-ta-shwam.m4a */ = {isa = PBXFileReference; path = "e-za-naa-wakh-ta-shwam.m4a"; sourceTree = "<group>"; };
+		4168C4EDE8503ED516894F63 /* e-daa.m4a */ = {isa = PBXFileReference; path = "e-daa.m4a"; sourceTree = "<group>"; };
 		422F1E53C78CC5E094493436 /* e-naa-wakh-ta.m4a */ = {isa = PBXFileReference; path = "e-naa-wakh-ta.m4a"; sourceTree = "<group>"; };
 		428C2066011F7E76341A80A7 /* e-kor.m4a */ = {isa = PBXFileReference; path = "e-kor.m4a"; sourceTree = "<group>"; };
 		43638DF4C5E3BBC87F93DB5F /* e-khabar-na-yam.m4a */ = {isa = PBXFileReference; path = "e-khabar-na-yam.m4a"; sourceTree = "<group>"; };
@@ -702,8 +751,10 @@
 		43CB966528E76225ADBE7315 /* e-wa-tan.m4a */ = {isa = PBXFileReference; path = "e-wa-tan.m4a"; sourceTree = "<group>"; };
 		43E103C35A811333873E51C4 /* e-der-graan-day.m4a */ = {isa = PBXFileReference; path = "e-der-graan-day.m4a"; sourceTree = "<group>"; };
 		43FAB0CAF8C6C464D567E987 /* WelcomeBackScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WelcomeBackScreen.swift; sourceTree = "<group>"; };
+		443C2D31C541988B88618EF8 /* e-za-sa-baa-baa-zaar-ta-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-sa-baa-baa-zaar-ta-dzam.m4a"; sourceTree = "<group>"; };
 		44A71CBCA46AC6B6C399B2E8 /* e-shan-ba.m4a */ = {isa = PBXFileReference; path = "e-shan-ba.m4a"; sourceTree = "<group>"; };
 		44FCE8921683B2A0AF593D5F /* e-za-pa-pakh-lan-dzee-ke-yam.m4a */ = {isa = PBXFileReference; path = "e-za-pa-pakh-lan-dzee-ke-yam.m4a"; sourceTree = "<group>"; };
+		4597ACB3BE24608AA6776330 /* e-mras-ta-wu-kray.m4a */ = {isa = PBXFileReference; path = "e-mras-ta-wu-kray.m4a"; sourceTree = "<group>"; };
 		459F5A98D5842C1D0EFE4D84 /* e-jor.m4a */ = {isa = PBXFileReference; path = "e-jor.m4a"; sourceTree = "<group>"; };
 		4649D38989C84EFFA2D3F537 /* e-zma.m4a */ = {isa = PBXFileReference; path = "e-zma.m4a"; sourceTree = "<group>"; };
 		46E1B1B996745848E2ABE5C5 /* e-daa-zmaa-day.m4a */ = {isa = PBXFileReference; path = "e-daa-zmaa-day.m4a"; sourceTree = "<group>"; };
@@ -718,6 +769,7 @@
 		4D33C9D6DA25DA3BA3128980 /* e-hets-ka-la.m4a */ = {isa = PBXFileReference; path = "e-hets-ka-la.m4a"; sourceTree = "<group>"; };
 		4D4C0C5A521C36C9F611067F /* e-ju-ma.m4a */ = {isa = PBXFileReference; path = "e-ju-ma.m4a"; sourceTree = "<group>"; };
 		4D4D100E9E128D16D55122BA /* e-saaat.m4a */ = {isa = PBXFileReference; path = "e-saaat.m4a"; sourceTree = "<group>"; };
+		4D69BE7D088A952165C3BC1F /* e-za-baa-zaar-ta-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-baa-zaar-ta-dzam.m4a"; sourceTree = "<group>"; };
 		4EEB7323FDFFB9D059A4AC4D /* e-za-mor-yam.m4a */ = {isa = PBXFileReference; path = "e-za-mor-yam.m4a"; sourceTree = "<group>"; };
 		4FB8668D16C153435B69CC4E /* e-za-treekh-khwaa-ra-na-khwa-kha-wam.m4a */ = {isa = PBXFileReference; path = "e-za-treekh-khwaa-ra-na-khwa-kha-wam.m4a"; sourceTree = "<group>"; };
 		4FF195E5E05EFF88B99D0E8D /* e-paa-tsa.m4a */ = {isa = PBXFileReference; path = "e-paa-tsa.m4a"; sourceTree = "<group>"; };
@@ -732,6 +784,7 @@
 		531D9FC279E7EBBD78965760 /* e-za-pin-dza-wisht-ka-lan-yam.m4a */ = {isa = PBXFileReference; path = "e-za-pin-dza-wisht-ka-lan-yam.m4a"; sourceTree = "<group>"; };
 		53A4BB08CED79A9DD98EC397 /* e-staa-pakh-lay-me-der-khwakh-day.m4a */ = {isa = PBXFileReference; path = "e-staa-pakh-lay-me-der-khwakh-day.m4a"; sourceTree = "<group>"; };
 		544C06AB75293B8C53F3C1A9 /* e-sa-baa-shan-ba-da.m4a */ = {isa = PBXFileReference; path = "e-sa-baa-shan-ba-da.m4a"; sourceTree = "<group>"; };
+		54570F52083622FC29E27E7D /* e-khee.m4a */ = {isa = PBXFileReference; path = "e-khee.m4a"; sourceTree = "<group>"; };
 		548D1439DFDF253E915CC5AD /* e-tror.m4a */ = {isa = PBXFileReference; path = "e-tror.m4a"; sourceTree = "<group>"; };
 		5519ED44392A892DC54598DA /* e-shaa-yad-wros-ta.m4a */ = {isa = PBXFileReference; path = "e-shaa-yad-wros-ta.m4a"; sourceTree = "<group>"; };
 		55841E964FAB3D52287F53FB /* e-tso-ghwaa-rey.m4a */ = {isa = PBXFileReference; path = "e-tso-ghwaa-rey.m4a"; sourceTree = "<group>"; };
@@ -754,6 +807,7 @@
 		5B53DF319E90749AA2FE0E3F /* e-zda-ka-wal.m4a */ = {isa = PBXFileReference; path = "e-zda-ka-wal.m4a"; sourceTree = "<group>"; };
 		5B8C87615EA5318B40CCA5B1 /* e-hagha-xa-da.m4a */ = {isa = PBXFileReference; path = "e-hagha-xa-da.m4a"; sourceTree = "<group>"; };
 		5BC39C96EF2F63C7CB538A6F /* e-maa-ta-ghwag-wu-nee-sa.m4a */ = {isa = PBXFileReference; path = "e-maa-ta-ghwag-wu-nee-sa.m4a"; sourceTree = "<group>"; };
+		5C16AA3428E0BD14D5843D04 /* e-taso-xa-yast.m4a */ = {isa = PBXFileReference; path = "e-taso-xa-yast.m4a"; sourceTree = "<group>"; };
 		5C61C3786B57C03A61F266C0 /* e-sa-laam-tsan-ga-ye.m4a */ = {isa = PBXFileReference; path = "e-sa-laam-tsan-ga-ye.m4a"; sourceTree = "<group>"; };
 		5C76AA0E33965AF123F2D6A1 /* e-tswaar-las.m4a */ = {isa = PBXFileReference; path = "e-tswaar-las.m4a"; sourceTree = "<group>"; };
 		5C77DE4BB4A400B3BB8DB51C /* e-man-da-wa-hal.m4a */ = {isa = PBXFileReference; path = "e-man-da-wa-hal.m4a"; sourceTree = "<group>"; };
@@ -766,6 +820,7 @@
 		5DE23A62055C62C3ED2DDF71 /* e-da-naas-tey-ko-ta.m4a */ = {isa = PBXFileReference; path = "e-da-naas-tey-ko-ta.m4a"; sourceTree = "<group>"; };
 		5DF4E45B73D1A11D2B8B6B52 /* e-assalamu-alaykum.m4a */ = {isa = PBXFileReference; path = "e-assalamu-alaykum.m4a"; sourceTree = "<group>"; };
 		5E4FADA001A54E1B52DCAC1A /* e-ho.m4a */ = {isa = PBXFileReference; path = "e-ho.m4a"; sourceTree = "<group>"; };
+		5E6EF0DD516173FE4A3CDD2F /* e-ghwaa-ram.m4a */ = {isa = PBXFileReference; path = "e-ghwaa-ram.m4a"; sourceTree = "<group>"; };
 		5E9032BBBE0603F628A79CF3 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
 		5F3216C73583098222431B8D /* e-wakht.m4a */ = {isa = PBXFileReference; path = "e-wakht.m4a"; sourceTree = "<group>"; };
 		60AB1AE6CD553B22F69E7E43 /* e-yak-shan-ba.m4a */ = {isa = PBXFileReference; path = "e-yak-shan-ba.m4a"; sourceTree = "<group>"; };
@@ -773,6 +828,7 @@
 		6316843DBC42B68250719BEF /* e-kabaab.m4a */ = {isa = PBXFileReference; path = "e-kabaab.m4a"; sourceTree = "<group>"; };
 		6335BAE78D040C863A6BC37B /* e-tso-ba-je-dee.m4a */ = {isa = PBXFileReference; path = "e-tso-ba-je-dee.m4a"; sourceTree = "<group>"; };
 		63D038EE3C4700FB28BC98BA /* e-zoy.m4a */ = {isa = PBXFileReference; path = "e-zoy.m4a"; sourceTree = "<group>"; };
+		64402FC202247160C2905C2F /* e-ho-tal-cher-ta-day.m4a */ = {isa = PBXFileReference; path = "e-ho-tal-cher-ta-day.m4a"; sourceTree = "<group>"; };
 		64643403B917D9866E5DDA30 /* e-ka-la-ka-la.m4a */ = {isa = PBXFileReference; path = "e-ka-la-ka-la.m4a"; sourceTree = "<group>"; };
 		652503DE42EB750727E88CEF /* release-units.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "release-units.json"; sourceTree = "<group>"; };
 		65419D23C784426B9B23C73E /* e-manana.m4a */ = {isa = PBXFileReference; path = "e-manana.m4a"; sourceTree = "<group>"; };
@@ -782,17 +838,20 @@
 		667D9BABA88ADB2022E0886F /* e-daa-zma-wror-day.m4a */ = {isa = PBXFileReference; path = "e-daa-zma-wror-day.m4a"; sourceTree = "<group>"; };
 		669705F776C02249BA6CD424 /* e-tsok-q.m4a */ = {isa = PBXFileReference; path = "e-tsok-q.m4a"; sourceTree = "<group>"; };
 		66BE0D1AE8ECF63A1FC789C3 /* e-dersh.m4a */ = {isa = PBXFileReference; path = "e-dersh.m4a"; sourceTree = "<group>"; };
+		66EF12D371C0AF4FAA2A7CCE /* e-mras-ta.m4a */ = {isa = PBXFileReference; path = "e-mras-ta.m4a"; sourceTree = "<group>"; };
 		67247F4675659BD72DBA6066 /* ProgressStoreLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStoreLocation.swift; sourceTree = "<group>"; };
 		676AF9BF05AAD6B929F205D8 /* e-zda-ka-woon-kay.m4a */ = {isa = PBXFileReference; path = "e-zda-ka-woon-kay.m4a"; sourceTree = "<group>"; };
 		6791E1EE79678E1A2816B03F /* LapisStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LapisStyle.swift; sourceTree = "<group>"; };
 		67B5793193FD1AA771DB449E /* e-pa-roon.m4a */ = {isa = PBXFileReference; path = "e-pa-roon.m4a"; sourceTree = "<group>"; };
 		680D7CFDC95D31AD9A8E2F8E /* e-wee-da-ke-dal.m4a */ = {isa = PBXFileReference; path = "e-wee-da-ke-dal.m4a"; sourceTree = "<group>"; };
 		6852E52BAB6B9A6DD37C471E /* e-za-na-yam.m4a */ = {isa = PBXFileReference; path = "e-za-na-yam.m4a"; sourceTree = "<group>"; };
+		686B224475FC0245E97B73BA /* e-da.m4a */ = {isa = PBXFileReference; path = "e-da.m4a"; sourceTree = "<group>"; };
 		6950A97342FC2749C3DA54A6 /* e-daa-sam-day.m4a */ = {isa = PBXFileReference; path = "e-daa-sam-day.m4a"; sourceTree = "<group>"; };
 		69F7B2EA2799101A88FF7AB8 /* e-nan-tsa-wradz-da.m4a */ = {isa = PBXFileReference; path = "e-nan-tsa-wradz-da.m4a"; sourceTree = "<group>"; };
 		6A29A6E61E512338B5260F59 /* e-pay-se.m4a */ = {isa = PBXFileReference; path = "e-pay-se.m4a"; sourceTree = "<group>"; };
 		6A830150FD233C518C8B5643 /* e-za-afghan-yam.m4a */ = {isa = PBXFileReference; path = "e-za-afghan-yam.m4a"; sourceTree = "<group>"; };
 		6B6C631684AE804213D78ACE /* e-aa-khir-ye-pa-tso-war-ko-wey.m4a */ = {isa = PBXFileReference; path = "e-aa-khir-ye-pa-tso-war-ko-wey.m4a"; sourceTree = "<group>"; };
+		6B7BEF7D209BF501A2C5FD51 /* e-za-ha-waa-yee-da-gar-ta-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-ha-waa-yee-da-gar-ta-dzam.m4a"; sourceTree = "<group>"; };
 		6D69F4F140BE8D0DC077D0E4 /* e-za-lag-da-ma-ghwaa-ram.m4a */ = {isa = PBXFileReference; path = "e-za-lag-da-ma-ghwaa-ram.m4a"; sourceTree = "<group>"; };
 		6DB7ED6423871DB620D934F9 /* StudyCardScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyCardScreen.swift; sourceTree = "<group>"; };
 		6DC6F4B03DBA2CF9A68ADF02 /* e-kab.m4a */ = {isa = PBXFileReference; path = "e-kab.m4a"; sourceTree = "<group>"; };
@@ -801,6 +860,7 @@
 		71844EAD698F2BE34A73EAE4 /* e-bal-saa-yiz-la-ray.m4a */ = {isa = PBXFileReference; path = "e-bal-saa-yiz-la-ray.m4a"; sourceTree = "<group>"; };
 		71DC28EADA5A10D83BBCAACF /* e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a */ = {isa = PBXFileReference; path = "e-pa-paa-ka-wa-lo-ke-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a"; sourceTree = "<group>"; };
 		72450C148DE5B2D7A3F939C3 /* e-sa-haar-mo-pa-khayr.m4a */ = {isa = PBXFileReference; path = "e-sa-haar-mo-pa-khayr.m4a"; sourceTree = "<group>"; };
+		72E180D1DA0CD313435E33E6 /* e-hal-ta.m4a */ = {isa = PBXFileReference; path = "e-hal-ta.m4a"; sourceTree = "<group>"; };
 		73AED40EBFD9A3D48A971554 /* e-shal.m4a */ = {isa = PBXFileReference; path = "e-shal.m4a"; sourceTree = "<group>"; };
 		73CE185A6F313FFCB31D0C58 /* e-ka-tal.m4a */ = {isa = PBXFileReference; path = "e-ka-tal.m4a"; sourceTree = "<group>"; };
 		7450EDD3902CCF06E88DFE87 /* e-se-shan-ba.m4a */ = {isa = PBXFileReference; path = "e-se-shan-ba.m4a"; sourceTree = "<group>"; };
@@ -839,6 +899,7 @@
 		81288481ABB35289BC090237 /* e-drey.m4a */ = {isa = PBXFileReference; path = "e-drey.m4a"; sourceTree = "<group>"; };
 		8131DBE9BE8065DA8B7F425C /* e-baxana-ghwaram.m4a */ = {isa = PBXFileReference; path = "e-baxana-ghwaram.m4a"; sourceTree = "<group>"; };
 		833554D258C7F2C0AE0C73DC /* e-wugay-yam.m4a */ = {isa = PBXFileReference; path = "e-wugay-yam.m4a"; sourceTree = "<group>"; };
+		834715773C55BFCFC97C51BB /* e-tash-naab-cher-ta-day.m4a */ = {isa = PBXFileReference; path = "e-tash-naab-cher-ta-day.m4a"; sourceTree = "<group>"; };
 		83ED8A3DBBF868399DFDC907 /* e-lur.m4a */ = {isa = PBXFileReference; path = "e-lur.m4a"; sourceTree = "<group>"; };
 		841B041406B12F6CD7B1B73B /* e-kor-yakh-day.m4a */ = {isa = PBXFileReference; path = "e-kor-yakh-day.m4a"; sourceTree = "<group>"; };
 		841E87F7ED019B26C47D1E40 /* e-tsanga-q.m4a */ = {isa = PBXFileReference; path = "e-tsanga-q.m4a"; sourceTree = "<group>"; };
@@ -854,10 +915,13 @@
 		8719D4EB14FA9426DD331C4F /* e-dyaar-las.m4a */ = {isa = PBXFileReference; path = "e-dyaar-las.m4a"; sourceTree = "<group>"; };
 		87592241A3F002CDC42374F0 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		87E2D21D687C01865C05E966 /* e-staso-num-tsa-day.m4a */ = {isa = PBXFileReference; path = "e-staso-num-tsa-day.m4a"; sourceTree = "<group>"; };
+		885D70411260735D47F7F1C5 /* e-bas.m4a */ = {isa = PBXFileReference; path = "e-bas.m4a"; sourceTree = "<group>"; };
 		886116BB5D77715CFE139B9B /* e-ta-khwin-de-la-rey.m4a */ = {isa = PBXFileReference; path = "e-ta-khwin-de-la-rey.m4a"; sourceTree = "<group>"; };
 		8889E7FBC9D20185E6109C2C /* e-aw-re-dal.m4a */ = {isa = PBXFileReference; path = "e-aw-re-dal.m4a"; sourceTree = "<group>"; };
+		898874F8DFDAF97762BDB5E5 /* e-dal-ta.m4a */ = {isa = PBXFileReference; path = "e-dal-ta.m4a"; sourceTree = "<group>"; };
 		898CF9E8D3ECE70F5FB39C4C /* e-tash-naab.m4a */ = {isa = PBXFileReference; path = "e-tash-naab.m4a"; sourceTree = "<group>"; };
 		89F738D806AFA6A2A623345F /* e-pin-dza-da-kee-ke-sabr-wu-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-pin-dza-da-kee-ke-sabr-wu-ka-ra.m4a"; sourceTree = "<group>"; };
+		8B2CA76B1D70A2484B659B9A /* e-day.m4a */ = {isa = PBXFileReference; path = "e-day.m4a"; sourceTree = "<group>"; };
 		8BEEB17DE25863261F4484DD /* LessonProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LessonProgressBar.swift; sourceTree = "<group>"; };
 		8C5BAA1C7E8611D2A0122F15 /* e-bil-kul.m4a */ = {isa = PBXFileReference; path = "e-bil-kul.m4a"; sourceTree = "<group>"; };
 		8C681BF31692CB9CE70B2FF7 /* e-gaiz-ma-ray.m4a */ = {isa = PBXFileReference; path = "e-gaiz-ma-ray.m4a"; sourceTree = "<group>"; };
@@ -869,6 +933,7 @@
 		8D9CA7C967B29B697C686F1F /* e-pin-dza-las.m4a */ = {isa = PBXFileReference; path = "e-pin-dza-las.m4a"; sourceTree = "<group>"; };
 		8DA4A9C74B7DC38569225FCC /* e-tol-kha-dee-2.m4a */ = {isa = PBXFileReference; path = "e-tol-kha-dee-2.m4a"; sourceTree = "<group>"; };
 		8F293E740546536B8FF93726 /* e-lwas-tal.m4a */ = {isa = PBXFileReference; path = "e-lwas-tal.m4a"; sourceTree = "<group>"; };
+		8F2DEBA51364D5DD7BC91E04 /* e-sa-rak.m4a */ = {isa = PBXFileReference; path = "e-sa-rak.m4a"; sourceTree = "<group>"; };
 		8F3674EF38A4E3E6A6B9E14F /* e-khpal-ka-lay.m4a */ = {isa = PBXFileReference; path = "e-khpal-ka-lay.m4a"; sourceTree = "<group>"; };
 		8FA26228A2A2DA6CC8FFBC5E /* e-boora.m4a */ = {isa = PBXFileReference; path = "e-boora.m4a"; sourceTree = "<group>"; };
 		902FA1060AFBBD731E8A3B3F /* e-zar.m4a */ = {isa = PBXFileReference; path = "e-zar.m4a"; sourceTree = "<group>"; };
@@ -879,8 +944,10 @@
 		91E90DA4BE4EEF5146D4097B /* e-da-chaa.m4a */ = {isa = PBXFileReference; path = "e-da-chaa.m4a"; sourceTree = "<group>"; };
 		9238B73FFC7DA98A0826ED50 /* e-za-afghana-yam.m4a */ = {isa = PBXFileReference; path = "e-za-afghana-yam.m4a"; sourceTree = "<group>"; };
 		927D31DBAA51FDB989F06286 /* e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a */ = {isa = PBXFileReference; path = "e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a"; sourceTree = "<group>"; };
+		92C6978F74027385183DDEB0 /* e-dal-ta-wu-dre-ga.m4a */ = {isa = PBXFileReference; path = "e-dal-ta-wu-dre-ga.m4a"; sourceTree = "<group>"; };
 		92CA80F9D80AC4767189B8A2 /* e-na-ha.m4a */ = {isa = PBXFileReference; path = "e-na-ha.m4a"; sourceTree = "<group>"; };
 		9312AA5C3CDAAC07F9D2DBAC /* e-chaw-kay.m4a */ = {isa = PBXFileReference; path = "e-chaw-kay.m4a"; sourceTree = "<group>"; };
+		932E8AB813C18CA4B6F5B954 /* e-yast.m4a */ = {isa = PBXFileReference; path = "e-yast.m4a"; sourceTree = "<group>"; };
 		9353B39846F993F4C52907D6 /* e-chaay.m4a */ = {isa = PBXFileReference; path = "e-chaay.m4a"; sourceTree = "<group>"; };
 		93F00842BE19C77FB9D14AA1 /* e-war-zish.m4a */ = {isa = PBXFileReference; path = "e-war-zish.m4a"; sourceTree = "<group>"; };
 		944F27F7074CDA09DB85B821 /* e-hagha-day.m4a */ = {isa = PBXFileReference; path = "e-hagha-day.m4a"; sourceTree = "<group>"; };
@@ -893,6 +960,7 @@
 		97515E03C666A990F3B4CCBA /* e-za-dom-ra-pay-se-na-la-ram.m4a */ = {isa = PBXFileReference; path = "e-za-dom-ra-pay-se-na-la-ram.m4a"; sourceTree = "<group>"; };
 		97EDF1E254836624CFEF9C37 /* e-sa-baa-ba-sa-ra-wu-wee-no.m4a */ = {isa = PBXFileReference; path = "e-sa-baa-ba-sa-ra-wu-wee-no.m4a"; sourceTree = "<group>"; };
 		982CA1D1DE355EE343EF1592 /* e-da-dzaan-khyaal-saa-ta.m4a */ = {isa = PBXFileReference; path = "e-da-dzaan-khyaal-saa-ta.m4a"; sourceTree = "<group>"; };
+		983C72EAC7E2968A65FE2383 /* e-ha-waa-yee-da-gar.m4a */ = {isa = PBXFileReference; path = "e-ha-waa-yee-da-gar.m4a"; sourceTree = "<group>"; };
 		98A40AC1F16C03E26BC5AA47 /* e-tsa-raagh-mar-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-tsa-raagh-mar-ka-ra.m4a"; sourceTree = "<group>"; };
 		99B6878E9B9A207368A7EF54 /* e-dar-waa-za-khlaa-sa-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-dar-waa-za-khlaa-sa-ka-ra.m4a"; sourceTree = "<group>"; };
 		99C9D8F1D299B401FCAD09DC /* e-num.m4a */ = {isa = PBXFileReference; path = "e-num.m4a"; sourceTree = "<group>"; };
@@ -907,6 +975,7 @@
 		9E21D368915A1B533508F0BA /* e-na-zma-zoy-day.m4a */ = {isa = PBXFileReference; path = "e-na-zma-zoy-day.m4a"; sourceTree = "<group>"; };
 		9E2E0FFA50C26E06B2372EB9 /* e-kee-lee.m4a */ = {isa = PBXFileReference; path = "e-kee-lee.m4a"; sourceTree = "<group>"; };
 		9EB6D0667C305E3753913B90 /* e-dre-yam.m4a */ = {isa = PBXFileReference; path = "e-dre-yam.m4a"; sourceTree = "<group>"; };
+		9F639268AB271FAA72EF092A /* e-baa-zaar-dal-ta-day.m4a */ = {isa = PBXFileReference; path = "e-baa-zaar-dal-ta-day.m4a"; sourceTree = "<group>"; };
 		A0037DA8371894F05F37C37A /* e-za-waa-da-sha-way-yam.m4a */ = {isa = PBXFileReference; path = "e-za-waa-da-sha-way-yam.m4a"; sourceTree = "<group>"; };
 		A0D0558661FC4EA0D526473B /* e-khwa-ral.m4a */ = {isa = PBXFileReference; path = "e-khwa-ral.m4a"; sourceTree = "<group>"; };
 		A143520545BADC0E65E42BFA /* e-sal.m4a */ = {isa = PBXFileReference; path = "e-sal.m4a"; sourceTree = "<group>"; };
@@ -942,6 +1011,7 @@
 		AC11194093DECE6CE3E2C87D /* e-zoy-aw-loor.m4a */ = {isa = PBXFileReference; path = "e-zoy-aw-loor.m4a"; sourceTree = "<group>"; };
 		AC8D7AE61FFE2F6123B0C040 /* e-da-leel.m4a */ = {isa = PBXFileReference; path = "e-da-leel.m4a"; sourceTree = "<group>"; };
 		ACCE8DACC911F725C9972E76 /* e-ya-keen-la-rey.m4a */ = {isa = PBXFileReference; path = "e-ya-keen-la-rey.m4a"; sourceTree = "<group>"; };
+		AD0CC1D92A7348FD2836EF9E /* e-byaa-wa-waa-yaast.m4a */ = {isa = PBXFileReference; path = "e-byaa-wa-waa-yaast.m4a"; sourceTree = "<group>"; };
 		AD8ED3B211D442473F11BA68 /* e-nan-dey-chi-shay-paa-kha-kral.m4a */ = {isa = PBXFileReference; path = "e-nan-dey-chi-shay-paa-kha-kral.m4a"; sourceTree = "<group>"; };
 		AE79A426BD161CD1DB6304AB /* e-za-pashto-zda-kawam.m4a */ = {isa = PBXFileReference; path = "e-za-pashto-zda-kawam.m4a"; sourceTree = "<group>"; };
 		AF1AF483553E87A35486C73E /* e-gho-kha.m4a */ = {isa = PBXFileReference; path = "e-gho-kha.m4a"; sourceTree = "<group>"; };
@@ -958,6 +1028,7 @@
 		B2A336F8334C4905D6123CFA /* e-daa-zma-plar-day.m4a */ = {isa = PBXFileReference; path = "e-daa-zma-plar-day.m4a"; sourceTree = "<group>"; };
 		B36699C1D07B24EE35681697 /* e-mung-yu.m4a */ = {isa = PBXFileReference; path = "e-mung-yu.m4a"; sourceTree = "<group>"; };
 		B427010A04B1588F0CBB92BE /* e-chaay-tsa-khey.m4a */ = {isa = PBXFileReference; path = "e-chaay-tsa-khey.m4a"; sourceTree = "<group>"; };
+		B45612BC561ADE6D3F99054B /* e-za-ti-kat-ghwaa-ram.m4a */ = {isa = PBXFileReference; path = "e-za-ti-kat-ghwaa-ram.m4a"; sourceTree = "<group>"; };
 		B48038559C480A537B794419 /* e-za-pa-taa-po-he-gam.m4a */ = {isa = PBXFileReference; path = "e-za-pa-taa-po-he-gam.m4a"; sourceTree = "<group>"; };
 		B4DD94D242CF1919A70C516A /* e-lomray.m4a */ = {isa = PBXFileReference; path = "e-lomray.m4a"; sourceTree = "<group>"; };
 		B74695AF3A8134A63B84352E /* e-o-mar.m4a */ = {isa = PBXFileReference; path = "e-o-mar.m4a"; sourceTree = "<group>"; };
@@ -986,6 +1057,7 @@
 		BE48CABCEED131E541773A87 /* e-ba-twa.m4a */ = {isa = PBXFileReference; path = "e-ba-twa.m4a"; sourceTree = "<group>"; };
 		BEDC9A7A782A0889DAF4509A /* e-dars-wa-yal.m4a */ = {isa = PBXFileReference; path = "e-dars-wa-yal.m4a"; sourceTree = "<group>"; };
 		BF74C38E6E5B23DFC6F00AFF /* e-paa-ka-wal.m4a */ = {isa = PBXFileReference; path = "e-paa-ka-wal.m4a"; sourceTree = "<group>"; };
+		BFB3BC5FD161B44A9044AF5F /* e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a */ = {isa = PBXFileReference; path = "e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a"; sourceTree = "<group>"; };
 		C10D4203C01BD0FD03B9E4FF /* e-raa-dzay-yaw-dzaay-do-day-wu-khu-ro.m4a */ = {isa = PBXFileReference; path = "e-raa-dzay-yaw-dzaay-do-day-wu-khu-ro.m4a"; sourceTree = "<group>"; };
 		C1D7E1A0213B28478F1E7FD4 /* e-takh-feef.m4a */ = {isa = PBXFileReference; path = "e-takh-feef.m4a"; sourceTree = "<group>"; };
 		C29DC733EA275331CE8A8711 /* e-la-mung-sa-ra-raa-sha.m4a */ = {isa = PBXFileReference; path = "e-la-mung-sa-ra-raa-sha.m4a"; sourceTree = "<group>"; };
@@ -1010,14 +1082,17 @@
 		CC4003F16599CDEC6E978938 /* e-shpa-mo-pa-khayr.m4a */ = {isa = PBXFileReference; path = "e-shpa-mo-pa-khayr.m4a"; sourceTree = "<group>"; };
 		CCAECD6AA12960DD6901428E /* e-tsanga-ye.m4a */ = {isa = PBXFileReference; path = "e-tsanga-ye.m4a"; sourceTree = "<group>"; };
 		CCB6BA50B59CE38397786C92 /* e-da-na-na-raa-sha.m4a */ = {isa = PBXFileReference; path = "e-da-na-na-raa-sha.m4a"; sourceTree = "<group>"; };
+		CD3CEB308B7F028AA01AEC14 /* e-wro-wro-kha-ba-rey-wa-kray.m4a */ = {isa = PBXFileReference; path = "e-wro-wro-kha-ba-rey-wa-kray.m4a"; sourceTree = "<group>"; };
 		CDD51F487F74AA2BA6D5FA94 /* e-na-ma-na-na.m4a */ = {isa = PBXFileReference; path = "e-na-ma-na-na.m4a"; sourceTree = "<group>"; };
 		CE9C084D1E80CA01EB3E4A63 /* e-daa-tsa-maa-na-la-ree.m4a */ = {isa = PBXFileReference; path = "e-daa-tsa-maa-na-la-ree.m4a"; sourceTree = "<group>"; };
 		CF73D334A993F59AD8E8358D /* e-la-kaabul.m4a */ = {isa = PBXFileReference; path = "e-la-kaabul.m4a"; sourceTree = "<group>"; };
 		CF913CB85047A3B496FC81DB /* e-sa-baa.m4a */ = {isa = PBXFileReference; path = "e-sa-baa.m4a"; sourceTree = "<group>"; };
+		CF978F16B2F5083A2B1CEB9C /* e-rogh-toon-cher-ta-day.m4a */ = {isa = PBXFileReference; path = "e-rogh-toon-cher-ta-day.m4a"; sourceTree = "<group>"; };
 		CFCAB97EFCF916CEB2FFB115 /* e-za.m4a */ = {isa = PBXFileReference; path = "e-za.m4a"; sourceTree = "<group>"; };
 		CFF355E8BE82150CA5E2FA28 /* e-za-kaar-ta-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-kaar-ta-dzam.m4a"; sourceTree = "<group>"; };
 		D1020344AFA863654DE80D5B /* PashtoApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PashtoApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D113D2F41868F9CCA341BF08 /* e-gha-lat.m4a */ = {isa = PBXFileReference; path = "e-gha-lat.m4a"; sourceTree = "<group>"; };
+		D12AD27D27865CB1A6DF0F47 /* e-ye.m4a */ = {isa = PBXFileReference; path = "e-ye.m4a"; sourceTree = "<group>"; };
 		D147C40A939CE9F093F0846C /* e-ka-lay.m4a */ = {isa = PBXFileReference; path = "e-ka-lay.m4a"; sourceTree = "<group>"; };
 		D1C7D2B1FEEAB443E7108FB8 /* e-za-baa-yad-kaar-wu-kram.m4a */ = {isa = PBXFileReference; path = "e-za-baa-yad-kaar-wu-kram.m4a"; sourceTree = "<group>"; };
 		D1E4F22E5B2BFAB239065C06 /* e-har-wradz.m4a */ = {isa = PBXFileReference; path = "e-har-wradz.m4a"; sourceTree = "<group>"; };
@@ -1033,6 +1108,7 @@
 		D7AC305E7094AA1B7238FFF5 /* e-plaar-dey-cher-ta-day.m4a */ = {isa = PBXFileReference; path = "e-plaar-dey-cher-ta-day.m4a"; sourceTree = "<group>"; };
 		D7F39AAD2A2111F06362CFC9 /* e-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a */ = {isa = PBXFileReference; path = "e-la-maa-sa-ra-mras-ta-ko-laay-shey.m4a"; sourceTree = "<group>"; };
 		D8D09CA1786F35C8092D43CE /* e-maamaa.m4a */ = {isa = PBXFileReference; path = "e-maamaa.m4a"; sourceTree = "<group>"; };
+		D8E7A0E1522FE038C06A2200 /* e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a */ = {isa = PBXFileReference; path = "e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a"; sourceTree = "<group>"; };
 		D8EACC1C643EA1D71D7B9804 /* e-da-ghar-me-do-day.m4a */ = {isa = PBXFileReference; path = "e-da-ghar-me-do-day.m4a"; sourceTree = "<group>"; };
 		D900D1E4E054C2E9C62D357E /* e-ha-gha-staa-day.m4a */ = {isa = PBXFileReference; path = "e-ha-gha-staa-day.m4a"; sourceTree = "<group>"; };
 		D94CCA8CD6DADDEF61003C2D /* e-wale-q.m4a */ = {isa = PBXFileReference; path = "e-wale-q.m4a"; sourceTree = "<group>"; };
@@ -1058,6 +1134,7 @@
 		E3EA26DA48066EE2D3ED2BD0 /* e-jor-yam.m4a */ = {isa = PBXFileReference; path = "e-jor-yam.m4a"; sourceTree = "<group>"; };
 		E41D4747E0609DBE361E1F0B /* e-da-ha-gha.m4a */ = {isa = PBXFileReference; path = "e-da-ha-gha.m4a"; sourceTree = "<group>"; };
 		E427EEE4D83973BBDF72044C /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		E4D4C0036417FEC1A4A6A01D /* e-za-kor-ta-dzam.m4a */ = {isa = PBXFileReference; path = "e-za-kor-ta-dzam.m4a"; sourceTree = "<group>"; };
 		E4F54C8C0AC65203900ABEA7 /* e-za-pa-kor-ke-yam.m4a */ = {isa = PBXFileReference; path = "e-za-pa-kor-ke-yam.m4a"; sourceTree = "<group>"; };
 		E5B1AC33F10BD547EC5958B2 /* e-kar-kay-ban-da-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-kar-kay-ban-da-ka-ra.m4a"; sourceTree = "<group>"; };
 		E70EBFB5C3E485AC37830BC4 /* e-graan.m4a */ = {isa = PBXFileReference; path = "e-graan.m4a"; sourceTree = "<group>"; };
@@ -1071,6 +1148,7 @@
 		ECD433E7083E83F61005254A /* e-da-o-nay-paay.m4a */ = {isa = PBXFileReference; path = "e-da-o-nay-paay.m4a"; sourceTree = "<group>"; };
 		ED189BB83F2AA97B72FEC9A4 /* e-daa-do-day-da.m4a */ = {isa = PBXFileReference; path = "e-daa-do-day-da.m4a"; sourceTree = "<group>"; };
 		ED21C161EE6A5D23ADEEB027 /* e-de-ta-wu-go-ra.m4a */ = {isa = PBXFileReference; path = "e-de-ta-wu-go-ra.m4a"; sourceTree = "<group>"; };
+		EDF6A9C866AC0B101CE28621 /* e-yam.m4a */ = {isa = PBXFileReference; path = "e-yam.m4a"; sourceTree = "<group>"; };
 		EE1514EEFE0E7A421D992CAA /* e-yaw-bal-pa-kaar-day.m4a */ = {isa = PBXFileReference; path = "e-yaw-bal-pa-kaar-day.m4a"; sourceTree = "<group>"; };
 		EE29101395AC9D1702069D48 /* e-xa-raghlast.m4a */ = {isa = PBXFileReference; path = "e-xa-raghlast.m4a"; sourceTree = "<group>"; };
 		EE3E8EC9A0B4D160BD6ECFA2 /* e-kho-daay-paa-maan-zhar-ba-sa-ra-wu-wee-no.m4a */ = {isa = PBXFileReference; path = "e-kho-daay-paa-maan-zhar-ba-sa-ra-wu-wee-no.m4a"; sourceTree = "<group>"; };
@@ -1083,6 +1161,7 @@
 		F0FF99691C4525D5B0491B6A /* e-na-chaay-na-shta.m4a */ = {isa = PBXFileReference; path = "e-na-chaay-na-shta.m4a"; sourceTree = "<group>"; };
 		F11F1794B2D4BFA48E3F587A /* e-maa-shoo-maan.m4a */ = {isa = PBXFileReference; path = "e-maa-shoo-maan.m4a"; sourceTree = "<group>"; };
 		F121BD4800703B9AD7CB11D8 /* e-khaala.m4a */ = {isa = PBXFileReference; path = "e-khaala.m4a"; sourceTree = "<group>"; };
+		F12FFA25129FF5A0D4FC7D92 /* e-ang-lee-see.m4a */ = {isa = PBXFileReference; path = "e-ang-lee-see.m4a"; sourceTree = "<group>"; };
 		F14F526B8662E8E6E36CCE9E /* e-nan.m4a */ = {isa = PBXFileReference; path = "e-nan.m4a"; sourceTree = "<group>"; };
 		F155B8CB2AB3935604C8EC71 /* e-tol.m4a */ = {isa = PBXFileReference; path = "e-tol.m4a"; sourceTree = "<group>"; };
 		F1EF52D63788CA1952FCECDE /* e-mi-li-yat.m4a */ = {isa = PBXFileReference; path = "e-mi-li-yat.m4a"; sourceTree = "<group>"; };
@@ -1090,7 +1169,9 @@
 		F2CBB5F45FCD9130BB289688 /* e-tar-boor.m4a */ = {isa = PBXFileReference; path = "e-tar-boor.m4a"; sourceTree = "<group>"; };
 		F39DF670067618D8EBE2D34D /* e-tso-ka-saan-raa-dzee.m4a */ = {isa = PBXFileReference; path = "e-tso-ka-saan-raa-dzee.m4a"; sourceTree = "<group>"; };
 		F3E1CE5FF7E6A4F8900C76D4 /* e-wu-dre-dal.m4a */ = {isa = PBXFileReference; path = "e-wu-dre-dal.m4a"; sourceTree = "<group>"; };
+		F427FA375803EE500165C03A /* e-kha-ba-rey.m4a */ = {isa = PBXFileReference; path = "e-kha-ba-rey.m4a"; sourceTree = "<group>"; };
 		F451F2595247341179D4DB9D /* e-khar-tsa-wal.m4a */ = {isa = PBXFileReference; path = "e-khar-tsa-wal.m4a"; sourceTree = "<group>"; };
+		F483314B3CE717D7CFC131CB /* e-na-shta.m4a */ = {isa = PBXFileReference; path = "e-na-shta.m4a"; sourceTree = "<group>"; };
 		F56859B5B7B4548C986F3DFA /* e-za-kaar-ka-wam.m4a */ = {isa = PBXFileReference; path = "e-za-kaar-ka-wam.m4a"; sourceTree = "<group>"; };
 		F5D9AD11437FBC41EB178784 /* e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da.m4a */ = {isa = PBXFileReference; path = "e-da-maa-khaam-do-day-pa-yakh-chaal-ke-da.m4a"; sourceTree = "<group>"; };
 		F5DE95182106120CAB44D0BC /* e-har-tsa.m4a */ = {isa = PBXFileReference; path = "e-har-tsa.m4a"; sourceTree = "<group>"; };
@@ -1104,6 +1185,7 @@
 		F8D93CBABAF9D9883A40A624 /* e-pakh-lan-dzay.m4a */ = {isa = PBXFileReference; path = "e-pakh-lan-dzay.m4a"; sourceTree = "<group>"; };
 		F908869B2DD9BC6D3F959D85 /* e-dzwaab.m4a */ = {isa = PBXFileReference; path = "e-dzwaab.m4a"; sourceTree = "<group>"; };
 		F9CE452EB6D513750C078C32 /* e-nan-za-der-mas-roof-yam.m4a */ = {isa = PBXFileReference; path = "e-nan-za-der-mas-roof-yam.m4a"; sourceTree = "<group>"; };
+		FA7154646D3CF7A460F8ED0C /* e-ti-kat.m4a */ = {isa = PBXFileReference; path = "e-ti-kat.m4a"; sourceTree = "<group>"; };
 		FA7CE997D1C77A5844BB1BF5 /* e-dal-ta-raa-sha.m4a */ = {isa = PBXFileReference; path = "e-dal-ta-raa-sha.m4a"; sourceTree = "<group>"; };
 		FA934E2B5D9E2395BEB20462 /* e-kota.m4a */ = {isa = PBXFileReference; path = "e-kota.m4a"; sourceTree = "<group>"; };
 		FA944D0F6FC350BCAB109045 /* e-zdakawoonkay.m4a */ = {isa = PBXFileReference; path = "e-zdakawoonkay.m4a"; sourceTree = "<group>"; };
@@ -1117,9 +1199,11 @@
 		FD470ACCFEF8581B338D2307 /* e-lag-ye-ar-zaan-ka-ra.m4a */ = {isa = PBXFileReference; path = "e-lag-ye-ar-zaan-ka-ra.m4a"; sourceTree = "<group>"; };
 		FD98607568047CA8A82217A8 /* e-so-la.m4a */ = {isa = PBXFileReference; path = "e-so-la.m4a"; sourceTree = "<group>"; };
 		FDEBF61BAB5E2294C38D564B /* e-taso-tsanga-yast.m4a */ = {isa = PBXFileReference; path = "e-taso-tsanga-yast.m4a"; sourceTree = "<group>"; };
+		FE953EB0C73FCD485AEB6821 /* e-rogh-toon-hal-ta-day.m4a */ = {isa = PBXFileReference; path = "e-rogh-toon-hal-ta-day.m4a"; sourceTree = "<group>"; };
 		FEB8067CB6AA90AACBE4577D /* e-da-khob-ko-ta.m4a */ = {isa = PBXFileReference; path = "e-da-khob-ko-ta.m4a"; sourceTree = "<group>"; };
 		FEBEF4DA2E7E79F745413032 /* e-hagay.m4a */ = {isa = PBXFileReference; path = "e-hagay.m4a"; sourceTree = "<group>"; };
 		FF4AE2B01593DE2BE013E4D6 /* e-baa-zaar.m4a */ = {isa = PBXFileReference; path = "e-baa-zaar.m4a"; sourceTree = "<group>"; };
+		FF8E7896C2DDB1D41B20E2BF /* e-ho-tal.m4a */ = {isa = PBXFileReference; path = "e-ho-tal.m4a"; sourceTree = "<group>"; };
 		FFD994F26FC8E3717190572A /* e-pukh-ta-na.m4a */ = {isa = PBXFileReference; path = "e-pukh-ta-na.m4a"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -1208,6 +1292,7 @@
 				51F525428046024811738896 /* e-al-bat-ta.m4a */,
 				3FC4C02FA7DB8DEC3F4BF440 /* e-alhamdulillah.m4a */,
 				0301223DDD8DE42EB88D4799 /* e-anaa.m4a */,
+				F12FFA25129FF5A0D4FC7D92 /* e-ang-lee-see.m4a */,
 				49677A31504271D81F457476 /* e-ar-zaan-plor.m4a */,
 				7F4A7DAA16A6120B13029EAA /* e-ar-zaan.m4a */,
 				5DF4E45B73D1A11D2B8B6B52 /* e-assalamu-alaykum.m4a */,
@@ -1216,21 +1301,25 @@
 				784BF9FB43C44675292027B4 /* e-awyaa.m4a */,
 				BE48CABCEED131E541773A87 /* e-ba-twa.m4a */,
 				661D385EF654FF69E807A6A9 /* e-baa-zaar-cher-ta-day.m4a */,
+				9F639268AB271FAA72EF092A /* e-baa-zaar-dal-ta-day.m4a */,
 				FF4AE2B01593DE2BE013E4D6 /* e-baa-zaar.m4a */,
 				160E0D84750C1A77BC0BA718 /* e-bad.m4a */,
 				71844EAD698F2BE34A73EAE4 /* e-bal-saa-yiz-la-ray.m4a */,
 				7CB1FA3B82AAFF3A6877E579 /* e-ban-da-wal.m4a */,
 				03EB7770F8B6A633268C936F /* e-bas-2.m4a */,
 				58C0297A952404EC51ABA6E7 /* e-bas-day.m4a */,
+				885D70411260735D47F7F1C5 /* e-bas.m4a */,
 				8131DBE9BE8065DA8B7F425C /* e-baxana-ghwaram.m4a */,
 				8C5BAA1C7E8611D2A0122F15 /* e-bil-kul.m4a */,
 				8FA26228A2A2DA6CC8FFBC5E /* e-boora.m4a */,
 				86DD41DEC9DCF7F74196E2F1 /* e-byaa-ba-wuweeno.m4a */,
+				AD0CC1D92A7348FD2836EF9E /* e-byaa-wa-waa-yaast.m4a */,
 				4877EA8A03AE0AEDA6873B29 /* e-byaa.m4a */,
 				22617F80D0BD3693E072F746 /* e-cha-haar-shan-ba.m4a */,
 				A6485877AD95907D4C685957 /* e-chaay-shta.m4a */,
 				B427010A04B1588F0CBB92BE /* e-chaay-tsa-khey.m4a */,
 				9353B39846F993F4C52907D6 /* e-chaay.m4a */,
+				195BA0FF7BCD9DF890995EA5 /* e-chap.m4a */,
 				A4E06481B0D4BBD3A6340CAD /* e-charga.m4a */,
 				C6749248FFF98A19D86E9BA8 /* e-chat.m4a */,
 				9312AA5C3CDAAC07F9D2DBAC /* e-chaw-kay.m4a */,
@@ -1254,11 +1343,13 @@
 				CCB6BA50B59CE38397786C92 /* e-da-na-na-raa-sha.m4a */,
 				5DE23A62055C62C3ED2DDF71 /* e-da-naas-tey-ko-ta.m4a */,
 				ECD433E7083E83F61005254A /* e-da-o-nay-paay.m4a */,
+				686B224475FC0245E97B73BA /* e-da.m4a */,
 				23383A010AE94F775A2579FF /* e-daa-a-ghos-ta-laay-sham.m4a */,
 				BE2EADD860C370110F665E5C /* e-daa-akh-lam.m4a */,
 				7C1D60DECA77D7528ED941C3 /* e-daa-chaa-dar-ta-wu-wayl.m4a */,
 				A247A03630F5F2CA44E82C5A /* e-daa-chi-shay-day.m4a */,
 				ED189BB83F2AA97B72FEC9A4 /* e-daa-do-day-da.m4a */,
+				12774B25BA281017DA3D47FF /* e-daa-khaar-day.m4a */,
 				F694F9837E48900BFDDAD9C0 /* e-daa-ma-na-da.m4a */,
 				331B3D063DE34B9A6A591D06 /* e-daa-pa-tor-rang-la-ray.m4a */,
 				17DCEB093DE973A0C0DDDC18 /* e-daa-pa-tso-day.m4a */,
@@ -1276,12 +1367,16 @@
 				46E1B1B996745848E2ABE5C5 /* e-daa-zmaa-day.m4a */,
 				1D3C2DA5AEA4C47C8CD8906F /* e-daa-zmaa-kha-dza-da.m4a */,
 				7D15BD0D12FF4BCFA64DF3E1 /* e-daa-zmaa-me-ra-day.m4a */,
+				4168C4EDE8503ED516894F63 /* e-daa.m4a */,
 				599F8871DB6CDD34C3D3D0CC /* e-daaktar-yam.m4a */,
 				FA7CE997D1C77A5844BB1BF5 /* e-dal-ta-raa-sha.m4a */,
+				92C6978F74027385183DDEB0 /* e-dal-ta-wu-dre-ga.m4a */,
+				898874F8DFDAF97762BDB5E5 /* e-dal-ta.m4a */,
 				E8F9DC09CF4CD51812635E65 /* e-dar-waa-za-ban-da-ka-ra.m4a */,
 				99B6878E9B9A207368A7EF54 /* e-dar-waa-za-khlaa-sa-ka-ra.m4a */,
 				E0DF2A5D0708E7075D92F798 /* e-dar-waa-za.m4a */,
 				BEDC9A7A782A0889DAF4509A /* e-dars-wa-yal.m4a */,
+				8B2CA76B1D70A2484B659B9A /* e-day.m4a */,
 				ED21C161EE6A5D23ADEEB027 /* e-de-ta-wu-go-ra.m4a */,
 				E14128DB781CB52FA90C0026 /* e-de-waal.m4a */,
 				43E103C35A811333873E51C4 /* e-der-graan-day.m4a */,
@@ -1317,6 +1412,7 @@
 				3837E346BC73A90558BB1164 /* e-ghar-ma.m4a */,
 				AF1AF483553E87A35486C73E /* e-gho-kha.m4a */,
 				0F8C7E432C526EC4789EBA8F /* e-ghokha-na-khoram.m4a */,
+				5E6EF0DD516173FE4A3CDD2F /* e-ghwaa-ram.m4a */,
 				A5001C9F10AD57458FDEC81B /* e-ghwag-ni-wal.m4a */,
 				E70EBFB5C3E485AC37830BC4 /* e-graan.m4a */,
 				D900D1E4E054C2E9C62D357E /* e-ha-gha-staa-day.m4a */,
@@ -1325,6 +1421,7 @@
 				CABD5A925FC6EA6B84AB1589 /* e-ha-gha-zmaa-khor-da.m4a */,
 				E03D1043D597C14704CE3470 /* e-ha-ghwee-sa-baa-raa-dzee.m4a */,
 				203BCE1D1EF3653F2CA53A21 /* e-ha-ghwee.m4a */,
+				983C72EAC7E2968A65FE2383 /* e-ha-waa-yee-da-gar.m4a */,
 				FEBEF4DA2E7E79F745413032 /* e-hagay.m4a */,
 				21EDB9D44FA71ECC88F92AAB /* e-hagha-da.m4a */,
 				944F27F7074CDA09DB85B821 /* e-hagha-day.m4a */,
@@ -1332,6 +1429,7 @@
 				5B8C87615EA5318B40CCA5B1 /* e-hagha-xa-da.m4a */,
 				30013C94754F2E32EDCB672E /* e-hagha-xa-day.m4a */,
 				35CE35A66C04A48F3C517057 /* e-hagha.m4a */,
+				72E180D1DA0CD313435E33E6 /* e-hal-ta.m4a */,
 				F5DE95182106120CAB44D0BC /* e-har-tsa.m4a */,
 				D1E4F22E5B2BFAB239065C06 /* e-har-wradz.m4a */,
 				C496D0DD219ABAD5060D2BEC /* e-hat-man.m4a */,
@@ -1340,6 +1438,8 @@
 				BC024231074352165F6AAC92 /* e-hisaab.m4a */,
 				BA4506495E8BF26DD18BB521 /* e-ho-al-bat-ta.m4a */,
 				864FCD5CBB17C969535A4F68 /* e-ho-chaay-shta.m4a */,
+				64402FC202247160C2905C2F /* e-ho-tal-cher-ta-day.m4a */,
+				FF8E7896C2DDB1D41B20E2BF /* e-ho-tal.m4a */,
 				7B12DCEA0BEED449979D39A0 /* e-ho-zma-wror-day.m4a */,
 				5E4FADA001A54E1B52DCAC1A /* e-ho.m4a */,
 				9606CE10D2D4BDDE708241FE /* e-injineer-yam.m4a */,
@@ -1375,6 +1475,7 @@
 				DD03B624924D6FA12A24639F /* e-ke-naas-tal.m4a */,
 				9E2E0FFA50C26E06B2372EB9 /* e-kee-lee.m4a */,
 				D472905C3CD958064CA8F31C /* e-kha-ba-rey-ka-wal.m4a */,
+				F427FA375803EE500165C03A /* e-kha-ba-rey.m4a */,
 				80712368E217942FE861BBF8 /* e-kha-da.m4a */,
 				A8B70D1904192FEDECA386C0 /* e-kha-wee-da-shwey.m4a */,
 				27FFD5904AB62A60E4DB5EDF /* e-kha-yam-ta.m4a */,
@@ -1386,6 +1487,7 @@
 				BAF07089658F1AAFF4A68BF2 /* e-khadza.m4a */,
 				F451F2595247341179D4DB9D /* e-khar-tsa-wal.m4a */,
 				7F73F04C03FA01B1C49AD632 /* e-khayr-day.m4a */,
+				54570F52083622FC29E27E7D /* e-khee.m4a */,
 				95AD6D51A7C2B83B284C203E /* e-khlaa-sa-wal.m4a */,
 				EE3E8EC9A0B4D160BD6ECFA2 /* e-kho-daay-paa-maan-zhar-ba-sa-ra-wu-wee-no.m4a */,
 				58A917BB24DF3B981B65C13F /* e-khoday-dey-mal-sha.m4a */,
@@ -1455,6 +1557,8 @@
 				EEEBA20E3F013F0CAF8A0F6C /* e-mor-de-tsanga-da.m4a */,
 				DC4147B9DD2A8B500B1F4AC9 /* e-mor.m4a */,
 				15F9E262A912E522D8AC7A3D /* e-mras-ta-ka-wal.m4a */,
+				4597ACB3BE24608AA6776330 /* e-mras-ta-wu-kray.m4a */,
+				66EF12D371C0AF4FAA2A7CCE /* e-mras-ta.m4a */,
 				192C52D43E5D738B42D8909A /* e-mu-ja-rad.m4a */,
 				EB944BD94ECCB0F614BD3249 /* e-mung-kor-ta-dzoo.m4a */,
 				A22BE6950963D3EC9C08B0CD /* e-mung-ni-ka-aw-a-naa-ta-dzoo.m4a */,
@@ -1465,6 +1569,7 @@
 				F0FF99691C4525D5B0491B6A /* e-na-chaay-na-shta.m4a */,
 				92CA80F9D80AC4767189B8A2 /* e-na-ha.m4a */,
 				CDD51F487F74AA2BA6D5FA94 /* e-na-ma-na-na.m4a */,
+				F483314B3CE717D7CFC131CB /* e-na-shta.m4a */,
 				9E21D368915A1B533508F0BA /* e-na-zma-zoy-day.m4a */,
 				F0CD0E123D3AD965E07A54CD /* e-na.m4a */,
 				422F1E53C78CC5E094493436 /* e-naa-wakh-ta.m4a */,
@@ -1531,6 +1636,9 @@
 				5D9ECBD13CEEBD79263BCF4B /* e-rang.m4a */,
 				00EA6D044093FBF761BDC1B5 /* e-rikh-tyaa-2.m4a */,
 				59D40B88CFDEE3427A5D52AD /* e-rikh-tyaa.m4a */,
+				CF978F16B2F5083A2B1CEB9C /* e-rogh-toon-cher-ta-day.m4a */,
+				FE953EB0C73FCD485AEB6821 /* e-rogh-toon-hal-ta-day.m4a */,
+				1E81F2FC583FD9C866DF0FEE /* e-rogh-toon.m4a */,
 				F77D2208B310B512A5B26948 /* e-roo-mee-baan-jaan.m4a */,
 				97EDF1E254836624CFEF9C37 /* e-sa-baa-ba-sa-ra-wu-wee-no.m4a */,
 				544C06AB75293B8C53F3C1A9 /* e-sa-baa-shan-ba-da.m4a */,
@@ -1538,6 +1646,7 @@
 				72450C148DE5B2D7A3F939C3 /* e-sa-haar-mo-pa-khayr.m4a */,
 				4C79DFC832CC2168F3169710 /* e-sa-haar.m4a */,
 				5C61C3786B57C03A61F266C0 /* e-sa-laam-tsan-ga-ye.m4a */,
+				8F2DEBA51364D5DD7BC91E04 /* e-sa-rak.m4a */,
 				7A80A3FB95ED102459CD22B5 /* e-saa-ni-ya.m4a */,
 				B1768B13D5E6F9B127CC16C3 /* e-saa-yiz.m4a */,
 				4D4D100E9E128D16D55122BA /* e-saaat.m4a */,
@@ -1559,6 +1668,7 @@
 				02557BEF8B9BFD5EAE6BCB67 /* e-shpaa-ras.m4a */,
 				912D917649810F6D841B5D01 /* e-shpag.m4a */,
 				397F24C0B135BC8F9DC542A1 /* e-shpeta.m4a */,
+				3D7EC883A1A9C373BE9E7874 /* e-shta.m4a */,
 				17898B9C147E18DBD842C8D5 /* e-sifr.m4a */,
 				FD98607568047CA8A82217A8 /* e-so-la.m4a */,
 				03ED44F075D0DADBB4C16BBA /* e-sta-num-tsa-day.m4a */,
@@ -1582,13 +1692,17 @@
 				19A4616E3591B67D1CA74CAA /* e-ta-sam-waa-yey.m4a */,
 				7C69DD3EB18728A00623B967 /* e-ta-ye.m4a */,
 				43781A9A025816BA5E83279D /* e-ta.m4a */,
+				108169A7DB6E08C7FCE63F0C /* e-tak-see.m4a */,
 				C1D7E1A0213B28478F1E7FD4 /* e-takh-feef.m4a */,
 				2DFD5D7C3DE1DDA71E3A18DE /* e-tal.m4a */,
 				F2CBB5F45FCD9130BB289688 /* e-tar-boor.m4a */,
+				834715773C55BFCFC97C51BB /* e-tash-naab-cher-ta-day.m4a */,
 				898CF9E8D3ECE70F5FB39C4C /* e-tash-naab.m4a */,
 				FDEBF61BAB5E2294C38D564B /* e-taso-tsanga-yast.m4a */,
+				5C16AA3428E0BD14D5843D04 /* e-taso-xa-yast.m4a */,
 				2E7191346819DE6E97D86D3D /* e-taso-yast.m4a */,
 				05CB4367B7E8240D9D531C27 /* e-taso.m4a */,
+				FA7154646D3CF7A460F8ED0C /* e-ti-kat.m4a */,
 				32326988D65AC99CEC3505A0 /* e-tlal.m4a */,
 				8DA4A9C74B7DC38569225FCC /* e-tol-kha-dee-2.m4a */,
 				BA39BBCC9E1A711C92BF8647 /* e-tol-kha-dee.m4a */,
@@ -1633,6 +1747,8 @@
 				338AD01A0ED5569FBB075E1E /* e-wradz-dey-kha-sha.m4a */,
 				802BC8C19C0290E6C191F70C /* e-wradz.m4a */,
 				FBCA3C46D707F7C36BCFE4DB /* e-wri-jey.m4a */,
+				CD3CEB308B7F028AA01AEC14 /* e-wro-wro-kha-ba-rey-wa-kray.m4a */,
+				0D5CD91BBC616FA380AA34F6 /* e-wro-wro.m4a */,
 				3327064CF60B34376A3735E3 /* e-wror.m4a */,
 				E06CBC42DEF185ADD913839A /* e-wrosta.m4a */,
 				F3E1CE5FF7E6A4F8900C76D4 /* e-wu-dre-dal.m4a */,
@@ -1645,15 +1761,19 @@
 				ACCE8DACC911F725C9972E76 /* e-ya-keen-la-rey.m4a */,
 				60AB1AE6CD553B22F69E7E43 /* e-yak-shan-ba.m4a */,
 				7FA161118B927275627F418A /* e-yakh-chaal.m4a */,
+				EDF6A9C866AC0B101CE28621 /* e-yam.m4a */,
+				932E8AB813C18CA4B6F5B954 /* e-yast.m4a */,
 				EE1514EEFE0E7A421D992CAA /* e-yaw-bal-pa-kaar-day.m4a */,
 				A57D00D8C679C8A7D2FFE73B /* e-yaw-wo-las.m4a */,
 				BC3E39045A5E37D9801C14F3 /* e-yaw.m4a */,
 				D5FBDC1731662858B183B75A /* e-yawa-baja.m4a */,
+				D12AD27D27865CB1A6DF0F47 /* e-ye.m4a */,
 				BD21ACAF90E7BE90ACAEE023 /* e-za-afghan-na-yam.m4a */,
 				6A830150FD233C518C8B5643 /* e-za-afghan-yam.m4a */,
 				9238B73FFC7DA98A0826ED50 /* e-za-afghana-yam.m4a */,
 				BDF9A828E7ADF24EF1651075 /* e-za-ba-sa-baa-raa-sham.m4a */,
 				D1C7D2B1FEEAB443E7108FB8 /* e-za-baa-yad-kaar-wu-kram.m4a */,
+				4D69BE7D088A952165C3BC1F /* e-za-baa-zaar-ta-dzam.m4a */,
 				1143C56CD6F874ED9560F5CF /* e-za-chaay-ghwaa-ram.m4a */,
 				EFB3B54E49F94E9014EBC0EB /* e-za-chaay-na-ghwaa-ram.m4a */,
 				AA1B2143B4ECA5352FA6C66B /* e-za-daa-a-khis-tal-ghwaa-ram.m4a */,
@@ -1663,6 +1783,7 @@
 				3AC78B4A7D3AEAE183604203 /* e-za-gaiz-ma-ray-jo-ra-wam.m4a */,
 				BE34316397D392AE55964CE3 /* e-za-ghwaa-ram-wee-da-sham.m4a */,
 				30067C0346F7F855E02FC52A /* e-za-ha-gha-pe-zha-nam.m4a */,
+				6B7BEF7D209BF501A2C5FD51 /* e-za-ha-waa-yee-da-gar-ta-dzam.m4a */,
 				21ABFC25DAC36327CD810BEF /* e-za-ham-daa-os-raa-paa-tse-dam.m4a */,
 				8675DB42E343A546F7D1A112 /* e-za-ham-daa-se-fikr-ka-wam.m4a */,
 				FD2D541B65039B9674678AC3 /* e-za-ham.m4a */,
@@ -1671,6 +1792,7 @@
 				CFF355E8BE82150CA5E2FA28 /* e-za-kaar-ta-dzam.m4a */,
 				09ED5C282F0018AE27BFB184 /* e-za-kah-wa-ghwaa-ram.m4a */,
 				A1D5D7BDD3781EC90733DAC5 /* e-za-kha-yam-ma-na-na.m4a */,
+				E4D4C0036417FEC1A4A6A01D /* e-za-kor-ta-dzam.m4a */,
 				DC48A5F213F196975B18D809 /* e-za-la-narwe-tsaxa-yam.m4a */,
 				6D69F4F140BE8D0DC077D0E4 /* e-za-lag-da-ma-ghwaa-ram.m4a */,
 				B77F3C3BC7ABEE84C5889476 /* e-za-lag-lag-pakh-to-waa-yam.m4a */,
@@ -1683,19 +1805,23 @@
 				C6AEAD86C44D3AA57BB01BC8 /* e-za-nan-kaar-ka-wam.m4a */,
 				8C6D42366F39B25676ADC9FF /* e-za-o-ba-ghwaa-ram.m4a */,
 				0F3EA5DD990C28F778EA1E9E /* e-za-os-dzam.m4a */,
+				BFB3BC5FD161B44A9044AF5F /* e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a */,
 				E4F54C8C0AC65203900ABEA7 /* e-za-pa-kor-ke-yam.m4a */,
 				44FCE8921683B2A0AF593D5F /* e-za-pa-pakh-lan-dzee-ke-yam.m4a */,
+				D8E7A0E1522FE038C06A2200 /* e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a */,
 				B0ABF0DDD8A7E3D63F2D0576 /* e-za-pa-roon-mas-roof-wam.m4a */,
 				B48038559C480A537B794419 /* e-za-pa-taa-po-he-gam.m4a */,
 				927D31DBAA51FDB989F06286 /* e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a */,
 				AE79A426BD161CD1DB6304AB /* e-za-pashto-zda-kawam.m4a */,
 				531D9FC279E7EBBD78965760 /* e-za-pin-dza-wisht-ka-lan-yam.m4a */,
 				FB83BB224DE051E7DC3255B8 /* e-za-por-ta-dzam.m4a */,
+				443C2D31C541988B88618EF8 /* e-za-sa-baa-baa-zaar-ta-dzam.m4a */,
 				B09632F0D18314A769CE9ECA /* e-za-sa-baa-kaar-ka-wam.m4a */,
 				8C90BBACA4FCDD58A4B0CB05 /* e-za-sa-haar-kaar-ka-wam.m4a */,
 				E122A86F1EEA483CBE4D7AD2 /* e-za-shal-ka-la-na-yam.m4a */,
 				F04B00B7D15489961895F372 /* e-za-shal-ka-lan-yam.m4a */,
 				96242068E1E827525C9B77DB /* e-za-tay-yaa-re-gam.m4a */,
+				B45612BC561ADE6D3F99054B /* e-za-ti-kat-ghwaa-ram.m4a */,
 				4FB8668D16C153435B69CC4E /* e-za-treekh-khwaa-ra-na-khwa-kha-wam.m4a */,
 				A0037DA8371894F05F37C37A /* e-za-waa-da-sha-way-yam.m4a */,
 				E7BC4795D8F0C71E069E6F89 /* e-za-wakh-tee-raa-paa-tse-dam.m4a */,
@@ -1877,6 +2003,7 @@
 				0077C55CB66F7AF66E23E4BC /* e-al-bat-ta.m4a in Resources */,
 				B9E04C67D2586E149EF732C7 /* e-alhamdulillah.m4a in Resources */,
 				26C4B6E0AA0898A80628459E /* e-anaa.m4a in Resources */,
+				8060EC892868511AAC797634 /* e-ang-lee-see.m4a in Resources */,
 				BECE750E152D029C422DF68D /* e-ar-zaan-plor.m4a in Resources */,
 				C0BFFACBB8AF7348AB09416F /* e-ar-zaan.m4a in Resources */,
 				11E73CB8D1483A23F59F942C /* e-assalamu-alaykum.m4a in Resources */,
@@ -1885,21 +2012,25 @@
 				5F049A6C58000FE45C944C36 /* e-awyaa.m4a in Resources */,
 				1426DA3908C573CDDEEABC24 /* e-ba-twa.m4a in Resources */,
 				47D096D2772C536D82715CE2 /* e-baa-zaar-cher-ta-day.m4a in Resources */,
+				20F51A5783841F184A65370E /* e-baa-zaar-dal-ta-day.m4a in Resources */,
 				2A661F88CD547E49626DCCC2 /* e-baa-zaar.m4a in Resources */,
 				B479C4679F43CD5D3FCBAF36 /* e-bad.m4a in Resources */,
 				8D8E6BE4FA71D8C0A6D3EF0D /* e-bal-saa-yiz-la-ray.m4a in Resources */,
 				E77514EC3A6E9F179AC24A56 /* e-ban-da-wal.m4a in Resources */,
 				E8AA449968579F7FCFEE56BB /* e-bas-2.m4a in Resources */,
 				EEA7B7A3DD8F529D007279FF /* e-bas-day.m4a in Resources */,
+				B13741182D2F585CD61C5215 /* e-bas.m4a in Resources */,
 				9D20A2B24783201D03D5BDDF /* e-baxana-ghwaram.m4a in Resources */,
 				D5149F9E22376DD98491DDDD /* e-bil-kul.m4a in Resources */,
 				F2DA3B4273CFE72224AD8CF1 /* e-boora.m4a in Resources */,
 				0468767E747D6A7DAD457CD6 /* e-byaa-ba-wuweeno.m4a in Resources */,
+				F078108C3E992AFC12D91BCA /* e-byaa-wa-waa-yaast.m4a in Resources */,
 				4B8B32E345008B3C35B3A71B /* e-byaa.m4a in Resources */,
 				8FC3432E1F66416B25B2FE20 /* e-cha-haar-shan-ba.m4a in Resources */,
 				4C6141D5F16DCB67C4637772 /* e-chaay-shta.m4a in Resources */,
 				909768AE881D37D1D44F9CE6 /* e-chaay-tsa-khey.m4a in Resources */,
 				504A1415E86ED6319730A031 /* e-chaay.m4a in Resources */,
+				60DD8E739E74B5A01C1DA0D6 /* e-chap.m4a in Resources */,
 				D44CE2C9578D87F45E85FF71 /* e-charga.m4a in Resources */,
 				4B8AAD2680C4D81606246DEE /* e-chat.m4a in Resources */,
 				5B20943FDEF2F21717EA0C21 /* e-chaw-kay.m4a in Resources */,
@@ -1923,11 +2054,13 @@
 				8124164A9A642AE0829D0693 /* e-da-na-na-raa-sha.m4a in Resources */,
 				53088B9F54643DD66C32F45C /* e-da-naas-tey-ko-ta.m4a in Resources */,
 				27290D6208934DD4716CC669 /* e-da-o-nay-paay.m4a in Resources */,
+				094CA95187AC80779DD7B45E /* e-da.m4a in Resources */,
 				122932B5F1BA3C670369E483 /* e-daa-a-ghos-ta-laay-sham.m4a in Resources */,
 				DC9E209DB0C330E76C165861 /* e-daa-akh-lam.m4a in Resources */,
 				259C2A400C917DB77E71DDC8 /* e-daa-chaa-dar-ta-wu-wayl.m4a in Resources */,
 				506870102C0E3AA62A2D7DC8 /* e-daa-chi-shay-day.m4a in Resources */,
 				7C0A0B1EEF5604F3B61FF4AC /* e-daa-do-day-da.m4a in Resources */,
+				6266B4CFEDA1E70D10858FC4 /* e-daa-khaar-day.m4a in Resources */,
 				8752F6D39B771B794DAAB3D1 /* e-daa-ma-na-da.m4a in Resources */,
 				A742E9A8F5B61CE3903A08ED /* e-daa-pa-tor-rang-la-ray.m4a in Resources */,
 				28967C402D1E9ED2B875E45C /* e-daa-pa-tso-day.m4a in Resources */,
@@ -1945,12 +2078,16 @@
 				9D34AB0B9E97D309ECAAC721 /* e-daa-zmaa-day.m4a in Resources */,
 				0E4C458464A3F0FA58E671D2 /* e-daa-zmaa-kha-dza-da.m4a in Resources */,
 				68D1FBA6C35F591351E92E15 /* e-daa-zmaa-me-ra-day.m4a in Resources */,
+				4D376DB5D1D1EAC1FCC18765 /* e-daa.m4a in Resources */,
 				2B16B8C478BD39E2725ABC1D /* e-daaktar-yam.m4a in Resources */,
 				FE0B3214A001F7F6F152D4BF /* e-dal-ta-raa-sha.m4a in Resources */,
+				62056536F714469C1B974077 /* e-dal-ta-wu-dre-ga.m4a in Resources */,
+				0F048E18C688D6C32035DFF9 /* e-dal-ta.m4a in Resources */,
 				931DB24D8FA8B32D6D70197D /* e-dar-waa-za-ban-da-ka-ra.m4a in Resources */,
 				EB454BDB57338C05E415875B /* e-dar-waa-za-khlaa-sa-ka-ra.m4a in Resources */,
 				C28B4ABF51F0999FEFF75867 /* e-dar-waa-za.m4a in Resources */,
 				2C503E55D4BBBEB0CCB2BCE2 /* e-dars-wa-yal.m4a in Resources */,
+				2B662394EE7DA4B037FF91E0 /* e-day.m4a in Resources */,
 				871302A0099DE083C1C693F7 /* e-de-ta-wu-go-ra.m4a in Resources */,
 				AEF8B19DF65B98B0CC6A6DF2 /* e-de-waal.m4a in Resources */,
 				3EA8BBCE16654523A40CFA9F /* e-der-graan-day.m4a in Resources */,
@@ -1986,6 +2123,7 @@
 				AB33E5178E53702120D0415B /* e-ghar-ma.m4a in Resources */,
 				AA1EFF0C4F16DA2787207AFF /* e-gho-kha.m4a in Resources */,
 				AED8B24811C4D54D12B67D7D /* e-ghokha-na-khoram.m4a in Resources */,
+				1AD20C6243696FA59753A812 /* e-ghwaa-ram.m4a in Resources */,
 				412E510362285606BFA90E23 /* e-ghwag-ni-wal.m4a in Resources */,
 				97081831B36C0FBA8DF176D3 /* e-graan.m4a in Resources */,
 				9C2CCED81DB1A62DA5688267 /* e-ha-gha-staa-day.m4a in Resources */,
@@ -1994,6 +2132,7 @@
 				62C80FF956ED6210587A2D22 /* e-ha-gha-zmaa-khor-da.m4a in Resources */,
 				DA54956D7E381D798D45BE3F /* e-ha-ghwee-sa-baa-raa-dzee.m4a in Resources */,
 				A672AB0B0F2885A01ECFD076 /* e-ha-ghwee.m4a in Resources */,
+				AF2A3767630CCE1C9E6C589C /* e-ha-waa-yee-da-gar.m4a in Resources */,
 				A91F1A487855DDF75BF9846D /* e-hagay.m4a in Resources */,
 				47FEBC923F5EEDF873DA91DB /* e-hagha-da.m4a in Resources */,
 				EC9314E9230F86569065337D /* e-hagha-day.m4a in Resources */,
@@ -2001,6 +2140,7 @@
 				D695ECDDC8914C4FEF643B3D /* e-hagha-xa-da.m4a in Resources */,
 				ACC1187BC3B6C16844403B88 /* e-hagha-xa-day.m4a in Resources */,
 				3D594F164C33C6731F26D798 /* e-hagha.m4a in Resources */,
+				BBF7ADFB81EF5A7104B2D01A /* e-hal-ta.m4a in Resources */,
 				51BFB3B96B26C6C5F90C3F20 /* e-har-tsa.m4a in Resources */,
 				06320E3F0339FAF4CE7AE2AA /* e-har-wradz.m4a in Resources */,
 				3432084BE64B1649F920D659 /* e-hat-man.m4a in Resources */,
@@ -2009,6 +2149,8 @@
 				73197A0D0A51FBED2F080E17 /* e-hisaab.m4a in Resources */,
 				4DCA0A60D043CC88176D30E1 /* e-ho-al-bat-ta.m4a in Resources */,
 				856575ACF3DB94F986F16392 /* e-ho-chaay-shta.m4a in Resources */,
+				35653CE5C69960A078A1FA0C /* e-ho-tal-cher-ta-day.m4a in Resources */,
+				091540D47FD51BDA89301479 /* e-ho-tal.m4a in Resources */,
 				4AF8EB27CFA50DD9E8EFB47C /* e-ho-zma-wror-day.m4a in Resources */,
 				FA7282962D28A1AE9122E0EA /* e-ho.m4a in Resources */,
 				D669918DE6280068A891B892 /* e-injineer-yam.m4a in Resources */,
@@ -2044,6 +2186,7 @@
 				F6AB244486F708C3945A1C08 /* e-ke-naas-tal.m4a in Resources */,
 				F21677356E445EC96583A4F0 /* e-kee-lee.m4a in Resources */,
 				F4C5C27079342415A38BCCFD /* e-kha-ba-rey-ka-wal.m4a in Resources */,
+				E61A36F0C0FD967E2506E14E /* e-kha-ba-rey.m4a in Resources */,
 				7E13578B0CBBD8E1C0492204 /* e-kha-da.m4a in Resources */,
 				FFCD4B17A9A93A1D2E922415 /* e-kha-wee-da-shwey.m4a in Resources */,
 				73C6595FCE367389E7BA3B09 /* e-kha-yam-ta.m4a in Resources */,
@@ -2055,6 +2198,7 @@
 				531AA25D2B730A33BE35D5C8 /* e-khadza.m4a in Resources */,
 				72F2549D1D0B229916EAF010 /* e-khar-tsa-wal.m4a in Resources */,
 				974733C2D210D52C9E7DBBFB /* e-khayr-day.m4a in Resources */,
+				3FDCF09104D024ECBE737BF1 /* e-khee.m4a in Resources */,
 				B61B5217C9DA2DFC4C3A0AB7 /* e-khlaa-sa-wal.m4a in Resources */,
 				CA642DB82C48957764AF16B6 /* e-kho-daay-paa-maan-zhar-ba-sa-ra-wu-wee-no.m4a in Resources */,
 				68F98412B59833932A0A3910 /* e-khoday-dey-mal-sha.m4a in Resources */,
@@ -2124,6 +2268,8 @@
 				06F9AEE83E3FF0EF25DE6006 /* e-mor-de-tsanga-da.m4a in Resources */,
 				0BE0B51A28272870D9B1306C /* e-mor.m4a in Resources */,
 				9AAC108FFDD8AFA3FF2D32B4 /* e-mras-ta-ka-wal.m4a in Resources */,
+				8298BE9571A4567FEBB32CE4 /* e-mras-ta-wu-kray.m4a in Resources */,
+				D0415AD5FCCB94818335D1BF /* e-mras-ta.m4a in Resources */,
 				9CEF3957C0919BAF9803581A /* e-mu-ja-rad.m4a in Resources */,
 				F2B770133167C11EF1068073 /* e-mung-kor-ta-dzoo.m4a in Resources */,
 				BB191772E489E48E64EB2A4E /* e-mung-ni-ka-aw-a-naa-ta-dzoo.m4a in Resources */,
@@ -2134,6 +2280,7 @@
 				7E5E855B31BBCD39FEBAB175 /* e-na-chaay-na-shta.m4a in Resources */,
 				61E5635A0C5E6CBF7EB36E59 /* e-na-ha.m4a in Resources */,
 				E23444061687958C736BE328 /* e-na-ma-na-na.m4a in Resources */,
+				556351CEB325CA3272F86F9D /* e-na-shta.m4a in Resources */,
 				4C6B0236B1A94B49C4084977 /* e-na-zma-zoy-day.m4a in Resources */,
 				9AFF94A423C19F998CD2F428 /* e-na.m4a in Resources */,
 				28349D040E8EE8F0312E0695 /* e-naa-wakh-ta.m4a in Resources */,
@@ -2200,6 +2347,9 @@
 				11CEB44F4D367128221B238A /* e-rang.m4a in Resources */,
 				730C8936B90888A7EABE6CF3 /* e-rikh-tyaa-2.m4a in Resources */,
 				6A58AE94CA8598D4B2A40CEB /* e-rikh-tyaa.m4a in Resources */,
+				BD3DAD7E7CE102F090281E43 /* e-rogh-toon-cher-ta-day.m4a in Resources */,
+				8ECA2431DB09DCC750F48676 /* e-rogh-toon-hal-ta-day.m4a in Resources */,
+				79A7D2F30E9531F849668B69 /* e-rogh-toon.m4a in Resources */,
 				8841193F5E2A6F42A4202B02 /* e-roo-mee-baan-jaan.m4a in Resources */,
 				02139B55CEF77EFD7B2DE223 /* e-sa-baa-ba-sa-ra-wu-wee-no.m4a in Resources */,
 				E623FA443554F9153ADBCD46 /* e-sa-baa-shan-ba-da.m4a in Resources */,
@@ -2207,6 +2357,7 @@
 				47F521B38A7F511F413A298B /* e-sa-haar-mo-pa-khayr.m4a in Resources */,
 				6BE976EF360A510EA8452086 /* e-sa-haar.m4a in Resources */,
 				3689D9ED419D2BB98CE357CD /* e-sa-laam-tsan-ga-ye.m4a in Resources */,
+				C07F756747DE9FE7B3BEC7EC /* e-sa-rak.m4a in Resources */,
 				A5E79335E93A4751D959FE8D /* e-saa-ni-ya.m4a in Resources */,
 				3B5FBFD6129FD65556039403 /* e-saa-yiz.m4a in Resources */,
 				308ACF0C4A725BF1FC7B2E37 /* e-saaat.m4a in Resources */,
@@ -2228,6 +2379,7 @@
 				2A35B20C7A4CD075A9A92FCD /* e-shpaa-ras.m4a in Resources */,
 				679473146DA65E6935204DAD /* e-shpag.m4a in Resources */,
 				B569C52866096F9046144937 /* e-shpeta.m4a in Resources */,
+				9A6E29D9558E4423C02BE435 /* e-shta.m4a in Resources */,
 				7AAD0A1AAF70EF35957988A2 /* e-sifr.m4a in Resources */,
 				51A8F497B8D34BABC5819A45 /* e-so-la.m4a in Resources */,
 				4D610460A097DEF1AB4E90D6 /* e-sta-num-tsa-day.m4a in Resources */,
@@ -2251,13 +2403,17 @@
 				05BEC1CF0FD642D341B2AF13 /* e-ta-sam-waa-yey.m4a in Resources */,
 				BC919BD6891CE7B0B0D9EAF7 /* e-ta-ye.m4a in Resources */,
 				1F83E77C390B818C4E8672C0 /* e-ta.m4a in Resources */,
+				408CC29415C7FB8C3496B0A6 /* e-tak-see.m4a in Resources */,
 				9C139E96D765B19F5022702E /* e-takh-feef.m4a in Resources */,
 				12094D8680F63EE6CACC0F07 /* e-tal.m4a in Resources */,
 				FB0E3EE98281384FC4B56412 /* e-tar-boor.m4a in Resources */,
+				7D68FC5A9C214359D281A8E5 /* e-tash-naab-cher-ta-day.m4a in Resources */,
 				C246C9AEE441C119F5D74254 /* e-tash-naab.m4a in Resources */,
 				723449F0906ECDFB12648328 /* e-taso-tsanga-yast.m4a in Resources */,
+				4B2EEE52A7577193977C1FB2 /* e-taso-xa-yast.m4a in Resources */,
 				1CA01F703186AF0B3F164FFF /* e-taso-yast.m4a in Resources */,
 				C5B6B996FB3E353257C73D74 /* e-taso.m4a in Resources */,
+				F0A12846766E9AB1D3E1F8C1 /* e-ti-kat.m4a in Resources */,
 				FBC3492998E2C507200F0FFE /* e-tlal.m4a in Resources */,
 				57D4C117DDEAD1AC1ADAB3CD /* e-tol-kha-dee-2.m4a in Resources */,
 				B6B4487D247B970B09044D19 /* e-tol-kha-dee.m4a in Resources */,
@@ -2302,6 +2458,8 @@
 				8920FFA736300F24E83F4DB6 /* e-wradz-dey-kha-sha.m4a in Resources */,
 				E703592F87B83996BDD6B0E4 /* e-wradz.m4a in Resources */,
 				E7794B407A321ADAB01AE4FD /* e-wri-jey.m4a in Resources */,
+				224850C3D121EF4A2084A0E9 /* e-wro-wro-kha-ba-rey-wa-kray.m4a in Resources */,
+				FAF6D00CF15CF90955EE4003 /* e-wro-wro.m4a in Resources */,
 				17CEF604C74638764E39F14C /* e-wror.m4a in Resources */,
 				05D6B8F5A3C61088987DF1C6 /* e-wrosta.m4a in Resources */,
 				A68DEF9BB203A9C47234E229 /* e-wu-dre-dal.m4a in Resources */,
@@ -2314,15 +2472,19 @@
 				9F051A7A641EE9B83C12DC34 /* e-ya-keen-la-rey.m4a in Resources */,
 				A3C568F093A7BADDE06A5F5E /* e-yak-shan-ba.m4a in Resources */,
 				CD9FA77DEC8CC30B8666A132 /* e-yakh-chaal.m4a in Resources */,
+				3EC02E188A7306B283CBF258 /* e-yam.m4a in Resources */,
+				73466C81BFB1C09F73120600 /* e-yast.m4a in Resources */,
 				F8DB56990AA8B2A7C6960C67 /* e-yaw-bal-pa-kaar-day.m4a in Resources */,
 				DE1FD899B476C2CD5BF0A417 /* e-yaw-wo-las.m4a in Resources */,
 				AC2D9E6A727C4746B1710CBD /* e-yaw.m4a in Resources */,
 				EF52A3831C7D35060A7BFCA0 /* e-yawa-baja.m4a in Resources */,
+				16549245D77AA0C82E958778 /* e-ye.m4a in Resources */,
 				9A550BE23B403A9829537296 /* e-za-afghan-na-yam.m4a in Resources */,
 				509A1ACA4678AB1260BCD4A0 /* e-za-afghan-yam.m4a in Resources */,
 				2C44472725DE6D049599AC64 /* e-za-afghana-yam.m4a in Resources */,
 				12FD6FB67CFFFAC8E9D948D6 /* e-za-ba-sa-baa-raa-sham.m4a in Resources */,
 				9E9886C210587A26428AD629 /* e-za-baa-yad-kaar-wu-kram.m4a in Resources */,
+				90C9C557F71266EEF4AF0840 /* e-za-baa-zaar-ta-dzam.m4a in Resources */,
 				0A7578B657F2AB300AA99C9C /* e-za-chaay-ghwaa-ram.m4a in Resources */,
 				2050DE5921CB2AD74113497A /* e-za-chaay-na-ghwaa-ram.m4a in Resources */,
 				0933C082236762686F4CDB98 /* e-za-daa-a-khis-tal-ghwaa-ram.m4a in Resources */,
@@ -2332,6 +2494,7 @@
 				60B2D1D324D7BB068400E1FD /* e-za-gaiz-ma-ray-jo-ra-wam.m4a in Resources */,
 				1575EEC3CBC32A9629B0C6F4 /* e-za-ghwaa-ram-wee-da-sham.m4a in Resources */,
 				95E3006C89DC3D2B75E3C5C5 /* e-za-ha-gha-pe-zha-nam.m4a in Resources */,
+				9FB363C44E28AACFBAC8B632 /* e-za-ha-waa-yee-da-gar-ta-dzam.m4a in Resources */,
 				20B21F6D6311852FB41A89BB /* e-za-ham-daa-os-raa-paa-tse-dam.m4a in Resources */,
 				3689276D9B56BD1C74964DA1 /* e-za-ham-daa-se-fikr-ka-wam.m4a in Resources */,
 				302E09D5373B26EBB8F4EE4D /* e-za-ham.m4a in Resources */,
@@ -2340,6 +2503,7 @@
 				69E5BB923FD28D5039709B04 /* e-za-kaar-ta-dzam.m4a in Resources */,
 				029BCC6125284471F4AED1F9 /* e-za-kah-wa-ghwaa-ram.m4a in Resources */,
 				3EC441EA34DC877C30DDA0DE /* e-za-kha-yam-ma-na-na.m4a in Resources */,
+				85B2921620DD4DEAE8CFF326 /* e-za-kor-ta-dzam.m4a in Resources */,
 				474ED1CDAC5D26C81D903FB6 /* e-za-la-narwe-tsaxa-yam.m4a in Resources */,
 				97C1622CCA6D576CD8BB0D17 /* e-za-lag-da-ma-ghwaa-ram.m4a in Resources */,
 				BF0C43F0BF6EA5AF6AB785A8 /* e-za-lag-lag-pakh-to-waa-yam.m4a in Resources */,
@@ -2352,19 +2516,23 @@
 				EDB8477829F3F488F982B8A4 /* e-za-nan-kaar-ka-wam.m4a in Resources */,
 				CA5F09B44DCC276C0E50765E /* e-za-o-ba-ghwaa-ram.m4a in Resources */,
 				3DF5EE990C19F584129B57C8 /* e-za-os-dzam.m4a in Resources */,
+				EE29C9CDFED07E79EBEA5042 /* e-za-pa-ang-lee-see-kha-ba-rey-ka-wam.m4a in Resources */,
 				9E2D1B16E7B2FA844BE49CD8 /* e-za-pa-kor-ke-yam.m4a in Resources */,
 				64FD18106E5A6C36E38A574B /* e-za-pa-pakh-lan-dzee-ke-yam.m4a in Resources */,
+				0AADCA4313C43DCD6B5D04F5 /* e-za-pa-pakh-to-kha-ba-rey-ka-wam.m4a in Resources */,
 				E6A0BA82AD5D6B23A9F26B89 /* e-za-pa-roon-mas-roof-wam.m4a in Resources */,
 				8285088E13E4AB8A1B94283C /* e-za-pa-taa-po-he-gam.m4a in Resources */,
 				8072EA970764D13C40D468C0 /* e-za-pakh-to-kha-na-sham-wa-ye-laay.m4a in Resources */,
 				0C6F3D54174AD3E8AA0C6CD5 /* e-za-pashto-zda-kawam.m4a in Resources */,
 				A4553916FE9EDD50FB8DDFC7 /* e-za-pin-dza-wisht-ka-lan-yam.m4a in Resources */,
 				893E946745F6577314420FA7 /* e-za-por-ta-dzam.m4a in Resources */,
+				177210BE0140E0802397F8F3 /* e-za-sa-baa-baa-zaar-ta-dzam.m4a in Resources */,
 				5D0095C1429876E6B5DDFAAC /* e-za-sa-baa-kaar-ka-wam.m4a in Resources */,
 				DC7DFC43342B46BAA7A9A9F5 /* e-za-sa-haar-kaar-ka-wam.m4a in Resources */,
 				318619297C113793D3C7C7A1 /* e-za-shal-ka-la-na-yam.m4a in Resources */,
 				568BE4CC9AD0579C174ACC8F /* e-za-shal-ka-lan-yam.m4a in Resources */,
 				B3429C3D35DDF477ABF17FD0 /* e-za-tay-yaa-re-gam.m4a in Resources */,
+				02C1B1C1B5D9679B9F900C32 /* e-za-ti-kat-ghwaa-ram.m4a in Resources */,
 				0D12F5532B4458FF7807050E /* e-za-treekh-khwaa-ra-na-khwa-kha-wam.m4a in Resources */,
 				99E3DB8CA9BC892B2FEA2B83 /* e-za-waa-da-sha-way-yam.m4a in Resources */,
 				06CABDE363106C21E70B9748 /* e-za-wakh-tee-raa-paa-tse-dam.m4a in Resources */,

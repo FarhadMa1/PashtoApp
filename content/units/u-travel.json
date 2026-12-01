@@ -121,9 +121,9 @@
     {
       "id": "e-graan",
       "kind": "word",
-      "pashto": "ګران",
-      "translit": "grān",
-      "pronunciation": "graan",
+      "pashto": "قیمتي",
+      "translit": "qemā́tī",
+      "pronunciation": "qe-MAA-ti",
       "en": "Expensive",
       "usage": null,
       "pronunciationNote": null,
@@ -134,8 +134,8 @@
       "verification": {
         "status": "verified",
         "checkedBy": "Farhad",
-        "checkedOn": "2026-11-09",
-        "comment": "Bekreftet av Farhad 9. november 2026."
+        "checkedOn": "2026-12-01",
+        "comment": "Approved by Farhad on 2026-12-01."
       },
       "level": 2,
       "dialect": "eastern",
@@ -328,9 +328,9 @@
     {
       "id": "e-der-graan-day",
       "kind": "phrase",
-      "pashto": "ډېر ګران دی",
-      "translit": "ḍer grān day",
-      "pronunciation": "der graan day",
+      "pashto": "ډېر قیمتي دی",
+      "translit": "ḍer qemā́tī day",
+      "pronunciation": "der qe-MAA-ti day",
       "en": "It's too expensive",
       "usage": null,
       "pronunciationNote": "ډ: d with the tongue tip curled back.",
@@ -341,8 +341,8 @@
       "verification": {
         "status": "verified",
         "checkedBy": "Farhad",
-        "checkedOn": "2026-11-09",
-        "comment": "Bekreftet av Farhad 9. november 2026."
+        "checkedOn": "2026-12-01",
+        "comment": "Approved by Farhad on 2026-12-01."
       },
       "level": 2,
       "dialect": "eastern",
