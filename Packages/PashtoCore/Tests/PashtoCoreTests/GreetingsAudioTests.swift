@@ -17,7 +17,7 @@ struct GreetingsAudioTests {
             .filter { $0.pathExtension == "m4a" }
             .map { $0.deletingPathExtension().lastPathComponent }
             .sorted()
-        #expect(names.count == 524)
+        #expect(names.count == 566)
         for name in names {
             let id = try #require(ItemID(rawValue: name))
             let found = try #require(GreetingsAudio.url(for: id, in: directory))

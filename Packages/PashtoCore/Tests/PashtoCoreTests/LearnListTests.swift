@@ -276,7 +276,7 @@ struct LearnListTests {
         for name in names {
             ids.insert(try #require(ItemID(rawValue: name)))
         }
-        #expect(ids.count == 524)
+        #expect(ids.count == 566)
         return ids
     }
 

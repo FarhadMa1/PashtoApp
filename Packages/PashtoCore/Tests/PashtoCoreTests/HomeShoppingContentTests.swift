@@ -189,7 +189,7 @@ struct HomeShoppingContentTests {
             .filter { $0.pathExtension == "m4a" }
             .map { $0.deletingPathExtension().lastPathComponent }
         #expect(Set(names).count == names.count)
-        #expect(names.count == 524)
+        #expect(names.count == 566)
     }
 
     @Test func homeAndShoppingLessonsFollowTheCategoryPattern() throws {

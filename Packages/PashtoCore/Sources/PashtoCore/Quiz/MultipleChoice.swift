@@ -223,6 +223,9 @@ enum QuizSchedule {
 /// first. Earlier lessons in the unit are used only when that level runs out,
 /// and earlier units only after that. The same generator then shuffles the
 /// options, so the correct answer is not stuck in one slot.
+///
+/// No two options share Pashto. A listening question plays that spelling, so
+/// another option with the same Pashto would also be correct.
 enum ChoiceBuilder {
     static func make(
         _ kind: TaskKind,
@@ -250,6 +253,9 @@ enum ChoiceBuilder {
         let ranked = Distractors.candidates(for: target, in: context)
         var distractors: [QuizOption] = []
         var seenKeys = [answerKey(for: kind, text: correctText)]
+        // Listening plays the Pashto. Any other option with that same spelling
+        // would also be correct, so the whole question keeps one Pashto each.
+        var seenPashto = [Normalization.nfc(target.pashto)]
         let levels: [DistractorSource] = [.sameLesson, .earlierLessonInUnit, .earlierUnit]
         for level in levels where distractors.count < 3 {
             var pool: [(item: ContentItem, text: String)] = []
@@ -258,6 +264,8 @@ enum ChoiceBuilder {
                 guard let text = answer(for: kind, item: item) else { continue }
                 let key = answerKey(for: kind, text: text)
                 guard !seenKeys.contains(key) else { continue }
+                let pashtoKey = Normalization.nfc(item.pashto)
+                guard !seenPashto.contains(pashtoKey) else { continue }
                 pool.append((item, text))
             }
             while distractors.count < 3, !pool.isEmpty {
@@ -265,9 +273,12 @@ enum ChoiceBuilder {
                 let picked = pool.remove(at: index)
                 let key = answerKey(for: kind, text: picked.text)
                 guard !seenKeys.contains(key) else { continue }
+                let pashtoKey = Normalization.nfc(picked.item.pashto)
+                guard !seenPashto.contains(pashtoKey) else { continue }
                 if YouAreForms.clash(picked.item.id, target.id) { continue }
                 if distractors.contains(where: { YouAreForms.clash(picked.item.id, $0.itemID) }) { continue }
                 seenKeys.append(key)
+                seenPashto.append(pashtoKey)
                 distractors.append(QuizOption(itemID: picked.item.id, text: picked.text))
             }
         }
