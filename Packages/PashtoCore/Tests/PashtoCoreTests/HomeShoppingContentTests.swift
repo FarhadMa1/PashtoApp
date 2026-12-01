@@ -156,8 +156,8 @@ struct HomeShoppingContentTests {
 
         let expensive = try #require(items["e-graan"])
         #expect(expensive.pashto == "قیمتي")
-        #expect(expensive.pronunciation == "qee-ma-TEE")
-        #expect(expensive.translit == "qīmatī́")
+        #expect(expensive.pronunciation == "qe-MAA-ti")
+        #expect(expensive.translit == "qemā́tī")
         #expect(expensive.en == "Expensive")
         let priceWord = try #require(items["e-qee-mat"])
         #expect(priceWord.pashto == "قیمت")
@@ -176,8 +176,8 @@ struct HomeShoppingContentTests {
 
         let tooMuch = try #require(items["e-der-graan-day"])
         #expect(tooMuch.pashto == "ډېر قیمتي دی")
-        #expect(tooMuch.pronunciation == "der qee-ma-TEE day")
-        #expect(tooMuch.translit == "ḍer qīmatī́ day")
+        #expect(tooMuch.pronunciation == "der qe-MAA-ti day")
+        #expect(tooMuch.translit == "ḍer qemā́tī day")
         #expect(tooMuch.en == "It's too expensive")
 
         let whereMarket = try #require(items["e-baa-zaar-cher-ta-day"])
@@ -443,7 +443,7 @@ struct HomeShoppingContentTests {
         Row(id: "e-za-por-ta-dzam", kind: .phrase, en: "I'm going upstairs.", pashto: "زه پورته ځم", pronunciation: "za POR-ta dzam", translit: "za pór-ta dzam"),
         Row(id: "e-pa-tash-naab-ke-tsok-shta", kind: .phrase, en: "The bathroom is occupied.", pashto: "په تشناب کې څوک شته", pronunciation: "pa tash-NAAB ke tsok shta", translit: "pa tash-nā́b ke tsok shta"),
         Row(id: "e-ma-ghaa-za", kind: .word, en: "Store", pashto: "مغازه", pronunciation: "ma-ghaa-ZA", translit: "ma-ghā-zá"),
-        Row(id: "e-qee-mat", kind: .word, en: "Price", pashto: "قیمت", pronunciation: "qee-MAT", translit: "qī-mát"),
+        Row(id: "e-qee-mat", kind: .word, en: "Price", pashto: "قیمت", pronunciation: "qe-MAT", translit: "qemát"),
         Row(id: "e-nagh-de-pay-se", kind: .word, en: "Cash", pashto: "نغدې پیسې", pronunciation: "nagh-DE pay-SE", translit: "nagh-dé pay-sé"),
         Row(id: "e-kaart", kind: .word, en: "Card", pashto: "کارت", pronunciation: "kaart", translit: "kārt"),
         Row(id: "e-takh-feef", kind: .word, en: "Discount", pashto: "تخفیف", pronunciation: "takh-FEEF", translit: "takh-fī́f"),

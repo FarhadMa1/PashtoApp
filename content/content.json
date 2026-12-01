@@ -5580,8 +5580,8 @@
       "kind" : "word",
       "level" : 2,
       "pashto" : "قیمتي",
-      "pronunciation" : "qee-ma-TEE",
-      "translit" : "qīmatī́",
+      "pronunciation" : "qe-MAA-ti",
+      "translit" : "qemā́tī",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-12-01",
@@ -5738,9 +5738,9 @@
       "kind" : "phrase",
       "level" : 2,
       "pashto" : "ډېر قیمتي دی",
-      "pronunciation" : "der qee-ma-TEE day",
+      "pronunciation" : "der qe-MAA-ti day",
       "pronunciationNote" : "ډ: d with the tongue tip curled back.",
-      "translit" : "ḍer qīmatī́ day",
+      "translit" : "ḍer qemā́tī day",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-12-01",
@@ -10702,8 +10702,8 @@
       "kind" : "word",
       "level" : 2,
       "pashto" : "قیمت",
-      "pronunciation" : "qee-MAT",
-      "translit" : "qī-mát",
+      "pronunciation" : "qe-MAT",
+      "translit" : "qemát",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-28",
