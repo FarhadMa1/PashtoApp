@@ -2331,7 +2331,7 @@
       "pashto" : "سلام",
       "pronunciation" : "sa-LAAM",
       "translit" : "salā́m",
-      "usage" : "common greeting",
+      "usage" : "Common greeting",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2350,7 +2350,7 @@
       "pronunciation" : "as-sa-LAAM a-lay-KOOM",
       "pronunciationNote" : "ع is not pronounced as a separate sound in Pashto.",
       "translit" : "as-salā́m alaykúm",
-      "usage" : "formal greeting",
+      "usage" : "Formal greeting",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2370,7 +2370,7 @@
       "pronunciationNote" : "ع is not pronounced as a separate sound in Pashto.",
       "responseTo" : "e-assalamu-alaykum",
       "translit" : "wa-alaykúm as-salā́m",
-      "usage" : "reply to as-salām alaykum",
+      "usage" : "Reply to as-salām alaykum",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2389,7 +2389,7 @@
       "pronunciation" : "STA-ray ma shey",
       "pronunciationNote" : "ړ: tongue tip curled back and flicked forward, like a quick r.",
       "translit" : "stə́ṛay ma še",
-      "usage" : "lit. may you not be tired",
+      "usage" : "Lit. may you not be tired",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2409,7 +2409,7 @@
       "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
       "responseTo" : "e-stare-ma-she",
       "translit" : "xwār ma še",
-      "usage" : "lit. may you not be poor",
+      "usage" : "Lit. may you not be poor",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2428,7 +2428,7 @@
       "pronunciation" : "kha raagh-LAAST",
       "pronunciationNote" : "ښ: in Kabul close to kh, like ch in Scottish loch. غ: gh, a voiced kh, close to French r.",
       "translit" : "x̌a rāɣlā́st",
-      "usage" : "to one person",
+      "usage" : "To one person",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-27",
@@ -2447,7 +2447,7 @@
       "pronunciation" : "TSAN-ga ye?",
       "pronunciationNote" : "څ: ts as in cats.",
       "translit" : "tsə́nga ye?",
-      "usage" : "informal, to one person",
+      "usage" : "Informal, to one person",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2476,7 +2476,7 @@
         "یاست"
       ],
       "translit" : "tā́so tsə́nga yāst?",
-      "usage" : "polite or plural",
+      "usage" : "Polite or plural",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2577,7 +2577,7 @@
       "pronunciation" : "DE-ra kha",
       "pronunciationNote" : "ډ: d with the tongue tip curled back. ښ: in Kabul close to kh, like ch in Scottish loch.",
       "translit" : "ḍéra x̌a",
-      "usage" : "praise, e.g. after a correct answer",
+      "usage" : "Praise, e.g. after a correct answer",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -2650,7 +2650,7 @@
       "pronunciation" : "meh-ra-baa-NEE WA-kray",
       "pronunciationNote" : "ړ: tongue tip curled back and flicked forward, like a quick r.",
       "translit" : "mehrabāní wə́kṛəy",
-      "usage" : "polite",
+      "usage" : "Polite",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-27",
@@ -2687,7 +2687,7 @@
       "pronunciation" : "pa MA-kha dey kha",
       "pronunciationNote" : "خ: kh, like ch in Scottish loch. ښ: in Kabul close to kh, like ch in Scottish loch.",
       "translit" : "pə mə́xa de x̌a",
-      "usage" : "said to someone leaving",
+      "usage" : "Said to someone leaving",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-27",
@@ -2697,7 +2697,7 @@
       "verified" : true
     },
     {
-      "en" : "the letter alif",
+      "en" : "The letter alif",
       "forms" : {
         "final" : "ـا",
         "initial" : "ا",
@@ -2719,7 +2719,7 @@
       }
     },
     {
-      "en" : "the letter ba",
+      "en" : "The letter ba",
       "forms" : {
         "final" : "ـب",
         "initial" : "بـ",
@@ -2741,7 +2741,7 @@
       }
     },
     {
-      "en" : "the letter pa",
+      "en" : "The letter pa",
       "forms" : {
         "final" : "ـپ",
         "initial" : "پـ",
@@ -2763,7 +2763,7 @@
       }
     },
     {
-      "en" : "the letter ta",
+      "en" : "The letter ta",
       "forms" : {
         "final" : "ـت",
         "initial" : "تـ",
@@ -2785,7 +2785,7 @@
       }
     },
     {
-      "en" : "the letter ta with a ring (curled-back t)",
+      "en" : "The letter ta with a ring (curled-back t)",
       "forms" : {
         "final" : "ـټ",
         "initial" : "ټـ",
@@ -2808,7 +2808,7 @@
       }
     },
     {
-      "en" : "the letter sa",
+      "en" : "The letter sa",
       "forms" : {
         "final" : "ـث",
         "initial" : "ثـ",
@@ -3264,7 +3264,7 @@
       "pronunciation" : "ta",
       "pronunciationNote" : "The t is soft and dental: the tongue touches the back of the upper front teeth. It is not the English th. Short, weak vowel, like the a in about.",
       "translit" : "tə",
-      "usage" : "informal, to one person",
+      "usage" : "Informal, to one person",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3282,7 +3282,7 @@
       "pashto" : "تاسو",
       "pronunciation" : "TAA-so",
       "translit" : "tā́so",
-      "usage" : "polite or plural; use with elders and strangers",
+      "usage" : "Polite or plural; use with elders and strangers",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3379,7 +3379,7 @@
         "دی"
       ],
       "translit" : "stā nūm chi-sháy day",
-      "usage" : "informal",
+      "usage" : "Informal",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3411,7 +3411,7 @@
         "دی"
       ],
       "translit" : "stā́-so nūm chi-sháy day",
-      "usage" : "polite",
+      "usage" : "Polite",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3444,7 +3444,7 @@
         "یې"
       ],
       "translit" : "tə də kum dzāy ye?",
-      "usage" : "informal",
+      "usage" : "Informal",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-27",
@@ -3503,7 +3503,7 @@
         "یم"
       ],
       "translit" : "zə afɣā́n yəm",
-      "usage" : "said by a man",
+      "usage" : "Said by a man",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3532,7 +3532,7 @@
         "یم"
       ],
       "translit" : "zə afɣā́na yəm",
-      "usage" : "said by a woman",
+      "usage" : "Said by a woman",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3561,7 +3561,7 @@
         "یم"
       ],
       "translit" : "zə x̌owúnkay yəm",
-      "usage" : "said by a man",
+      "usage" : "Said by a man",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3608,7 +3608,7 @@
       "pronunciation" : "STAA-so pa lee-DO kho-SHAA-la shwam",
       "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
       "translit" : "stā́so pə lidó xošā́la šwəm",
-      "usage" : "fixed expression",
+      "usage" : "Fixed expression",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-27",
@@ -3619,13 +3619,13 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "am",
+      "en" : "Am",
       "id" : "e-yam",
       "kind" : "word",
       "pashto" : "یم",
       "pronunciation" : "yam",
       "translit" : "yəm",
-      "usage" : "with zə: I am",
+      "usage" : "With zə: I am",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3636,13 +3636,13 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "are",
+      "en" : "Are",
       "id" : "e-ye",
       "kind" : "word",
       "pashto" : "یې",
       "pronunciation" : "ye",
       "translit" : "ye",
-      "usage" : "with tə: you are (informal)",
+      "usage" : "With tə: you are (informal)",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3653,13 +3653,13 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "is",
+      "en" : "Is",
       "id" : "e-day",
       "kind" : "word",
       "pashto" : "دی",
       "pronunciation" : "day",
       "translit" : "day",
-      "usage" : "with a man or masculine word",
+      "usage" : "With a man or masculine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3670,13 +3670,13 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "is",
+      "en" : "Is",
       "id" : "e-da",
       "kind" : "word",
       "pashto" : "ده",
       "pronunciation" : "da",
       "translit" : "da",
-      "usage" : "with a woman or feminine word",
+      "usage" : "With a woman or feminine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3687,13 +3687,13 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "are",
+      "en" : "Are",
       "id" : "e-yast",
       "kind" : "word",
       "pashto" : "یاست",
       "pronunciation" : "yaast",
       "translit" : "yāst",
-      "usage" : "with tāso: you are (polite or plural)",
+      "usage" : "With tāso: you are (polite or plural)",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-10-28",
@@ -3703,7 +3703,7 @@
       "verified" : true
     },
     {
-      "en" : "the letter jeem",
+      "en" : "The letter jeem",
       "forms" : {
         "final" : "ـج",
         "initial" : "جـ",
@@ -3725,7 +3725,7 @@
       }
     },
     {
-      "en" : "the letter cha",
+      "en" : "The letter cha",
       "forms" : {
         "final" : "ـچ",
         "initial" : "چـ",
@@ -3747,7 +3747,7 @@
       }
     },
     {
-      "en" : "the letter ha",
+      "en" : "The letter ha",
       "forms" : {
         "final" : "ـح",
         "initial" : "حـ",
@@ -3769,7 +3769,7 @@
       }
     },
     {
-      "en" : "the letter kha",
+      "en" : "The letter kha",
       "forms" : {
         "final" : "ـخ",
         "initial" : "خـ",
@@ -3792,7 +3792,7 @@
       }
     },
     {
-      "en" : "the letter tsa",
+      "en" : "The letter tsa",
       "forms" : {
         "final" : "ـڅ",
         "initial" : "څـ",
@@ -3815,7 +3815,7 @@
       }
     },
     {
-      "en" : "the letter dza",
+      "en" : "The letter dza",
       "forms" : {
         "final" : "ـځ",
         "initial" : "ځـ",
@@ -4229,7 +4229,7 @@
       "pashto" : "مور",
       "pronunciation" : "mor",
       "translit" : "mor",
-      "usage" : "feminine word",
+      "usage" : "Feminine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4247,7 +4247,7 @@
       "pashto" : "پلار",
       "pronunciation" : "plaar",
       "translit" : "plār",
-      "usage" : "masculine word",
+      "usage" : "Masculine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4265,7 +4265,7 @@
       "pashto" : "ورور",
       "pronunciation" : "wror",
       "translit" : "wror",
-      "usage" : "masculine word",
+      "usage" : "Masculine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4284,7 +4284,7 @@
       "pronunciation" : "khor",
       "pronunciationNote" : "خ: kh, like ch in Scottish loch.",
       "translit" : "xor",
-      "usage" : "feminine word",
+      "usage" : "Feminine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4302,7 +4302,7 @@
       "pashto" : "زوی",
       "pronunciation" : "zoy",
       "translit" : "zoy",
-      "usage" : "masculine word",
+      "usage" : "Masculine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4320,7 +4320,7 @@
       "pashto" : "لور",
       "pronunciation" : "loor",
       "translit" : "lur",
-      "usage" : "feminine word",
+      "usage" : "Feminine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4349,7 +4349,7 @@
         "دی"
       ],
       "translit" : "dā tsok day?",
-      "usage" : "asking about a man or boy",
+      "usage" : "Asking about a man or boy",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4378,7 +4378,7 @@
         "ده"
       ],
       "translit" : "dā tsok da?",
-      "usage" : "asking about a woman or girl",
+      "usage" : "Asking about a woman or girl",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4456,7 +4456,7 @@
       "pashto" : "کورنۍ",
       "pronunciation" : "ko-ra-NAY",
       "translit" : "koranə́y",
-      "usage" : "feminine word",
+      "usage" : "Feminine word",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4467,7 +4467,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "this",
+      "en" : "This",
       "id" : "e-daa",
       "kind" : "word",
       "pashto" : "دا",
@@ -4566,7 +4566,7 @@
       "pashto" : "ستا",
       "pronunciation" : "staa",
       "translit" : "stā",
-      "usage" : "informal, to one person",
+      "usage" : "Informal, to one person",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4596,7 +4596,7 @@
         "دی"
       ],
       "translit" : "dā stā wror day?",
-      "usage" : "informal",
+      "usage" : "Informal",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4616,7 +4616,7 @@
       "pronunciationNote" : "In everyday speech people also say یې (ye) for yes.",
       "responseTo" : "e-daa-sta-wror-day",
       "translit" : "ho, zmā wror day",
-      "usage" : "answering yes",
+      "usage" : "Answering yes",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4635,7 +4635,7 @@
       "pronunciation" : "na, zmaa zoy day",
       "responseTo" : "e-daa-sta-wror-day",
       "translit" : "na, zmā zoy day",
-      "usage" : "answering no",
+      "usage" : "Answering no",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4666,7 +4666,7 @@
         "ده"
       ],
       "translit" : "mor de tsə́nga da?",
-      "usage" : "informal; دې (de) means your and comes after the noun",
+      "usage" : "Informal; دې (de) means your and comes after the noun",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4726,7 +4726,7 @@
         "دی"
       ],
       "translit" : "plār de tsə́nga day?",
-      "usage" : "informal; دې (de) means your and comes after the noun",
+      "usage" : "Informal; دې (de) means your and comes after the noun",
       "verification" : {
         "checkedBy" : "Farhad",
         "checkedOn" : "2026-11-01",
@@ -4765,7 +4765,7 @@
       "verified" : true
     },
     {
-      "en" : "the letter da",
+      "en" : "The letter da",
       "forms" : {
         "final" : "ـد",
         "initial" : "د",
@@ -4787,7 +4787,7 @@
       }
     },
     {
-      "en" : "the letter da with a ring (curled-back d)",
+      "en" : "The letter da with a ring (curled-back d)",
       "forms" : {
         "final" : "ـډ",
         "initial" : "ډ",
@@ -4810,7 +4810,7 @@
       }
     },
     {
-      "en" : "the letter za with a dot over the da shape (loanwords)",
+      "en" : "The letter za with a dot over the da shape (loanwords)",
       "forms" : {
         "final" : "ـذ",
         "initial" : "ذ",
@@ -4832,7 +4832,7 @@
       }
     },
     {
-      "en" : "the letter ra",
+      "en" : "The letter ra",
       "forms" : {
         "final" : "ـر",
         "initial" : "ر",
@@ -4854,7 +4854,7 @@
       }
     },
     {
-      "en" : "the letter ra with a ring (curled-back r)",
+      "en" : "The letter ra with a ring (curled-back r)",
       "forms" : {
         "final" : "ـړ",
         "initial" : "ړ",
@@ -4877,7 +4877,7 @@
       }
     },
     {
-      "en" : "the letter za with a dot over the ra shape",
+      "en" : "The letter za with a dot over the ra shape",
       "forms" : {
         "final" : "ـز",
         "initial" : "ز",
@@ -4899,7 +4899,7 @@
       }
     },
     {
-      "en" : "the letter zha",
+      "en" : "The letter zha",
       "forms" : {
         "final" : "ـژ",
         "initial" : "ژ",
@@ -4922,7 +4922,7 @@
       }
     },
     {
-      "en" : "the letter ga with two dots (Kabul g)",
+      "en" : "The letter ga with two dots (Kabul g)",
       "forms" : {
         "final" : "ـږ",
         "initial" : "ږ",
@@ -5487,7 +5487,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "airport",
+      "en" : "Airport",
       "id" : "e-ha-waa-yee-da-gar",
       "kind" : "word",
       "level" : 2,
@@ -5505,7 +5505,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "hotel",
+      "en" : "Hotel",
       "id" : "e-ho-tal",
       "kind" : "word",
       "level" : 2,
@@ -5523,7 +5523,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "ticket",
+      "en" : "Ticket",
       "id" : "e-ti-kat",
       "kind" : "word",
       "level" : 2,
@@ -5609,7 +5609,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "help",
+      "en" : "Help",
       "id" : "e-mras-ta",
       "kind" : "word",
       "level" : 2,
@@ -5626,7 +5626,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "where is the hotel?",
+      "en" : "Where is the hotel?",
       "id" : "e-ho-tal-cher-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -5644,7 +5644,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "where is the toilet?",
+      "en" : "Where is the toilet?",
       "id" : "e-tash-naab-cher-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -5679,7 +5679,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "stop here",
+      "en" : "Stop here",
       "id" : "e-dal-ta-wu-dre-ga",
       "kind" : "phrase",
       "level" : 2,
@@ -5751,7 +5751,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "help, please!",
+      "en" : "Help, please!",
       "id" : "e-mras-ta-wu-kray",
       "kind" : "phrase",
       "level" : 2,
@@ -7631,7 +7631,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "there is",
+      "en" : "There is",
       "id" : "e-shta",
       "kind" : "word",
       "pashto" : "شته",
@@ -7647,7 +7647,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "there is not",
+      "en" : "There is not",
       "id" : "e-na-shta",
       "kind" : "word",
       "pashto" : "نشته",
@@ -8541,7 +8541,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "hospital",
+      "en" : "Hospital",
       "id" : "e-rogh-toon",
       "kind" : "word",
       "level" : 2,
@@ -8576,7 +8576,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "taxi",
+      "en" : "Taxi",
       "id" : "e-tak-see",
       "kind" : "word",
       "level" : 2,
@@ -8594,7 +8594,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "bus",
+      "en" : "Bus",
       "id" : "e-bas",
       "kind" : "word",
       "level" : 2,
@@ -8611,7 +8611,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "road",
+      "en" : "Road",
       "id" : "e-sa-rak",
       "kind" : "word",
       "level" : 2,
@@ -8629,7 +8629,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "left",
+      "en" : "Left",
       "id" : "e-chap",
       "kind" : "word",
       "level" : 2,
@@ -8646,7 +8646,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "right",
+      "en" : "Right",
       "id" : "e-khee",
       "kind" : "word",
       "level" : 2,
@@ -8664,7 +8664,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "here",
+      "en" : "Here",
       "id" : "e-dal-ta",
       "kind" : "word",
       "level" : 2,
@@ -8681,7 +8681,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "there",
+      "en" : "There",
       "id" : "e-hal-ta",
       "kind" : "word",
       "level" : 2,
@@ -8715,7 +8715,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "where is the hospital?",
+      "en" : "Where is the hospital?",
       "id" : "e-rogh-toon-cher-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -8733,7 +8733,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "the market is here",
+      "en" : "The market is here",
       "id" : "e-baa-zaar-dal-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -8750,7 +8750,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "the hospital is there",
+      "en" : "The hospital is there",
       "id" : "e-rogh-toon-hal-ta-day",
       "kind" : "phrase",
       "level" : 2,
@@ -8958,7 +8958,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "speech",
+      "en" : "Speech",
       "id" : "e-kha-ba-rey",
       "kind" : "word",
       "pashto" : "خبرې",
@@ -9027,7 +9027,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "please say it again (polite)",
+      "en" : "Please say it again (polite)",
       "id" : "e-byaa-wa-waa-yaast",
       "kind" : "phrase",
       "pashto" : "بیا ووایاست",
@@ -9043,7 +9043,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "slowly",
+      "en" : "Slowly",
       "id" : "e-wro-wro",
       "kind" : "phrase",
       "pashto" : "ورو ورو",
@@ -9059,7 +9059,7 @@
     },
     {
       "dialect" : "eastern",
-      "en" : "please speak slowly",
+      "en" : "Please speak slowly",
       "id" : "e-wro-wro-kha-ba-rey-wa-kray",
       "kind" : "phrase",
       "level" : 2,

@@ -1552,7 +1552,7 @@ struct DailyWordScreenshotScreen: View {
             itemID: ItemID(rawValue: "e-manana") ?? ItemID(rawValue: "e-xa")!,
             pashto: "مننه",
             pronunciation: "ma-NA-na",
-            meaning: "thank you"
+            meaning: "Thank you"
         )
     }
 

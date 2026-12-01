@@ -87,7 +87,7 @@ struct UnitsFourToEightTests {
             unitID: transport.unitID
         )
         #expect(townPicture?.assetName == "e-tak-see")
-        #expect(townPicture?.accessibilityLabel == "taxi")
+        #expect(townPicture?.accessibilityLabel == "Taxi")
         #expect(FamilyPictures.picture(
             for: townTaxi.itemID,
             english: "taxi",

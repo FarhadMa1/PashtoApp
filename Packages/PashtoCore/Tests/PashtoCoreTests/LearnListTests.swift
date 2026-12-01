@@ -191,7 +191,7 @@ struct LearnListTests {
         ))
         let townTaxi = try #require(town.rows.first { $0.itemID.rawValue == "e-tak-see" })
         #expect(townTaxi.picture?.assetName == "e-tak-see")
-        #expect(townTaxi.picture?.accessibilityLabel == "taxi")
+        #expect(townTaxi.picture?.accessibilityLabel == "Taxi")
     }
 
     @Test func everyLearnLessonIncludingTheNewCategoriesHasAList() throws {
