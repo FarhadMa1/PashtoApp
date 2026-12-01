@@ -189,6 +189,8 @@ struct SavedScreen: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(palette.background.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
+        .navigationBarBackButtonHidden(true)
         .onAppear(perform: loadStored)
         .onDisappear {
             clipPlayer.stop()
@@ -447,16 +449,13 @@ private struct SavedWordRow: View {
         .padding(.vertical, 10)
     }
 
-    /// 44 pt slot. A row without a clip keeps the empty spot, and the tap does not expand the row.
-    @ViewBuilder
+    /// The same Play control on every row. No clip draws it invisibly, so the
+    /// words stay on the line of a row that can play. That empty control does not expand the row.
     private var playSlot: some View {
-        if clipURL != nil {
-            PronunciationPlayButton(isPlaying: isPlaying, tint: accent, action: onPlay)
-        } else {
-            Color.clear
-                .frame(width: 44, height: 44)
-                .accessibilityHidden(true)
-        }
+        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, action: onPlay)
+            .opacity(clipURL == nil ? 0 : 1)
+            .allowsHitTesting(clipURL != nil)
+            .accessibilityHidden(clipURL == nil)
     }
 
     private var english: some View {

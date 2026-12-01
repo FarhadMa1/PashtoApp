@@ -1349,21 +1349,20 @@ struct LearnListScreen: View {
         )
     }
 
-    /// 30 pt speaker inside a 44 pt hit area. A row without a clip keeps the empty spot.
-    @ViewBuilder
+    /// 30 pt speaker inside a 44 pt hit area. Every row lays out that control.
+    /// A row with no clip keeps it invisible, so the words start on one line.
     private func playSlot(_ row: LearnListRow) -> some View {
-        if row.showsPlayButton, let url = clipURL(for: row.itemID) {
-            PronunciationPlayButton(
-                isPlaying: isPlaying(url, itemID: row.itemID),
-                tint: hue
-            ) {
-                clipPlayer.play(url, rate: greetingsRate)
-            }
-        } else {
-            Color.clear
-                .frame(width: 44, height: 44)
-                .accessibilityHidden(true)
+        let url = row.showsPlayButton ? clipURL(for: row.itemID) : nil
+        return PronunciationPlayButton(
+            isPlaying: url.map { isPlaying($0, itemID: row.itemID) } ?? false,
+            tint: hue
+        ) {
+            guard let url else { return }
+            clipPlayer.play(url, rate: greetingsRate)
         }
+        .opacity(url == nil ? 0 : 1)
+        .allowsHitTesting(url != nil)
+        .accessibilityHidden(url == nil)
     }
 
     /// The clip that is actually playing, or the screenshot row marked as playing.

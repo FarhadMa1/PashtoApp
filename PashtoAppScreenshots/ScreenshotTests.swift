@@ -500,6 +500,35 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["Browse lessons"].exists)
             XCTAssertTrue(app.buttons["Learn"].exists)
         }
+        assertSavedHasOneBackButton()
+    }
+
+    /// The real Learn stack. Saved keeps its own back control and hides the system one.
+    private func assertSavedHasOneBackButton() {
+        let app = XCUIApplication()
+        if app.state == .runningForeground {
+            app.terminate()
+        }
+        app.launchArguments = launchArguments(for: "light") + ["-PashtoScreenshotSavedRow"]
+        XCUIDevice.shared.appearance = .light
+        app.launch()
+        let row = app.descendants(matching: .any)["saved-row"]
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "Saved row did not appear. buttons: \(buttonDump(app))")
+        XCTAssertTrue(row.isHittable, "Saved row is not on screen")
+        row.tap()
+        let title = app.staticTexts["Saved"]
+        XCTAssertTrue(title.waitForExistence(timeout: 8), "Saved list did not open. buttons: \(buttonDump(app))")
+        let back = app.buttons["saved-back"]
+        XCTAssertTrue(back.waitForExistence(timeout: 5), "Saved is missing ‹ Learn")
+        let aboveTitle = app.buttons.allElementsBoundByIndex.filter { button in
+            button.frame.width > 1 && button.frame.minY >= 0 && button.frame.maxY <= title.frame.minY + 1
+        }
+        XCTAssertEqual(
+            aboveTitle.count,
+            1,
+            "Saved should have one back button, found \(aboveTitle.map { $0.identifier.isEmpty ? $0.label : $0.identifier })"
+        )
+        XCTAssertEqual(aboveTitle.first?.identifier, "saved-back")
     }
 
     /// Saved list across categories, and one row open on Saved.
