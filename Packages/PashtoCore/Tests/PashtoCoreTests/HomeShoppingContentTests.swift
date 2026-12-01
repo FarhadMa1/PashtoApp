@@ -155,9 +155,13 @@ struct HomeShoppingContentTests {
         #expect(money.en == "Money")
 
         let expensive = try #require(items["e-graan"])
-        #expect(expensive.pashto == "ګران")
-        #expect(expensive.pronunciation == "graan")
+        #expect(expensive.pashto == "قیمتي")
+        #expect(expensive.pronunciation == "qee-ma-TEE")
+        #expect(expensive.translit == "qīmatī́")
         #expect(expensive.en == "Expensive")
+        let priceWord = try #require(items["e-qee-mat"])
+        #expect(priceWord.pashto == "قیمت")
+        #expect(expensive.pashto != priceWord.pashto)
 
         let cheap = try #require(items["e-ar-zaan"])
         #expect(cheap.pashto == "ارزان")
@@ -171,8 +175,9 @@ struct HomeShoppingContentTests {
         #expect(price.level == 1)
 
         let tooMuch = try #require(items["e-der-graan-day"])
-        #expect(tooMuch.pashto == "ډېر ګران دی")
-        #expect(tooMuch.pronunciation == "der graan day")
+        #expect(tooMuch.pashto == "ډېر قیمتي دی")
+        #expect(tooMuch.pronunciation == "der qee-ma-TEE day")
+        #expect(tooMuch.translit == "ḍer qīmatī́ day")
         #expect(tooMuch.en == "It's too expensive")
 
         let whereMarket = try #require(items["e-baa-zaar-cher-ta-day"])
