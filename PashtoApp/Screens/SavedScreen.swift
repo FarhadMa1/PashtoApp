@@ -1,5 +1,6 @@
 import PashtoCore
 import SwiftUI
+import UIKit
 
 /// Save or Saved. At least 44 points, and VoiceOver reads the name and the state.
 struct SavedToggleButton: View {
@@ -189,8 +190,10 @@ struct SavedScreen: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(palette.background.ignoresSafeArea())
-        .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .background(SavedNavigationBarSpace())
         .onAppear(perform: loadStored)
         .onDisappear {
             clipPlayer.stop()
@@ -611,5 +614,48 @@ enum SavedScreenshotCourse {
     private static func bundled(_ resource: String) -> Data? {
         guard let url = Bundle.main.url(forResource: resource, withExtension: "json") else { return nil }
         return try? Data(contentsOf: url)
+    }
+}
+
+/// The navigation bar stays present so the edge swipe can pop Saved.
+/// Its height is removed from the safe area, and it does not take taps,
+/// so only ‹ Learn shows in that space.
+private struct SavedNavigationBarSpace: UIViewControllerRepresentable {
+    func makeUIViewController(context: Context) -> Controller {
+        let controller = Controller()
+        controller.view.backgroundColor = .clear
+        controller.view.isUserInteractionEnabled = false
+        return controller
+    }
+
+    func updateUIViewController(_ controller: Controller, context: Context) {
+        controller.collapseBarSpace()
+    }
+
+    final class Controller: UIViewController {
+        private weak var adjusted: UIViewController?
+
+        override func viewDidLayoutSubviews() {
+            super.viewDidLayoutSubviews()
+            collapseBarSpace()
+        }
+
+        override func viewWillDisappear(_ animated: Bool) {
+            super.viewWillDisappear(animated)
+            navigationController?.navigationBar.isUserInteractionEnabled = true
+            adjusted?.additionalSafeAreaInsets.top = 0
+            adjusted = nil
+        }
+
+        func collapseBarSpace() {
+            guard let nav = navigationController, let host = nav.topViewController else { return }
+            guard let windowTop = host.view.window?.safeAreaInsets.top else { return }
+            nav.navigationBar.isUserInteractionEnabled = false
+            let extra = nav.navigationBar.frame.maxY - windowTop
+            let correction = extra > 0.5 ? -extra : 0
+            guard abs(host.additionalSafeAreaInsets.top - correction) > 0.5 else { return }
+            host.additionalSafeAreaInsets.top = correction
+            adjusted = host
+        }
     }
 }
