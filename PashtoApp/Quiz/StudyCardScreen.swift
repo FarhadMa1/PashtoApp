@@ -1208,7 +1208,8 @@ struct RevealOnOpen: UIViewRepresentable {
 
 /// Fills the row and scrolls it after layout. The delayed selector stays on
 /// this view, so the hop does not capture a view in a sendable closure.
-private final class RevealAnchor: UIView {
+/// Internal, same as `RevealOnOpen`, because those methods name this type.
+final class RevealAnchor: UIView {
     var active = false
     var animated = false
     private var wasActive = false
