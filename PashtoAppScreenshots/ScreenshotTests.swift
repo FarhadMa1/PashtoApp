@@ -566,8 +566,8 @@ final class ScreenshotTests: XCTestCase {
             )
             XCTAssertFalse(toggle.label == "Save", "expanded row still reads Save")
             XCTAssertGreaterThanOrEqual(
-                toggle.frame.height.rounded(),
-                44,
+                toggle.frame.height,
+                44 - 0.01,
                 "Save button is under 44 pt (\(toggle.frame.height))"
             )
         }
@@ -671,8 +671,8 @@ final class ScreenshotTests: XCTestCase {
             "Save button reads \(toggle.label)"
         )
         XCTAssertGreaterThanOrEqual(
-            toggle.frame.height.rounded(),
-            44,
+            toggle.frame.height,
+            44 - 0.01,
             "Save button is under 44 pt (\(toggle.frame.height))"
         )
     }
