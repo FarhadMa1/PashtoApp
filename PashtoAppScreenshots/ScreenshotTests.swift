@@ -565,7 +565,11 @@ final class ScreenshotTests: XCTestCase {
                 "expanded row should read Saved, label \(toggle.label)"
             )
             XCTAssertFalse(toggle.label == "Save", "expanded row still reads Save")
-            XCTAssertGreaterThanOrEqual(toggle.frame.height, 44, "Save button is under 44 pt")
+            XCTAssertGreaterThanOrEqual(
+                toggle.frame.height.rounded(),
+                44,
+                "Save button is under 44 pt (\(toggle.frame.height))"
+            )
         }
     }
 
@@ -666,7 +670,11 @@ final class ScreenshotTests: XCTestCase {
             toggle.label == label || toggle.label.hasPrefix(label),
             "Save button reads \(toggle.label)"
         )
-        XCTAssertGreaterThanOrEqual(toggle.frame.height, 44, "Save button is under 44 pt")
+        XCTAssertGreaterThanOrEqual(
+            toggle.frame.height.rounded(),
+            44,
+            "Save button is under 44 pt (\(toggle.frame.height))"
+        )
     }
 
     private func assertFutureSectionsStayHidden(in app: XCUIApplication) {

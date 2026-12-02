@@ -120,7 +120,13 @@ AUDIO = [
     for device in ("iphone-se", "iphone-pro-max")
     for variant in VARIANTS
 ]
-EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA + SAVED + AUDIO
+WORD_ROWS = [
+    f"word-row-{kind}-{device}-{variant}.png"
+    for kind in ("both", "pronunciation", "save", "saved")
+    for device in ("iphone-se", "iphone-pro-max")
+    for variant in VARIANTS
+]
+EXPECTED = [f"{screen}-{variant}.png" for screen in SCREENS for variant in VARIANTS] + EXTRA + SAVED + AUDIO + WORD_ROWS
 PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 MIN_BYTES = 20_000
 
