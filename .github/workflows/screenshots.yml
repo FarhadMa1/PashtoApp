@@ -32,9 +32,10 @@ name: Screenshots
 # and that step's maximum is 800.
 # The app a learner launches is unchanged.
 # SE and Pro Max home cards run after the main set. A slow simulator boot
-# used the whole hour before those Pro Max shots. Home & Household and
-# Shopping & Money are captured on the same two phones, so the job allows
-# 90 minutes.
+# used the whole hour before those Pro Max shots. Home & Household,
+# Shopping & Money, and the open word row are captured on the same two
+# phones. The word-row test takes about ten minutes on each phone, so the
+# job allows 120 minutes.
 on:
   pull_request:
   workflow_dispatch:
@@ -50,7 +51,7 @@ jobs:
   screenshots:
     name: iOS screenshots
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - name: Checkout
         uses: actions/checkout@v4
