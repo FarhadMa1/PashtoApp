@@ -133,6 +133,16 @@ struct WordDetailTests {
         #expect(detail.contains("SavedToggleButton"))
         #expect(detail.contains(".isHeader"))
         #expect(detail.contains("accessibilityHidden(true)"))
+        #expect(detail.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(!detail.contains("fixedSize(horizontal: true"))
+        #expect(learn.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(row.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(detailSitsBelowTheWordLine(learn, play: "playSlot(row)"))
+        #expect(detailSitsBelowTheWordLine(row, play: "playSlot"))
+
+        let flow = try section("struct FittingWordFlow", until: "struct WordDetailView", in: study)
+        #expect(flow.contains("width.isFinite"))
+        #expect(flow.contains("widest(subviews)"))
 
         let play = try section("private func playSlot", until: "private func isPlaying", in: learn)
         #expect(!play.contains("toggleExpanded"))
@@ -153,6 +163,33 @@ struct WordDetailTests {
 
     private func item(_ raw: String) throws -> ItemID {
         try #require(ItemID(rawValue: raw))
+    }
+
+    /// The open detail is the full width of the row, under the word line.
+    /// It is not a sibling of Play inside the word line, which is what
+    /// pushed that line past the screen.
+    private func detailSitsBelowTheWordLine(_ source: String, play marker: String) -> Bool {
+        guard let play = source.range(of: marker),
+              let detail = source.range(of: "WordDetailView("),
+              let stack = source.range(of: "HStack(", options: .backwards, range: source.startIndex..<play.lowerBound)
+        else { return false }
+        var depth = 0
+        var started = false
+        var index = stack.lowerBound
+        while index < source.endIndex {
+            let character = source[index]
+            if character == "{" {
+                depth += 1
+                started = true
+            } else if character == "}" {
+                depth -= 1
+                if started, depth == 0 {
+                    return index < detail.lowerBound
+                }
+            }
+            index = source.index(after: index)
+        }
+        return false
     }
 
     private func section(_ start: String, until end: String, in source: String) throws -> String {

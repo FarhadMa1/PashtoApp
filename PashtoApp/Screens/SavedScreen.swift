@@ -302,7 +302,7 @@ struct SavedScreen: View {
                 )
                 .accessibilityAddTraits(.isHeader)
             }
-            VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(group.items.enumerated()), id: \.element.id) { index, entry in
                     if index > 0 {
                         Rectangle()
@@ -330,6 +330,7 @@ struct SavedScreen: View {
                     .id(entry.id)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(palette.elevated)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
@@ -429,11 +430,11 @@ private struct SavedWordRow: View {
 
     var body: some View {
         let details = expanded ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
-        return HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
-            if showsPlayColumn {
-                playSlot
-            }
-            VStack(alignment: .leading, spacing: 0) {
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+                if showsPlayColumn {
+                    playSlot
+                }
                 Group {
                     if stacksRow {
                         VStack(alignment: .leading, spacing: 4) {
@@ -461,18 +462,21 @@ private struct SavedWordRow: View {
                 .accessibilityAction { onExpand() }
                 .accessibilityAction(named: Text(verbatim: details)) { onExpand() }
                 .accessibilityIdentifier(entry.id.rawValue)
-                if expanded {
-                    WordDetailView(
-                        note: entry.pronunciationNote,
-                        usage: entry.usage,
-                        hue: detailHue,
-                        saved: saved,
-                        saveAccent: accent,
-                        onSave: onToggle
-                    )
-                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if expanded {
+                WordDetailView(
+                    note: entry.pronunciationNote,
+                    usage: entry.usage,
+                    hue: detailHue,
+                    saved: saved,
+                    saveAccent: accent,
+                    onSave: onToggle
+                )
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .id(SavedScrollAnchor.button(entry.id))

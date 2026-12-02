@@ -911,13 +911,19 @@ private struct FittingWordFlow: Layout {
     }
 
     nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
-        let lines = wrap(proposal: proposal, subviews: subviews)
+        // An unbounded question must not answer with every word on one line.
+        // That width is what pushes an open row past the screen.
+        let finite = proposal.width.flatMap { $0.isFinite ? $0 : nil }
+        let limit = finite ?? widest(subviews)
+        let lines = wrap(proposal: ProposedViewSize(width: limit, height: proposal.height), subviews: subviews)
         let gaps = CGFloat(max(lines.count - 1, 0)) * lineSpacing
         let height = lines.reduce(CGFloat(0)) { $0 + $1.height } + gaps
-        if let width = proposal.width, width.isFinite {
-            return CGSize(width: width, height: height)
-        }
-        return CGSize(width: lines.map(\.width).max() ?? 0, height: height)
+        let width = finite ?? (lines.map(\.width).max() ?? 0)
+        return CGSize(width: width, height: height)
+    }
+
+    private nonisolated func widest(_ subviews: Subviews) -> CGFloat {
+        subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
     }
 
     nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
@@ -1105,6 +1111,7 @@ struct WordDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.top, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("word-detail")
     }
@@ -1187,9 +1194,11 @@ struct WordDetailView: View {
                 Text(verbatim: PronunciationNotes.displayLine(letter))
                     .font(.system(size: letterSize, weight: .regular))
                     .foregroundStyle(Lapis.text)
-                    .fixedSize(horizontal: true, vertical: true)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
                     .accessibilityHidden(true)
                 bodyText(tip.text)
+                    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .environment(\.layoutDirection, .leftToRight)
@@ -1537,7 +1546,7 @@ struct LearnListScreen: View {
     }
 
     private var wordCard: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(list.rows.enumerated()), id: \.element.itemID) { index, row in
                 if index > 0 {
                     Rectangle()
@@ -1548,19 +1557,20 @@ struct LearnListScreen: View {
                 wordRow(row)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func wordRow(_ row: LearnListRow) -> some View {
         let saved = SavedItemStore.decode(savedRaw).contains(row.itemID)
         let open = expandedItemID == row.itemID
         let details = open ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
-        return HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
-            if showsPlayColumn {
-                playSlot(row)
-            } else if showsImageColumn {
-                imageSlot(row)
-            }
-            VStack(alignment: .leading, spacing: 0) {
+        return VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+                if showsPlayColumn {
+                    playSlot(row)
+                } else if showsImageColumn {
+                    imageSlot(row)
+                }
                 Group {
                     if stacksRow {
                         stackedWords(row)
@@ -1583,19 +1593,21 @@ struct LearnListScreen: View {
                     toggleExpanded(row.itemID)
                 }
                 .accessibilityIdentifier(row.itemID.rawValue)
-                if open {
-                    WordDetailView(
-                        note: row.pronunciationNote,
-                        usage: row.usage,
-                        hue: hue,
-                        saved: saved,
-                        saveAccent: CategoryOverviewPalette.resolve(colorScheme).accent
-                    ) {
-                        if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
-                            savedRaw = SavedItemStore.encode(next)
-                        }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if open {
+                WordDetailView(
+                    note: row.pronunciationNote,
+                    usage: row.usage,
+                    hue: hue,
+                    saved: saved,
+                    saveAccent: CategoryOverviewPalette.resolve(colorScheme).accent
+                ) {
+                    if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
+                        savedRaw = SavedItemStore.encode(next)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
