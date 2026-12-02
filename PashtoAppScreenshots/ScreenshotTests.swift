@@ -656,10 +656,13 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(shows("Formal greeting", in: app))
             let row = app.descendants(matching: .any)["e-assalamu-alaykum"]
             XCTAssertEqual(row.value as? String, "Expanded")
-            bringOnScreen(labeled("Pronunciation guide", in: app), in: app)
             assertSaveButton("Saved", in: app, reveal: false)
             assertFutureSectionsStayHidden(in: app)
             XCTAssertEqual(app.buttons.matching(identifier: "saved-toggle").count, 1)
+            // Measuring Saved scrolls to the button. This row is taller than
+            // the phone, so that leaves Usage, or a cut pronunciation, at the
+            // top. Put the word line back at the top of the list.
+            pinNearTop(row, in: app)
         }
     }
 

@@ -143,6 +143,14 @@ struct WordDetailTests {
         #expect(detailSharesTheEnglishColumn(row, play: "playSlot("))
         #expect(saved.contains(".task(id: expanded)"))
         #expect(saved.contains("proxy.scrollTo(row, anchor: .top)"))
+        #expect(scrollAnchorIsTheWordLine(row))
+        let shots = try String(
+            contentsOf: root.appendingPathComponent("PashtoAppScreenshots/ScreenshotTests.swift"),
+            encoding: .utf8
+        )
+        let savedShot = try section("name: \"word-row-saved\"", until: "private func bringOnScreen", in: shots)
+        #expect(savedShot.contains("pinNearTop(row, in: app)"))
+        #expect(!savedShot.contains("bringOnScreen"))
 
         let flow = try section("struct FittingWordFlow", until: "struct WordDetailView", in: study)
         #expect(flow.contains("width.isFinite"))
@@ -167,6 +175,20 @@ struct WordDetailTests {
 
     private func item(_ raw: String) throws -> ItemID {
         try #require(ItemID(rawValue: raw))
+    }
+
+    /// The scroll id is a one-point marker above the word, not the open
+    /// detail. A tall row would otherwise scroll to its bottom.
+    private func scrollAnchorIsTheWordLine(_ source: String) -> Bool {
+        guard let marker = source.range(of: ".frame(width: 1, height: 1)"),
+              let anchor = source.range(of: ".id(SavedScrollAnchor.button(entry.id))"),
+              let word = source.range(of: "accessibilityIdentifier(entry.id.rawValue)"),
+              let detail = source.range(of: "if expanded {")
+        else { return false }
+        return marker.upperBound < anchor.lowerBound
+            && anchor.upperBound < word.lowerBound
+            && word.upperBound < detail.lowerBound
+            && source.components(separatedBy: ".id(SavedScrollAnchor.button(entry.id))").count == 2
     }
 
     /// The detail sits in the column beside Play, on the same leading edge

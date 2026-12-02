@@ -457,6 +457,14 @@ private struct SavedWordRow: View {
                     playSlot(maxCircle: maxCircle)
                 }
                 VStack(alignment: .leading, spacing: 0) {
+                    // A short marker, not the open detail. scrollTo(.top) on a
+                    // row taller than the list shows the bottom, which hides
+                    // the word. This marker is the word line, so the top stays
+                    // on screen at every text size, including the first row.
+                    Color.clear
+                        .frame(width: 1, height: 1)
+                        .accessibilityHidden(true)
+                        .id(SavedScrollAnchor.button(entry.id))
                     Group {
                         if stacksRow {
                             VStack(alignment: .leading, spacing: 4) {
@@ -501,7 +509,6 @@ private struct SavedWordRow: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
-        .id(SavedScrollAnchor.button(entry.id))
         .background(expanded ? detailHue.opacity(WordDetailView.openFillOpacity) : Color.clear)
         .background {
             RevealOnOpen(active: expanded, animated: !reduceMotion)
