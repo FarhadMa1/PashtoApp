@@ -458,8 +458,8 @@ private struct SavedWordRow: View {
                 .accessibilityHint(Text(verbatim: details))
                 .accessibilityValue(Text(verbatim: expanded ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
                 .accessibilityAddTraits(.isButton)
-                .accessibilityAction(onExpand)
-                .accessibilityAction(named: Text(verbatim: details), onExpand)
+                .accessibilityAction { onExpand() }
+                .accessibilityAction(named: Text(verbatim: details)) { onExpand() }
                 .accessibilityIdentifier(entry.id.rawValue)
                 if expanded {
                     WordDetailView(

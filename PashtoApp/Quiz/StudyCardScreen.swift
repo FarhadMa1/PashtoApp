@@ -1248,6 +1248,7 @@ final class RevealAnchor: UIView {
     }
 }
 
+@MainActor
 private func enclosingScrollView(from view: UIView) -> UIScrollView? {
     var current = view.superview
     while let next = current {
