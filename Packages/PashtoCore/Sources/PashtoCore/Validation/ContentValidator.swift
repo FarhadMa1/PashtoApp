@@ -52,6 +52,7 @@ public enum ContentValidator {
                 report.add(.error, id: id, field: "id", "Item \(id) is duplicated.")
             }
             checkItem(item, bundle: bundle, stress: stress, report: &report)
+            checkExampleID(item, itemsByID: itemsByID, report: &report)
             recordMeaning(item, seen: &meanings, report: &report)
             recordResponse(item, known: known, first: &firstResponse, report: &report)
         }
@@ -379,6 +380,29 @@ public enum ContentValidator {
             if !ISO8601Date.isValid(item.verification.checkedOn ?? "") {
                 report.add(.error, id: id, field: "verification.checkedOn", "verified items need a valid ISO-8601 date in checkedOn.")
             }
+        }
+    }
+
+    /// `exampleId` points at a phrase in this bundle. An unknown id is an error.
+    /// A blank value is an error. A missing key is allowed. v1 does not draw the phrase.
+    private static func checkExampleID(
+        _ item: ContentItem,
+        itemsByID: [String: ContentItem],
+        report: inout Report
+    ) {
+        guard let raw = item.exampleId else { return }
+        let id = item.id.rawValue
+        let example = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        if example.isEmpty {
+            report.add(.error, id: id, field: "exampleId", "exampleId is empty.")
+            return
+        }
+        guard let target = itemsByID[example] else {
+            report.add(.error, id: id, field: "exampleId", "exampleId \(example) does not exist.")
+            return
+        }
+        if target.kind != .phrase {
+            report.add(.error, id: id, field: "exampleId", "exampleId \(example) is not a phrase.")
         }
     }
 

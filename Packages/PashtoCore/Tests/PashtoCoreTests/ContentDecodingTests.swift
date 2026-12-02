@@ -18,6 +18,9 @@ struct ContentDecodingTests {
         #expect(greeting.pronunciation == "as-sa-LAAM a-lay-KOOM")
         #expect(greeting.usage == "formal greeting")
         #expect(greeting.pronunciationNote?.contains("ع") == true)
+        #expect(greeting.exampleId == nil)
+        #expect(greeting.register == nil)
+        #expect(greeting.dialectNote == nil)
         #expect(greeting.responseTo == nil)
         #expect(greeting.tokens == ["السلام", "علیکم"])
         #expect(greeting.audio == nil)
@@ -95,6 +98,46 @@ struct ContentDecodingTests {
 
         let omitted = try JSONDecoder().decode(ContentItem.self, from: Data(minimalItem(kind: "letter").utf8))
         #expect(omitted.contrastHint == nil)
+    }
+
+    @Test func detailFieldsStayNilWhenOmittedAndRoundTripWhenSet() throws {
+        let omitted = try JSONDecoder().decode(ContentItem.self, from: Data(minimalItem().utf8))
+        #expect(omitted.exampleId == nil)
+        #expect(omitted.register == nil)
+        #expect(omitted.dialectNote == nil)
+        let encodedOmitted = try JSONEncoder().encode(omitted)
+        let omittedAgain = try JSONDecoder().decode(ContentItem.self, from: encodedOmitted)
+        #expect(omittedAgain == omitted)
+        #expect(!String(decoding: encodedOmitted, as: UTF8.self).contains("exampleId"))
+        #expect(!String(decoding: encodedOmitted, as: UTF8.self).contains("dialectNote"))
+
+        let json = minimalItem(extra: #""exampleId": "e-ta-ye", "register": "informal", "dialectNote": "Kabul keeps ho.", "#)
+        let item = try JSONDecoder().decode(ContentItem.self, from: Data(json.utf8))
+        #expect(item.exampleId == "e-ta-ye")
+        #expect(item.register == .informal)
+        #expect(item.register?.isShown == true)
+        #expect(item.dialectNote == "Kabul keeps ho.")
+        let again = try JSONDecoder().decode(ContentItem.self, from: try JSONEncoder().encode(item))
+        #expect(again == item)
+
+        for value in ["formal", "informal", "neutral"] {
+            let decoded = try JSONDecoder().decode(
+                ContentItem.self,
+                from: Data(minimalItem(extra: #""register": "\#(value)","#).utf8)
+            )
+            #expect(decoded.register?.rawValue == value)
+        }
+        #expect(Register.neutral.isShown == false)
+        #expect(Register.formal.isShown)
+        #expect(Register.informal.isShown)
+
+        let nulls = minimalItem(extra: #""exampleId": null, "register": null, "dialectNote": null,"#)
+        let cleared = try JSONDecoder().decode(ContentItem.self, from: Data(nulls.utf8))
+        #expect(cleared.exampleId == nil)
+        #expect(cleared.register == nil)
+        #expect(cleared.dialectNote == nil)
+
+        expectFailure(ContentItem.self, minimalItem(extra: #""register": "both","#), mentioning: "both")
     }
 
     @Test func nullEnglishDecodesAsMissing() throws {

@@ -109,6 +109,7 @@ struct SavedScreen: View {
     var onBrowseLessons: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var groupTitleSize: CGFloat = 15
     @State private var stored: Set<ItemID>
     @State private var filter: SavedFilter = .all
@@ -178,12 +179,8 @@ struct SavedScreen: View {
                         .padding(.bottom, 24)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .onAppear {
-                        guard let id = startsExpanded else { return }
-                        let button = SavedScrollAnchor.button(id)
-                        DispatchQueue.main.async {
-                            proxy.scrollTo(button, anchor: .center)
-                        }
+                    .task(id: expanded) {
+                        await pinExpandedRow(using: proxy)
                     }
                 }
             }
@@ -301,7 +298,7 @@ struct SavedScreen: View {
                 )
                 .accessibilityAddTraits(.isHeader)
             }
-            VStack(spacing: 0) {
+            VStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(group.items.enumerated()), id: \.element.id) { index, entry in
                     if index > 0 {
                         Rectangle()
@@ -315,6 +312,7 @@ struct SavedScreen: View {
                         saved: stored.contains(entry.id),
                         expanded: expanded == entry.id,
                         accent: palette.accent,
+                        detailHue: Lapis.MenuCard.resolve(family: group.colorFamily).hue,
                         showsPlayColumn: showsPlayColumn,
                         clipURL: clipURL(for: entry.id),
                         isPlaying: clipPlayer.isPlaying(clipURL(for: entry.id)),
@@ -328,6 +326,7 @@ struct SavedScreen: View {
                     .id(entry.id)
                 }
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(palette.elevated)
             .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
@@ -376,8 +375,38 @@ struct SavedScreen: View {
         return GreetingsAudio.url(for: id, in: directory)
     }
 
+    /// The open row's top, including the word and Play, stays at the top of the list.
+    private func pinExpandedRow(using proxy: ScrollViewProxy) async {
+        guard let id = expanded else { return }
+        await Task.yield()
+        pin(id, using: proxy)
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        guard expanded == id else { return }
+        pin(id, using: proxy)
+    }
+
+    private func pin(_ id: ItemID, using proxy: ScrollViewProxy) {
+        let row = SavedScrollAnchor.button(id)
+        if reduceMotion {
+            proxy.scrollTo(row, anchor: .top)
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                proxy.scrollTo(row, anchor: .top)
+            }
+        }
+    }
+
     private func toggleExpanded(_ id: ItemID) {
-        expanded = expanded == id ? nil : id
+        let change = {
+            expanded = expanded == id ? nil : id
+        }
+        if reduceMotion {
+            change()
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                change()
+            }
+        }
     }
 
     private func toggle(_ id: ItemID) {
@@ -397,6 +426,7 @@ private struct SavedWordRow: View {
     var saved: Bool
     var expanded: Bool
     var accent: Color
+    var detailHue: Color
     var showsPlayColumn: Bool
     var clipURL: URL?
     var isPlaying: Bool
@@ -410,52 +440,88 @@ private struct SavedWordRow: View {
     @ScaledMetric(relativeTo: .body) private var pashtoSize: CGFloat = 13
     @ScaledMetric(relativeTo: .body) private var pashtoLineSpacing: CGFloat = 8
     @ScaledMetric(relativeTo: .body) private var pashtoPadding: CGFloat = 4
+    @ScaledMetric(relativeTo: .caption) private var detailLabelSize: CGFloat = 12.5
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var stacksRow: Bool { dynamicTypeSize >= .xxxLarge }
 
     var body: some View {
-        HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
-            if showsPlayColumn {
-                playSlot
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                Group {
-                    if stacksRow {
-                        VStack(alignment: .leading, spacing: 4) {
-                            english
-                            pronunciation(.leading)
-                            pashto(.leading)
-                        }
-                    } else {
-                        LearnTextColumns(leadingFraction: 0.42) {
-                            english
-                            VStack(alignment: .trailing, spacing: 2) {
-                                pronunciation(.trailing)
-                                pashto(.trailing)
+        let details = expanded ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
+        return PlayColumnLimit(
+            spacing: 8,
+            textReserve: WordDetailView.textReserve(labelSize: detailLabelSize)
+        ) { maxCircle in
+            HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+                if showsPlayColumn {
+                    playSlot(maxCircle: maxCircle)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    // A short marker, not the open detail. scrollTo(.top) on a
+                    // row taller than the list shows the bottom, which hides
+                    // the word. This marker is the word line, so the top stays
+                    // on screen at every text size, including the first row.
+                    Color.clear
+                        .frame(width: 1, height: 1)
+                        .accessibilityHidden(true)
+                        .id(SavedScrollAnchor.button(entry.id))
+                    Group {
+                        if stacksRow {
+                            VStack(alignment: .leading, spacing: 4) {
+                                english
+                                pronunciation(.leading)
+                                pashto(.leading)
+                            }
+                        } else {
+                            LearnTextColumns(leadingFraction: 0.42) {
+                                english
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    pronunciation(.trailing)
+                                    pashto(.trailing)
+                                }
                             }
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: onExpand)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(Text(verbatim: details))
+                    .accessibilityValue(Text(verbatim: expanded ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { onExpand() }
+                    .accessibilityAction(named: Text(verbatim: details)) { onExpand() }
+                    .accessibilityIdentifier(entry.id.rawValue)
+                    if expanded {
+                        WordDetailView(
+                            note: entry.pronunciationNote,
+                            usage: entry.usage,
+                            hue: detailHue,
+                            saved: saved,
+                            saveAccent: accent,
+                            onSave: onToggle
+                        )
+                        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                    }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-                .onTapGesture(perform: onExpand)
-                .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
-                .accessibilityAction(named: Text(verbatim: "Show save"), onExpand)
-                .accessibilityIdentifier(entry.id.rawValue)
-                if expanded {
-                    SavedToggleButton(saved: saved, accent: accent, action: onToggle)
-                        .id(SavedScrollAnchor.button(entry.id))
-                }
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .background(expanded ? detailHue.opacity(WordDetailView.openFillOpacity) : Color.clear)
+        .background {
+            RevealOnOpen(active: expanded, animated: !reduceMotion)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
     }
 
     /// The same Play control on every row. No clip draws it invisibly, so the
     /// words stay on the line of a row that can play. That empty control does not expand the row.
-    private var playSlot: some View {
-        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, action: onPlay)
+    private func playSlot(maxCircle: CGFloat?) -> some View {
+        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, maxCircle: maxCircle, action: onPlay)
             .opacity(clipURL == nil ? 0 : 1)
             .allowsHitTesting(clipURL != nil)
             .accessibilityHidden(clipURL == nil)
@@ -543,6 +609,8 @@ enum SavedScrollAnchor {
 /// Saved list, the empty state, or one expanded row. Screenshot capture only.
 struct SavedLibraryScreenshot: View {
     var mode: SavedScreenshotMode
+    /// Overrides the row opened for `.expanded`. Nil keeps Hello.
+    var expandedItem: ItemID? = nil
 
     private var bundle: ContentBundle? { SavedScreenshotCourse.bundle() }
 
@@ -555,7 +623,7 @@ struct SavedLibraryScreenshot: View {
             SavedScreen(
                 bundle: bundle,
                 previewIDs: mode == .empty ? [] : SavedScreenshotCourse.sampleIDs,
-                startsExpanded: mode == .expanded ? SavedScreenshotCourse.hello : nil,
+                startsExpanded: expandedItem ?? (mode == .expanded ? SavedScreenshotCourse.hello : nil),
                 onBack: {},
                 onBrowseLessons: {}
             )

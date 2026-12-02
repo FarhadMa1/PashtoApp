@@ -35,6 +35,7 @@ struct EnglishSentenceCaseTests {
             }
             record(item.usage, id: id, field: "usage", label: label, into: &failures)
             record(item.pronunciationNote, id: id, field: "pronunciationNote", label: label, into: &failures)
+            record(item.dialectNote, id: id, field: "dialectNote", label: label, into: &failures)
             record(item.contrastHint, id: id, field: "contrastHint", label: label, into: &failures)
         }
         for unit in bundle.units {

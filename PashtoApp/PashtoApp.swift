@@ -50,6 +50,17 @@ struct PashtoApp: App {
             SavedLibraryScreenshot(mode: .list)
         } else if arguments.contains("-PashtoScreenshotSavedExpanded") {
             SavedLibraryScreenshot(mode: .expanded)
+        } else if arguments.contains("-PashtoScreenshotWordDetailsBoth") {
+            WordDetailsListScreenshot(kind: .both)
+        } else if arguments.contains("-PashtoScreenshotWordDetailsPronunciation") {
+            WordDetailsListScreenshot(kind: .pronunciation)
+        } else if arguments.contains("-PashtoScreenshotWordDetailsSave") {
+            WordDetailsListScreenshot(kind: .saveOnly)
+        } else if arguments.contains("-PashtoScreenshotWordDetailsSaved") {
+            SavedLibraryScreenshot(
+                mode: .expanded,
+                expandedItem: ItemID(rawValue: "e-assalamu-alaykum")
+            )
         } else {
             RootView(model: model)
         }

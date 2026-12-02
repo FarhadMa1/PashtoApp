@@ -731,24 +731,45 @@ final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
     }
 }
 
-/// 30 pt speaker in a 44 pt hit area. The circle uses the tint at 16% opacity.
+/// Speaker in a circle. Dynamic Type scales the icon and the circle.
+/// The tap target stays at least 44 points. The circle uses the tint at 16% opacity.
 ///
 /// While its clip is playing, the icon is filled. Reduce Motion keeps that
 /// fill still. The spoken name is Play.
 struct PronunciationPlayButton: View {
     var isPlaying: Bool
     var tint: Color
+    /// Caps the circle when the column beside it has to keep a long heading
+    /// on one line. Nil uses the full Dynamic Type size.
+    var maxCircle: CGFloat? = nil
     var action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var iconPointSize: CGFloat = 15
+    @ScaledMetric(relativeTo: .body) private var circleSide: CGFloat = 30
+
+    /// Grows with the circle and never drops below 44 points.
+    /// A cap keeps the heading beside Play inside a narrow row.
+    private var hitSide: CGFloat {
+        let full = max(circleSide, 44)
+        guard let maxCircle else { return full }
+        return max(44, min(full, maxCircle))
+    }
+
+    private var drawnCircle: CGFloat { min(circleSide, hitSide) }
+
+    private var drawnIcon: CGFloat {
+        guard circleSide > 0 else { return iconPointSize }
+        return iconPointSize * drawnCircle / circleSide
+    }
 
     var body: some View {
         Button(action: action) {
             Color.clear
-                .frame(width: 44, height: 44)
+                .frame(width: hitSide, height: hitSide)
                 .overlay {
                     icon
-                        .frame(width: 30, height: 30)
+                        .frame(width: drawnCircle, height: drawnCircle)
                         .background(tint.opacity(0.16), in: Circle())
                 }
                 .contentShape(Rectangle())
@@ -766,7 +787,7 @@ struct PronunciationPlayButton: View {
 
     private var speaker: some View {
         Image(systemName: isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2")
-            .font(.system(size: 15, weight: .semibold))
+            .font(.system(size: drawnIcon, weight: .semibold))
             .foregroundStyle(tint)
     }
 }
@@ -775,6 +796,43 @@ struct PronunciationPlayButton: View {
 enum GreetingsPlaybackRate {
     static func rate(for raw: String) -> Float {
         Float(AudioSpeed.resolved(raw).playbackRate)
+    }
+}
+
+private struct RowWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+/// Lays out `content` in the row width. The play circle stays full size when
+/// the heading still fits beside it, and stops growing when it would not.
+struct PlayColumnLimit<Content: View>: View {
+    var spacing: CGFloat
+    var textReserve: CGFloat
+    @ViewBuilder var content: (_ maxCircle: CGFloat?) -> Content
+    @State private var width: CGFloat = 0
+
+    var body: some View {
+        content(maxCircle)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                GeometryReader { proxy in
+                    Color.clear.preference(key: RowWidthKey.self, value: proxy.size.width)
+                }
+            }
+            .onPreferenceChange(RowWidthKey.self) { newWidth in
+                if abs(newWidth - width) > 0.5 {
+                    width = newWidth
+                }
+            }
+    }
+
+    /// Nil until the row has a width, so the first pass uses the real circle.
+    private var maxCircle: CGFloat? {
+        guard width > 1 else { return nil }
+        return max(44, width - spacing - textReserve)
     }
 }
 
@@ -905,13 +963,19 @@ private struct FittingWordFlow: Layout {
     }
 
     nonisolated func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) -> CGSize {
-        let lines = wrap(proposal: proposal, subviews: subviews)
+        // An unbounded question must not answer with every word on one line.
+        // That width is what pushes an open row past the screen.
+        let finite = proposal.width.flatMap { $0.isFinite ? $0 : nil }
+        let limit = finite ?? widest(subviews)
+        let lines = wrap(proposal: ProposedViewSize(width: limit, height: proposal.height), subviews: subviews)
         let gaps = CGFloat(max(lines.count - 1, 0)) * lineSpacing
         let height = lines.reduce(CGFloat(0)) { $0 + $1.height } + gaps
-        if let width = proposal.width, width.isFinite {
-            return CGSize(width: width, height: height)
-        }
-        return CGSize(width: lines.map(\.width).max() ?? 0, height: height)
+        let width = finite ?? (lines.map(\.width).max() ?? 0)
+        return CGSize(width: width, height: height)
+    }
+
+    private nonisolated func widest(_ subviews: Subviews) -> CGFloat {
+        subviews.map { $0.sizeThatFits(.unspecified).width }.max() ?? 0
     }
 
     nonisolated func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Void) {
@@ -1055,6 +1119,312 @@ private struct TitleBesideBackButton: Layout {
     }
 }
 
+/// Pronunciation guide, Usage, then Save. The same view is used on Learn and Saved.
+///
+/// A section with no text is omitted. Example, register, and dialect note are not drawn.
+/// The category color is the bar and the open-row tint. Save keeps its own accent.
+struct WordDetailView: View {
+    var note: String?
+    var usage: String?
+    var hue: Color
+    var saved: Bool
+    var saveAccent: Color
+    var onSave: () -> Void
+
+    @ScaledMetric(relativeTo: .body) private var bodySize: CGFloat = 15
+    @ScaledMetric(relativeTo: .caption) private var labelSize: CGFloat = 12.5
+    @ScaledMetric(relativeTo: .body) private var iconSize: CGFloat = 15
+    @ScaledMetric(relativeTo: .title3) private var letterSize: CGFloat = 20
+    @ScaledMetric(relativeTo: .body) private var sectionGap: CGFloat = 12
+    @ScaledMetric(relativeTo: .caption) private var labelGap: CGFloat = 4
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Space between the open-row fill and its words, on both sides.
+    static let openInset: CGFloat = 12
+
+    /// Width the column beside Play must keep for the longest section title.
+    /// The accent bar and its gap sit in that column too.
+    static func textReserve(labelSize: CGFloat) -> CGFloat {
+        let word = FittingWordMeasure.width("Pronunciation", size: labelSize, weight: .semibold)
+        return word + 2 + 8 + 16
+    }
+
+    /// Category tint behind an open row. Weak enough that secondary text stays readable.
+    static let openFillOpacity = 0.28
+
+    private var content: WordDetailContent {
+        WordDetailContent(pronunciationNote: note, usage: usage)
+    }
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 8) {
+            hue
+                .frame(width: 2)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: sectionGap) {
+                ForEach(Array(content.sections.enumerated()), id: \.offset) { _, section in
+                    sectionBlock(section)
+                }
+                SavedToggleButton(saved: saved, accent: saveAccent, action: onSave)
+            }
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(.top, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("word-detail")
+    }
+
+    private func sectionBlock(_ section: WordDetailSection) -> some View {
+        VStack(alignment: .leading, spacing: labelGap) {
+            heading(section.title, symbol: symbol(for: section.title))
+            if section.title == WordDetailCopy.pronunciationGuide {
+                noteBody(section.text)
+            } else {
+                bodyText(section.text)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    private func symbol(for title: String) -> String {
+        title == WordDetailCopy.usage ? "text.bubble" : "waveform"
+    }
+
+    private func heading(_ title: String, symbol: String) -> some View {
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: labelGap) {
+                    headingIcon(symbol)
+                    headingTitle(title)
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    headingIcon(symbol)
+                    headingTitle(title)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(Text(verbatim: title))
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    /// At accessibility sizes the icon sits above the title, so the title
+    /// gets the full width and wraps between words.
+    private func headingIcon(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: iconSize, weight: .semibold))
+            .foregroundStyle(Lapis.secondaryText)
+            .accessibilityHidden(true)
+    }
+
+    private func headingTitle(_ title: String) -> some View {
+        FittingWords(
+            text: title,
+            size: labelSize,
+            weight: .semibold,
+            color: Lapis.secondaryText,
+            alignment: .leading,
+            direction: .leftToRight,
+            joinLatinWords: true,
+            shrinksToFit: false
+        )
+        .accessibilityHidden(true)
+    }
+
+    /// Letter tips keep the letter and the words on one row. A plain note is one paragraph.
+    /// The stored note is not rewritten.
+    private func noteBody(_ note: String) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array(PronunciationNotes.tips(in: note).enumerated()), id: \.offset) { _, tip in
+                tipLine(tip)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .environment(\.layoutDirection, .leftToRight)
+    }
+
+    @ViewBuilder
+    private func tipLine(_ tip: PronunciationTip) -> some View {
+        if let letter = tip.letter {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text(verbatim: PronunciationNotes.displayLine(letter))
+                    .font(.system(size: letterSize, weight: .regular))
+                    .foregroundStyle(Lapis.text)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .layoutPriority(1)
+                    .accessibilityHidden(true)
+                bodyText(tip.text)
+                    .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.layoutDirection, .leftToRight)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: PronunciationNotes.spoken(tip.stored)))
+        } else {
+            bodyText(tip.text)
+        }
+    }
+
+    private func bodyText(_ text: String) -> some View {
+        FittingWords(
+            text: text,
+            size: bodySize,
+            weight: .regular,
+            color: Lapis.text,
+            alignment: .leading,
+            direction: .leftToRight,
+            lineSpacing: bodySize * 0.2,
+            joinLatinWords: true,
+            shrinksToFit: false
+        )
+    }
+}
+
+/// Scrolls the open row into view. Reduce Motion moves without animation.
+struct RevealOnOpen: UIViewRepresentable {
+    var active: Bool
+    var animated: Bool
+
+    func makeUIView(context: Context) -> RevealAnchor {
+        let view = RevealAnchor()
+        view.isUserInteractionEnabled = false
+        view.backgroundColor = .clear
+        view.accessibilityElementsHidden = true
+        return view
+    }
+
+    func updateUIView(_ view: RevealAnchor, context: Context) {
+        view.active = active
+        view.animated = animated
+        view.setNeedsLayout()
+    }
+
+    func sizeThatFits(
+        _ proposal: ProposedViewSize,
+        uiView: RevealAnchor,
+        context: Context
+    ) -> CGSize? {
+        proposal.replacingUnspecifiedDimensions(by: CGSize(width: 1, height: 1))
+    }
+}
+
+/// Fills the row and scrolls it after layout. The delayed selector stays on
+/// this view, so the hop does not capture a view in a sendable closure.
+/// Internal, same as `RevealOnOpen`, because those methods name this type.
+final class RevealAnchor: UIView {
+    var active = false
+    var animated = false
+    private var wasActive = false
+    private var recordedHeight: CGFloat = 0
+    private var pending = false
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        guard window != nil else { return }
+        let height = bounds.height
+        guard height > 1 else { return }
+        let opened = active && !wasActive
+        let grew = active && height > recordedHeight + 20
+        wasActive = active
+        recordedHeight = height
+        guard active, opened || grew, !pending else { return }
+        pending = true
+        perform(#selector(revealNow), with: nil, afterDelay: 0)
+    }
+
+    /// Pins the top of the open row to the top of the list, at every text size.
+    /// The word and Play stay on screen. Showing the bottom would push them off.
+    @objc private func revealNow() {
+        pending = false
+        guard active, bounds.height > 1, let scroll = enclosingScrollView(from: self) else { return }
+        guard scroll.contentSize.height > 1 else { return }
+        let row = convert(bounds, to: scroll)
+        let inset = scroll.adjustedContentInset
+        let minOffset = -inset.top
+        let maxOffset = max(minOffset, scroll.contentSize.height + inset.bottom - scroll.bounds.height)
+        let nextY = min(max(row.minY - inset.top, minOffset), maxOffset)
+        guard abs(scroll.contentOffset.y - nextY) > 0.5 else { return }
+        scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: nextY), animated: animated)
+    }
+}
+
+@MainActor
+private func enclosingScrollView(from view: UIView) -> UIScrollView? {
+    var current = view.superview
+    while let next = current {
+        if let scroll = next as? UIScrollView {
+            return scroll
+        }
+        current = next.superview
+    }
+    return nil
+}
+
+/// Learn list with one row already open. Screenshot capture only.
+struct WordDetailsListScreenshot: View {
+    enum Kind {
+        case both
+        case pronunciation
+        case saveOnly
+
+        var itemID: String {
+            switch self {
+            case .both: "e-ta"
+            case .pronunciation: "e-hagha"
+            case .saveOnly: "e-num"
+            }
+        }
+    }
+
+    var kind: Kind
+
+    private var list: LearnList? { Self.makeList() }
+
+    var body: some View {
+        if let list, let expanded = ItemID(rawValue: kind.itemID) {
+            LearnListScreen(
+                list: list,
+                startsExpanded: expanded,
+                onPractice: {},
+                onFlashcards: {},
+                onBack: {},
+                backTitle: "Pashto"
+            )
+        } else {
+            Text(verbatim: "Missing course")
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityIdentifier("word-details-missing")
+        }
+    }
+
+    private static func makeList() -> LearnList? {
+        guard
+            let bundle = SavedScreenshotCourse.bundle(),
+            let lesson = LessonID(rawValue: "l-introductions-learn-names")
+        else {
+            return nil
+        }
+        return LearnList.make(
+            for: lesson,
+            in: bundle,
+            finishedLessonIDs: [],
+            audioItemIDs: audioIDs(in: bundle)
+        )
+    }
+
+    private static func audioIDs(in bundle: ContentBundle) -> Set<ItemID> {
+        guard let directory = Bundle.main.resourceURL else { return [] }
+        var ids: Set<ItemID> = []
+        for item in bundle.items where GreetingsAudio.url(for: item.id, in: directory) != nil {
+            ids.insert(item.id)
+        }
+        return ids
+    }
+}
+
 /// Scrollable words for one learn lesson.
 ///
 /// English is on the left. Pronunciation is the main text on the right, with
@@ -1067,6 +1437,8 @@ private struct TitleBesideBackButton: Layout {
 /// At the largest text sizes the word count and Practice lesson scroll with the list.
 struct LearnListScreen: View {
     var list: LearnList
+    /// The row that is open when the screen appears. Nil on a normal launch.
+    var startsExpanded: ItemID? = nil
     var onPractice: () -> Void
     var onFlashcards: () -> Void
     var onBack: () -> Void
@@ -1075,8 +1447,26 @@ struct LearnListScreen: View {
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var clipPlayer = GreetingsClipPlayer()
     @State private var expandedItemID: ItemID?
+
+    init(
+        list: LearnList,
+        startsExpanded: ItemID? = nil,
+        onPractice: @escaping () -> Void,
+        onFlashcards: @escaping () -> Void,
+        onBack: @escaping () -> Void,
+        backTitle: String = "Pashto"
+    ) {
+        self.list = list
+        self.startsExpanded = startsExpanded
+        self.onPractice = onPractice
+        self.onFlashcards = onFlashcards
+        self.onBack = onBack
+        self.backTitle = backTitle
+        _expandedItemID = State(initialValue: startsExpanded)
+    }
     @AppStorage(ProfileSettingsStore.audioSpeedKey) private var audioSpeedRaw = AudioSpeed.normal.rawValue
     /// Dynamic Type still scales these. The default is a step under the old row.
     /// Pashto is 13 pt at the default size and is not shrunk to fit.
@@ -1087,6 +1477,7 @@ struct LearnListScreen: View {
     private var greetingsRate: Float { GreetingsPlaybackRate.rate(for: audioSpeedRaw) }
     @ScaledMetric(relativeTo: .body) private var pashtoLineSpacing: CGFloat = 8
     @ScaledMetric(relativeTo: .body) private var pashtoPadding: CGFloat = 4
+    @ScaledMetric(relativeTo: .caption) private var detailLabelSize: CGFloat = 12.5
     /// Thumbnail base. XL uses the scaled value, capped.
     private static let imagePointSize: CGFloat = 40
     private static let imageXLCap: CGFloat = 64
@@ -1111,13 +1502,18 @@ struct LearnListScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollView {
-                wordCard
-                    .padding(.horizontal, 20)
-                    .padding(.top, 16)
-                    .padding(.bottom, 12)
-                if dynamicTypeSize.isAccessibilitySize {
-                    footer
+            ScrollViewReader { proxy in
+                ScrollView {
+                    wordCard
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
+                        .padding(.bottom, 12)
+                    if dynamicTypeSize.isAccessibilitySize {
+                        footer
+                    }
+                }
+                .task(id: expandedItemID) {
+                    await pinExpandedRow(using: proxy)
                 }
             }
             if !dynamicTypeSize.isAccessibilitySize {
@@ -1210,7 +1606,7 @@ struct LearnListScreen: View {
     }
 
     private var wordCard: some View {
-        VStack(spacing: 0) {
+        VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(list.rows.enumerated()), id: \.element.itemID) { index, row in
                 if index > 0 {
                     Rectangle()
@@ -1221,56 +1617,109 @@ struct LearnListScreen: View {
                 wordRow(row)
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func wordRow(_ row: LearnListRow) -> some View {
         let saved = SavedItemStore.decode(savedRaw).contains(row.itemID)
         let open = expandedItemID == row.itemID
-        return HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
-            if showsPlayColumn {
-                playSlot(row)
-            } else if showsImageColumn {
-                imageSlot(row)
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                Group {
-                    if stacksRow {
-                        stackedWords(row)
-                    } else {
-                        LearnTextColumns(leadingFraction: 0.42) {
-                            englishColumn(row, alignment: .leading)
-                            pronunciationColumn(row)
+        let details = open ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
+        return PlayColumnLimit(
+            spacing: 8,
+            textReserve: WordDetailView.textReserve(labelSize: detailLabelSize)
+        ) { maxCircle in
+            HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+                if showsPlayColumn {
+                    playSlot(row, maxCircle: maxCircle)
+                } else if showsImageColumn {
+                    imageSlot(row)
+                }
+                VStack(alignment: .leading, spacing: 0) {
+                    Group {
+                        if stacksRow {
+                            stackedWords(row)
+                        } else {
+                            LearnTextColumns(leadingFraction: 0.42) {
+                                englishColumn(row, alignment: .leading)
+                                pronunciationColumn(row)
+                            }
                         }
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-                .onTapGesture { toggleExpanded(row.itemID) }
-                .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
-                .accessibilityAction(named: Text(verbatim: "Show save")) {
-                    toggleExpanded(row.itemID)
-                }
-                .accessibilityIdentifier(row.itemID.rawValue)
-                if open {
-                    SavedToggleButton(
-                        saved: saved,
-                        accent: CategoryOverviewPalette.resolve(colorScheme).accent
-                    ) {
-                        if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
-                            savedRaw = SavedItemStore.encode(next)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .onTapGesture { toggleExpanded(row.itemID) }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(Text(verbatim: details))
+                    .accessibilityValue(Text(verbatim: open ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { toggleExpanded(row.itemID) }
+                    .accessibilityAction(named: Text(verbatim: details)) {
+                        toggleExpanded(row.itemID)
+                    }
+                    .accessibilityIdentifier(row.itemID.rawValue)
+                    if open {
+                        WordDetailView(
+                            note: row.pronunciationNote,
+                            usage: row.usage,
+                            hue: hue,
+                            saved: saved,
+                            saveAccent: CategoryOverviewPalette.resolve(colorScheme).accent
+                        ) {
+                            if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
+                                savedRaw = SavedItemStore.encode(next)
+                            }
                         }
+                        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                     }
                 }
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, WordDetailView.openInset)
         .padding(.vertical, 10)
+        .background(open ? hue.opacity(WordDetailView.openFillOpacity) : Color.clear)
+        .background {
+            RevealOnOpen(active: open, animated: !reduceMotion)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
+        .id(row.itemID)
+    }
+
+    /// The open row's top, including the word and Play, stays at the top of the list.
+    private func pinExpandedRow(using proxy: ScrollViewProxy) async {
+        guard let id = expandedItemID else { return }
+        await Task.yield()
+        pin(id, using: proxy)
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        guard expandedItemID == id else { return }
+        pin(id, using: proxy)
+    }
+
+    private func pin(_ id: ItemID, using proxy: ScrollViewProxy) {
+        if reduceMotion {
+            proxy.scrollTo(id, anchor: .top)
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                proxy.scrollTo(id, anchor: .top)
+            }
+        }
     }
 
     @AppStorage(SavedItemStore.key) private var savedRaw = "[]"
 
     private func toggleExpanded(_ id: ItemID) {
-        expandedItemID = expandedItemID == id ? nil : id
+        let change = {
+            expandedItemID = expandedItemID == id ? nil : id
+        }
+        if reduceMotion {
+            change()
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                change()
+            }
+        }
     }
 
     private func stackedWords(_ row: LearnListRow) -> some View {
@@ -1349,13 +1798,16 @@ struct LearnListScreen: View {
         )
     }
 
-    /// 30 pt speaker inside a 44 pt hit area. Every row lays out that control.
+    /// The speaker scales with Dynamic Type. The tap target stays at least 44 pt.
+    /// Every row lays out that control.
     /// A row with no clip keeps it invisible, so the words start on one line.
-    private func playSlot(_ row: LearnListRow) -> some View {
+    /// Play does not open or close the row.
+    private func playSlot(_ row: LearnListRow, maxCircle: CGFloat?) -> some View {
         let url = row.showsPlayButton ? clipURL(for: row.itemID) : nil
         return PronunciationPlayButton(
             isPlaying: url.map { isPlaying($0, itemID: row.itemID) } ?? false,
-            tint: hue
+            tint: hue,
+            maxCircle: maxCircle
         ) {
             guard let url else { return }
             clipPlayer.play(url, rate: greetingsRate)

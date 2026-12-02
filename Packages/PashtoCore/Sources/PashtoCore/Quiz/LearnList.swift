@@ -15,6 +15,10 @@ public struct LearnListRow: Equatable, Sendable {
     /// True when a bundled clip exists for this item. The screen plays it only after a tap.
     public let showsPlayButton: Bool
     public let picture: FamilyPictures.Picture?
+    /// Trimmed pronunciation note. Nil when the item has none.
+    public let pronunciationNote: String?
+    /// Trimmed usage. Nil when the item has none.
+    public let usage: String?
 
     public init(
         itemID: ItemID,
@@ -22,7 +26,9 @@ public struct LearnListRow: Equatable, Sendable {
         pronunciation: String,
         pashto: String,
         showsPlayButton: Bool,
-        picture: FamilyPictures.Picture?
+        picture: FamilyPictures.Picture?,
+        pronunciationNote: String? = nil,
+        usage: String? = nil
     ) {
         self.itemID = itemID
         self.english = english
@@ -30,6 +36,8 @@ public struct LearnListRow: Equatable, Sendable {
         self.pashto = pashto
         self.showsPlayButton = showsPlayButton
         self.picture = picture
+        self.pronunciationNote = pronunciationNote
+        self.usage = usage
     }
 
     /// Lowercase display line. Capitals stay on `pronunciation`.
@@ -128,6 +136,7 @@ public struct LearnList: Equatable, Sendable {
         for reference in found.lesson.items where reference.role == .present {
             guard let item = itemsByID[reference.item] else { continue }
             let english = item.en?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let detail = WordDetailContent(pronunciationNote: item.pronunciationNote, usage: item.usage)
             rows.append(LearnListRow(
                 itemID: item.id,
                 english: english,
@@ -139,7 +148,9 @@ public struct LearnList: Equatable, Sendable {
                     english: item.en,
                     lessonKind: .learn,
                     unitID: found.unit.id
-                )
+                ),
+                pronunciationNote: detail.pronunciationNote,
+                usage: detail.usage
             ))
         }
         guard !rows.isEmpty else { return nil }

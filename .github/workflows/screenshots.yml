@@ -17,6 +17,10 @@ name: Screenshots
 # They also capture Saved and the Continue card: learn-saved-row,
 # saved-list, saved-empty, saved-row-expanded, and home-continue,
 # each on iPhone SE and iPhone Pro Max in light, dark, and XL.
+# The same two phones capture an open word row: word-row-both
+# (Pronunciation guide and Usage), word-row-pronunciation,
+# word-row-save, and word-row-saved, in light, dark, and XL.
+# The device name is in each of those file names.
 # The same two devices capture Home & Household and Shopping & Money:
 # home-level2-cat12-13, learn-list-home-household, and
 # learn-list-shopping-money, in light, dark, and XL.
@@ -24,12 +28,15 @@ name: Screenshots
 # learn-list-longest-title-iphone-se-light.
 # Each test's default allowance is 180 seconds. The XL tests request 400, so the
 # maximum has to be at least 400 or Xcode clamps that request. The level 2
-# device test requests 520, and that step's maximum matches it.
+# device test requests 520. The word-row detail test requests 760,
+# and that step's maximum is 800.
 # The app a learner launches is unchanged.
 # SE and Pro Max home cards run after the main set. A slow simulator boot
-# used the whole hour before those Pro Max shots. Home & Household and
-# Shopping & Money are captured on the same two phones, so the job allows
-# 90 minutes.
+# used the whole hour before those Pro Max shots. Home & Household,
+# Shopping & Money, and the open word row are captured on the same two
+# phones. The word-row test takes about ten minutes on each phone. A 120
+# minute job was cancelled while Pro Max was still writing its bundle,
+# so the job allows 150 minutes.
 on:
   pull_request:
   workflow_dispatch:
@@ -45,7 +52,7 @@ jobs:
   screenshots:
     name: iOS screenshots
     runs-on: macos-15
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -280,13 +287,14 @@ jobs:
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testLevel2Categories \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedRowAndEmpty \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testSavedListAndExpanded \
+                -only-testing:PashtoAppScreenshots/ScreenshotTests/testWordRowDetails \
                 -only-testing:PashtoAppScreenshots/ScreenshotTests/testAudioButtons \
                 -parallel-testing-enabled NO \
                 -testLanguage en \
                 -testRegion en_US \
                 -test-timeouts-enabled YES \
                 -default-test-execution-time-allowance 180 \
-                -maximum-test-execution-time-allowance 520 \
+                -maximum-test-execution-time-allowance 800 \
                 CODE_SIGNING_ALLOWED=NO \
                 CODE_SIGNING_REQUIRED=NO \
                 CODE_SIGN_IDENTITY=""
