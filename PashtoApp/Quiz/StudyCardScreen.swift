@@ -731,7 +731,8 @@ final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
     }
 }
 
-/// 30 pt speaker in a 44 pt hit area. The circle uses the tint at 16% opacity.
+/// Speaker in a circle. Dynamic Type scales the icon and the circle.
+/// The tap target stays at least 44 points. The circle uses the tint at 16% opacity.
 ///
 /// While its clip is playing, the icon is filled. Reduce Motion keeps that
 /// fill still. The spoken name is Play.
@@ -741,14 +742,19 @@ struct PronunciationPlayButton: View {
     var action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @ScaledMetric(relativeTo: .body) private var iconPointSize: CGFloat = 15
+    @ScaledMetric(relativeTo: .body) private var circleSide: CGFloat = 30
+
+    /// Grows with the circle and never drops below 44 points.
+    private var hitSide: CGFloat { max(circleSide, 44) }
 
     var body: some View {
         Button(action: action) {
             Color.clear
-                .frame(width: 44, height: 44)
+                .frame(width: hitSide, height: hitSide)
                 .overlay {
                     icon
-                        .frame(width: 30, height: 30)
+                        .frame(width: circleSide, height: circleSide)
                         .background(tint.opacity(0.16), in: Circle())
                 }
                 .contentShape(Rectangle())
@@ -766,7 +772,7 @@ struct PronunciationPlayButton: View {
 
     private var speaker: some View {
         Image(systemName: isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2")
-            .font(.system(size: 15, weight: .semibold))
+            .font(.system(size: iconPointSize, weight: .semibold))
             .foregroundStyle(tint)
     }
 }
@@ -1073,6 +1079,9 @@ struct WordDetailView: View {
     @ScaledMetric(relativeTo: .title3) private var letterSize: CGFloat = 20
     @ScaledMetric(relativeTo: .body) private var sectionGap: CGFloat = 12
     @ScaledMetric(relativeTo: .caption) private var labelGap: CGFloat = 4
+    /// Fixed, so an accessibility heading still gets the row width.
+    private let detailTrailingInset: CGFloat = 16
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     /// Category tint behind an open row. Weak enough that secondary text stays readable.
     static let openFillOpacity = 0.28
@@ -1092,6 +1101,8 @@ struct WordDetailView: View {
                 }
                 SavedToggleButton(saved: saved, accent: saveAccent, action: onSave)
             }
+            .padding(.trailing, detailTrailingInset)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.top, 8)
         .accessibilityElement(children: .contain)
@@ -1115,21 +1126,46 @@ struct WordDetailView: View {
     }
 
     private func heading(_ title: String, symbol: String) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 6) {
-            Image(systemName: symbol)
-                .font(.system(size: iconSize, weight: .semibold))
-                .foregroundStyle(Lapis.secondaryText)
-                .accessibilityHidden(true)
-            Text(verbatim: title)
-                .font(.system(size: labelSize, weight: .semibold))
-                .foregroundStyle(Lapis.secondaryText)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(alignment: .leading, spacing: labelGap) {
+                    headingIcon(symbol)
+                    headingTitle(title)
+                }
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    headingIcon(symbol)
+                    headingTitle(title)
+                }
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
         .accessibilityLabel(Text(verbatim: title))
         .accessibilityAddTraits(.isHeader)
+    }
+
+    /// At accessibility sizes the icon sits above the title, so the title
+    /// gets the full width and wraps between words.
+    private func headingIcon(_ symbol: String) -> some View {
+        Image(systemName: symbol)
+            .font(.system(size: iconSize, weight: .semibold))
+            .foregroundStyle(Lapis.secondaryText)
+            .accessibilityHidden(true)
+    }
+
+    private func headingTitle(_ title: String) -> some View {
+        FittingWords(
+            text: title,
+            size: labelSize,
+            weight: .semibold,
+            color: Lapis.secondaryText,
+            alignment: .leading,
+            direction: .leftToRight,
+            joinLatinWords: true,
+            shrinksToFit: false
+        )
+        .accessibilityHidden(true)
     }
 
     /// Letter tips keep the letter and the words on one row. A plain note is one paragraph.
@@ -1231,20 +1267,18 @@ final class RevealAnchor: UIView {
         perform(#selector(revealNow), with: nil, afterDelay: 0)
     }
 
-    /// A short row scrolls fully into view. A tall row keeps its top on screen
-    /// so the word and the first section stay visible.
+    /// Pins the top of the open row to the top of the list, at every text size.
+    /// The word and Play stay on screen. Showing the bottom would push them off.
     @objc private func revealNow() {
         pending = false
         guard active, bounds.height > 1, let scroll = enclosingScrollView(from: self) else { return }
-        let row = convert(bounds, to: scroll).insetBy(dx: 0, dy: -8)
-        let visible = scroll.bounds
-        if row.height <= visible.height - 8 {
-            scroll.scrollRectToVisible(row, animated: animated)
-            return
-        }
-        let topLimit = visible.minY + 8
-        guard row.minY < topLimit - 1 || row.minY > visible.maxY - 80 else { return }
-        let nextY = max(-scroll.adjustedContentInset.top, scroll.contentOffset.y + (row.minY - topLimit))
+        guard scroll.contentSize.height > 1 else { return }
+        let row = convert(bounds, to: scroll)
+        let inset = scroll.adjustedContentInset
+        let minOffset = -inset.top
+        let maxOffset = max(minOffset, scroll.contentSize.height + inset.bottom - scroll.bounds.height)
+        let nextY = min(max(row.minY - inset.top, minOffset), maxOffset)
+        guard abs(scroll.contentOffset.y - nextY) > 0.5 else { return }
         scroll.setContentOffset(CGPoint(x: scroll.contentOffset.x, y: nextY), animated: animated)
     }
 }
@@ -1399,13 +1433,18 @@ struct LearnListScreen: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollView {
-                wordCard
-                    .padding(.horizontal, 20)
-                    .padding(.top, 16)
-                    .padding(.bottom, 12)
-                if dynamicTypeSize.isAccessibilitySize {
-                    footer
+            ScrollViewReader { proxy in
+                ScrollView {
+                    wordCard
+                        .padding(.horizontal, 20)
+                        .padding(.top, 16)
+                        .padding(.bottom, 12)
+                    if dynamicTypeSize.isAccessibilitySize {
+                        footer
+                    }
+                }
+                .task(id: expandedItemID) {
+                    await pinExpandedRow(using: proxy)
                 }
             }
             if !dynamicTypeSize.isAccessibilitySize {
@@ -1568,6 +1607,27 @@ struct LearnListScreen: View {
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
         }
+        .id(row.itemID)
+    }
+
+    /// The open row's top, including the word and Play, stays at the top of the list.
+    private func pinExpandedRow(using proxy: ScrollViewProxy) async {
+        guard let id = expandedItemID else { return }
+        await Task.yield()
+        pin(id, using: proxy)
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        guard expandedItemID == id else { return }
+        pin(id, using: proxy)
+    }
+
+    private func pin(_ id: ItemID, using proxy: ScrollViewProxy) {
+        if reduceMotion {
+            proxy.scrollTo(id, anchor: .top)
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                proxy.scrollTo(id, anchor: .top)
+            }
+        }
     }
 
     @AppStorage(SavedItemStore.key) private var savedRaw = "[]"
@@ -1661,7 +1721,8 @@ struct LearnListScreen: View {
         )
     }
 
-    /// 30 pt speaker inside a 44 pt hit area. Every row lays out that control.
+    /// The speaker scales with Dynamic Type. The tap target stays at least 44 pt.
+    /// Every row lays out that control.
     /// A row with no clip keeps it invisible, so the words start on one line.
     /// Play does not open or close the row.
     private func playSlot(_ row: LearnListRow) -> some View {

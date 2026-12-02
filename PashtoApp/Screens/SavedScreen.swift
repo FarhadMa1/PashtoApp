@@ -181,9 +181,9 @@ struct SavedScreen: View {
                     }
                     .onAppear {
                         guard let id = startsExpanded else { return }
-                        let button = SavedScrollAnchor.button(id)
+                        let row = SavedScrollAnchor.button(id)
                         DispatchQueue.main.async {
-                            proxy.scrollTo(button, anchor: .center)
+                            proxy.scrollTo(row, anchor: .top)
                         }
                     }
                 }
@@ -470,12 +470,12 @@ private struct SavedWordRow: View {
                         saveAccent: accent,
                         onSave: onToggle
                     )
-                    .id(SavedScrollAnchor.button(entry.id))
                 }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .id(SavedScrollAnchor.button(entry.id))
         .background(expanded ? detailHue.opacity(WordDetailView.openFillOpacity) : Color.clear)
         .background {
             RevealOnOpen(active: expanded, animated: !reduceMotion)

@@ -94,8 +94,9 @@ struct ClipPlaybackTests {
         #expect(study.contains("symbolEffect(.variableColor.iterative"))
         #expect(study.contains("accessibilityReduceMotion"))
         #expect(study.contains("ModuleCopy.play"))
-        #expect(study.contains(".frame(width: 30, height: 30)"))
-        #expect(study.contains(".frame(width: 44, height: 44)"))
+        #expect(study.contains("@ScaledMetric(relativeTo: .body) private var iconPointSize: CGFloat = 15"))
+        #expect(study.contains("@ScaledMetric(relativeTo: .body) private var circleSide: CGFloat = 30"))
+        #expect(study.contains("max(circleSide, 44)"))
         #expect(study.contains("opacity(0.16)"))
         #expect(study.contains("ScreenshotAudioLaunch.playingItemID"))
 
