@@ -1094,6 +1094,7 @@ struct WordDetailView: View {
             }
         }
         .padding(.top, 8)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("word-detail")
     }
 

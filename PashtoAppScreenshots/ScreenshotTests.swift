@@ -708,7 +708,13 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func shows(_ label: String, in app: XCUIApplication) -> Bool {
-        app.descendants(matching: .any)[label].exists
+        // The subscript treats the string as an identifier and rejects anything
+        // longer than 128 characters. A long label is matched as a label.
+        if label.count <= 120 {
+            return app.descendants(matching: .any)[label].exists
+        }
+        let exact = NSPredicate(format: "label == %@", label)
+        return app.descendants(matching: .any).matching(exact).firstMatch.exists
     }
 
     /// All, Words, and Phrases stay whole and on the Saved list.
