@@ -570,7 +570,27 @@ final class ScreenshotTests: XCTestCase {
                 44 - 0.01,
                 "Save button is under 44 pt (\(toggle.frame.height))"
             )
+            pinNearTop(app.descendants(matching: .any)["e-salam"], in: app)
         }
+    }
+
+    /// Puts the open row's word line at the top of the list before the shot.
+    /// Measuring the Save button can scroll past Hello at the largest type.
+    private func pinNearTop(_ element: XCUIElement, in app: XCUIApplication) {
+        let scroll = app.scrollViews.firstMatch
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "row did not appear")
+        for _ in 0..<36 {
+            let frame = element.frame
+            let top = scroll.exists ? scroll.frame.minY : 0
+            if frame.height > 1, frame.minY >= top - 2, frame.minY <= top + 36 {
+                return
+            }
+            let revealingLower = frame.height > 1 && frame.minY > top + 36
+            if scroll.exists {
+                nudgeScroll(scroll, revealingLower: revealingLower, portion: 0.16)
+            }
+        }
+        XCTFail("row top stayed off the list top. frame \(element.frame) scroll \(scroll.frame)")
     }
 
     /// One open Learn row with both sections, a pronunciation-only row, a Save-only

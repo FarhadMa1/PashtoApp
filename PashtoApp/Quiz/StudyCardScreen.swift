@@ -739,6 +739,9 @@ final class GreetingsClipPlayer: NSObject, AVAudioPlayerDelegate {
 struct PronunciationPlayButton: View {
     var isPlaying: Bool
     var tint: Color
+    /// Caps the circle when the column beside it has to keep a long heading
+    /// on one line. Nil uses the full Dynamic Type size.
+    var maxCircle: CGFloat? = nil
     var action: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -746,7 +749,19 @@ struct PronunciationPlayButton: View {
     @ScaledMetric(relativeTo: .body) private var circleSide: CGFloat = 30
 
     /// Grows with the circle and never drops below 44 points.
-    private var hitSide: CGFloat { max(circleSide, 44) }
+    /// A cap keeps the heading beside Play inside a narrow row.
+    private var hitSide: CGFloat {
+        let full = max(circleSide, 44)
+        guard let maxCircle else { return full }
+        return max(44, min(full, maxCircle))
+    }
+
+    private var drawnCircle: CGFloat { min(circleSide, hitSide) }
+
+    private var drawnIcon: CGFloat {
+        guard circleSide > 0 else { return iconPointSize }
+        return iconPointSize * drawnCircle / circleSide
+    }
 
     var body: some View {
         Button(action: action) {
@@ -754,7 +769,7 @@ struct PronunciationPlayButton: View {
                 .frame(width: hitSide, height: hitSide)
                 .overlay {
                     icon
-                        .frame(width: circleSide, height: circleSide)
+                        .frame(width: drawnCircle, height: drawnCircle)
                         .background(tint.opacity(0.16), in: Circle())
                 }
                 .contentShape(Rectangle())
@@ -772,7 +787,7 @@ struct PronunciationPlayButton: View {
 
     private var speaker: some View {
         Image(systemName: isPlaying ? "speaker.wave.2.fill" : "speaker.wave.2")
-            .font(.system(size: iconPointSize, weight: .semibold))
+            .font(.system(size: drawnIcon, weight: .semibold))
             .foregroundStyle(tint)
     }
 }
@@ -781,6 +796,43 @@ struct PronunciationPlayButton: View {
 enum GreetingsPlaybackRate {
     static func rate(for raw: String) -> Float {
         Float(AudioSpeed.resolved(raw).playbackRate)
+    }
+}
+
+private struct RowWidthKey: PreferenceKey {
+    static let defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
+    }
+}
+
+/// Lays out `content` in the row width. The play circle stays full size when
+/// the heading still fits beside it, and stops growing when it would not.
+struct PlayColumnLimit<Content: View>: View {
+    var spacing: CGFloat
+    var textReserve: CGFloat
+    @ViewBuilder var content: (_ maxCircle: CGFloat?) -> Content
+    @State private var width: CGFloat = 0
+
+    var body: some View {
+        content(maxCircle)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background {
+                GeometryReader { proxy in
+                    Color.clear.preference(key: RowWidthKey.self, value: proxy.size.width)
+                }
+            }
+            .onPreferenceChange(RowWidthKey.self) { newWidth in
+                if abs(newWidth - width) > 0.5 {
+                    width = newWidth
+                }
+            }
+    }
+
+    /// Nil until the row has a width, so the first pass uses the real circle.
+    private var maxCircle: CGFloat? {
+        guard width > 1 else { return nil }
+        return max(44, width - spacing - textReserve)
     }
 }
 
@@ -1085,9 +1137,17 @@ struct WordDetailView: View {
     @ScaledMetric(relativeTo: .title3) private var letterSize: CGFloat = 20
     @ScaledMetric(relativeTo: .body) private var sectionGap: CGFloat = 12
     @ScaledMetric(relativeTo: .caption) private var labelGap: CGFloat = 4
-    /// Fixed, so an accessibility heading still gets the row width.
-    private let detailTrailingInset: CGFloat = 16
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    /// Space between the open-row fill and its words, on both sides.
+    static let openInset: CGFloat = 12
+
+    /// Width the column beside Play must keep for the longest section title.
+    /// The accent bar and its gap sit in that column too.
+    static func textReserve(labelSize: CGFloat) -> CGFloat {
+        let word = FittingWordMeasure.width("Pronunciation", size: labelSize, weight: .semibold)
+        return word + 2 + 8 + 16
+    }
 
     /// Category tint behind an open row. Weak enough that secondary text stays readable.
     static let openFillOpacity = 0.28
@@ -1107,8 +1167,7 @@ struct WordDetailView: View {
                 }
                 SavedToggleButton(saved: saved, accent: saveAccent, action: onSave)
             }
-            .padding(.trailing, detailTrailingInset)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
         }
         .padding(.top, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -1418,6 +1477,7 @@ struct LearnListScreen: View {
     private var greetingsRate: Float { GreetingsPlaybackRate.rate(for: audioSpeedRaw) }
     @ScaledMetric(relativeTo: .body) private var pashtoLineSpacing: CGFloat = 8
     @ScaledMetric(relativeTo: .body) private var pashtoPadding: CGFloat = 4
+    @ScaledMetric(relativeTo: .caption) private var detailLabelSize: CGFloat = 12.5
     /// Thumbnail base. XL uses the scaled value, capped.
     private static let imagePointSize: CGFloat = 40
     private static let imageXLCap: CGFloat = 64
@@ -1564,53 +1624,58 @@ struct LearnListScreen: View {
         let saved = SavedItemStore.decode(savedRaw).contains(row.itemID)
         let open = expandedItemID == row.itemID
         let details = open ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
-        return VStack(alignment: .leading, spacing: 0) {
+        return PlayColumnLimit(
+            spacing: 8,
+            textReserve: WordDetailView.textReserve(labelSize: detailLabelSize)
+        ) { maxCircle in
             HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
                 if showsPlayColumn {
-                    playSlot(row)
+                    playSlot(row, maxCircle: maxCircle)
                 } else if showsImageColumn {
                     imageSlot(row)
                 }
-                Group {
-                    if stacksRow {
-                        stackedWords(row)
-                    } else {
-                        LearnTextColumns(leadingFraction: 0.42) {
-                            englishColumn(row, alignment: .leading)
-                            pronunciationColumn(row)
+                VStack(alignment: .leading, spacing: 0) {
+                    Group {
+                        if stacksRow {
+                            stackedWords(row)
+                        } else {
+                            LearnTextColumns(leadingFraction: 0.42) {
+                                englishColumn(row, alignment: .leading)
+                                pronunciationColumn(row)
+                            }
                         }
                     }
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-                .onTapGesture { toggleExpanded(row.itemID) }
-                .accessibilityElement(children: .combine)
-                .accessibilityHint(Text(verbatim: details))
-                .accessibilityValue(Text(verbatim: open ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
-                .accessibilityAddTraits(.isButton)
-                .accessibilityAction { toggleExpanded(row.itemID) }
-                .accessibilityAction(named: Text(verbatim: details)) {
-                    toggleExpanded(row.itemID)
-                }
-                .accessibilityIdentifier(row.itemID.rawValue)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if open {
-                WordDetailView(
-                    note: row.pronunciationNote,
-                    usage: row.usage,
-                    hue: hue,
-                    saved: saved,
-                    saveAccent: CategoryOverviewPalette.resolve(colorScheme).accent
-                ) {
-                    if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
-                        savedRaw = SavedItemStore.encode(next)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .onTapGesture { toggleExpanded(row.itemID) }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(Text(verbatim: details))
+                    .accessibilityValue(Text(verbatim: open ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { toggleExpanded(row.itemID) }
+                    .accessibilityAction(named: Text(verbatim: details)) {
+                        toggleExpanded(row.itemID)
+                    }
+                    .accessibilityIdentifier(row.itemID.rawValue)
+                    if open {
+                        WordDetailView(
+                            note: row.pronunciationNote,
+                            usage: row.usage,
+                            hue: hue,
+                            saved: saved,
+                            saveAccent: CategoryOverviewPalette.resolve(colorScheme).accent
+                        ) {
+                            if let next = SavedItemStore.toggleAndSave(row.itemID, defaults: .standard) {
+                                savedRaw = SavedItemStore.encode(next)
+                            }
+                        }
+                        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, WordDetailView.openInset)
         .padding(.vertical, 10)
         .background(open ? hue.opacity(WordDetailView.openFillOpacity) : Color.clear)
         .background {
@@ -1737,11 +1802,12 @@ struct LearnListScreen: View {
     /// Every row lays out that control.
     /// A row with no clip keeps it invisible, so the words start on one line.
     /// Play does not open or close the row.
-    private func playSlot(_ row: LearnListRow) -> some View {
+    private func playSlot(_ row: LearnListRow, maxCircle: CGFloat?) -> some View {
         let url = row.showsPlayButton ? clipURL(for: row.itemID) : nil
         return PronunciationPlayButton(
             isPlaying: url.map { isPlaying($0, itemID: row.itemID) } ?? false,
-            tint: hue
+            tint: hue,
+            maxCircle: maxCircle
         ) {
             guard let url else { return }
             clipPlayer.play(url, rate: greetingsRate)

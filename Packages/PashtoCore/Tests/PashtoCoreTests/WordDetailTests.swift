@@ -134,11 +134,15 @@ struct WordDetailTests {
         #expect(detail.contains(".isHeader"))
         #expect(detail.contains("accessibilityHidden(true)"))
         #expect(detail.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(detail.contains("static let openInset: CGFloat = 12"))
         #expect(!detail.contains("fixedSize(horizontal: true"))
         #expect(learn.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
+        #expect(learn.contains("WordDetailView.openInset"))
         #expect(row.contains(".frame(maxWidth: .infinity, alignment: .leading)"))
-        #expect(detailSitsBelowTheWordLine(learn, play: "playSlot(row)"))
-        #expect(detailSitsBelowTheWordLine(row, play: "playSlot"))
+        #expect(detailSharesTheEnglishColumn(learn, play: "playSlot(row,"))
+        #expect(detailSharesTheEnglishColumn(row, play: "playSlot("))
+        #expect(saved.contains(".task(id: expanded)"))
+        #expect(saved.contains("proxy.scrollTo(row, anchor: .top)"))
 
         let flow = try section("struct FittingWordFlow", until: "struct WordDetailView", in: study)
         #expect(flow.contains("width.isFinite"))
@@ -146,7 +150,7 @@ struct WordDetailTests {
 
         let play = try section("private func playSlot", until: "private func isPlaying", in: learn)
         #expect(!play.contains("toggleExpanded"))
-        let savedPlay = try section("private var playSlot", until: "private var english", in: row)
+        let savedPlay = try section("private func playSlot", until: "private var english", in: row)
         #expect(!savedPlay.contains("onExpand"))
 
         let markers = ["æ", "ø", "å", "Æ", "Ø", "Å"]
@@ -165,10 +169,9 @@ struct WordDetailTests {
         try #require(ItemID(rawValue: raw))
     }
 
-    /// The open detail is the full width of the row, under the word line.
-    /// It is not a sibling of Play inside the word line, which is what
-    /// pushed that line past the screen.
-    private func detailSitsBelowTheWordLine(_ source: String, play marker: String) -> Bool {
+    /// The detail sits in the column beside Play, on the same leading edge
+    /// as the English word. It is not a full-width block under the word line.
+    private func detailSharesTheEnglishColumn(_ source: String, play marker: String) -> Bool {
         guard let play = source.range(of: marker),
               let detail = source.range(of: "WordDetailView("),
               let stack = source.range(of: "HStack(", options: .backwards, range: source.startIndex..<play.lowerBound)
@@ -184,7 +187,7 @@ struct WordDetailTests {
             } else if character == "}" {
                 depth -= 1
                 if started, depth == 0 {
-                    return index < detail.lowerBound
+                    return index > detail.lowerBound
                 }
             }
             index = source.index(after: index)

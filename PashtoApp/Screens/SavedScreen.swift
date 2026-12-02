@@ -179,12 +179,8 @@ struct SavedScreen: View {
                         .padding(.bottom, 24)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .onAppear {
-                        guard let id = startsExpanded else { return }
-                        let row = SavedScrollAnchor.button(id)
-                        DispatchQueue.main.async {
-                            proxy.scrollTo(row, anchor: .top)
-                        }
+                    .task(id: expanded) {
+                        await pinExpandedRow(using: proxy)
                     }
                 }
             }
@@ -379,6 +375,27 @@ struct SavedScreen: View {
         return GreetingsAudio.url(for: id, in: directory)
     }
 
+    /// The open row's top, including the word and Play, stays at the top of the list.
+    private func pinExpandedRow(using proxy: ScrollViewProxy) async {
+        guard let id = expanded else { return }
+        await Task.yield()
+        pin(id, using: proxy)
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        guard expanded == id else { return }
+        pin(id, using: proxy)
+    }
+
+    private func pin(_ id: ItemID, using proxy: ScrollViewProxy) {
+        let row = SavedScrollAnchor.button(id)
+        if reduceMotion {
+            proxy.scrollTo(row, anchor: .top)
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                proxy.scrollTo(row, anchor: .top)
+            }
+        }
+    }
+
     private func toggleExpanded(_ id: ItemID) {
         let change = {
             expanded = expanded == id ? nil : id
@@ -423,6 +440,7 @@ private struct SavedWordRow: View {
     @ScaledMetric(relativeTo: .body) private var pashtoSize: CGFloat = 13
     @ScaledMetric(relativeTo: .body) private var pashtoLineSpacing: CGFloat = 8
     @ScaledMetric(relativeTo: .body) private var pashtoPadding: CGFloat = 4
+    @ScaledMetric(relativeTo: .caption) private var detailLabelSize: CGFloat = 12.5
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -430,53 +448,57 @@ private struct SavedWordRow: View {
 
     var body: some View {
         let details = expanded ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
-        return VStack(alignment: .leading, spacing: 0) {
+        return PlayColumnLimit(
+            spacing: 8,
+            textReserve: WordDetailView.textReserve(labelSize: detailLabelSize)
+        ) { maxCircle in
             HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
                 if showsPlayColumn {
-                    playSlot
+                    playSlot(maxCircle: maxCircle)
                 }
-                Group {
-                    if stacksRow {
-                        VStack(alignment: .leading, spacing: 4) {
-                            english
-                            pronunciation(.leading)
-                            pashto(.leading)
-                        }
-                    } else {
-                        LearnTextColumns(leadingFraction: 0.42) {
-                            english
-                            VStack(alignment: .trailing, spacing: 2) {
-                                pronunciation(.trailing)
-                                pashto(.trailing)
+                VStack(alignment: .leading, spacing: 0) {
+                    Group {
+                        if stacksRow {
+                            VStack(alignment: .leading, spacing: 4) {
+                                english
+                                pronunciation(.leading)
+                                pashto(.leading)
+                            }
+                        } else {
+                            LearnTextColumns(leadingFraction: 0.42) {
+                                english
+                                VStack(alignment: .trailing, spacing: 2) {
+                                    pronunciation(.trailing)
+                                    pashto(.trailing)
+                                }
                             }
                         }
                     }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .contentShape(Rectangle())
+                    .onTapGesture(perform: onExpand)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityHint(Text(verbatim: details))
+                    .accessibilityValue(Text(verbatim: expanded ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityAction { onExpand() }
+                    .accessibilityAction(named: Text(verbatim: details)) { onExpand() }
+                    .accessibilityIdentifier(entry.id.rawValue)
+                    if expanded {
+                        WordDetailView(
+                            note: entry.pronunciationNote,
+                            usage: entry.usage,
+                            hue: detailHue,
+                            saved: saved,
+                            saveAccent: accent,
+                            onSave: onToggle
+                        )
+                        .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
+                    }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .contentShape(Rectangle())
-                .onTapGesture(perform: onExpand)
-                .accessibilityElement(children: .combine)
-                .accessibilityHint(Text(verbatim: details))
-                .accessibilityValue(Text(verbatim: expanded ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
-                .accessibilityAddTraits(.isButton)
-                .accessibilityAction { onExpand() }
-                .accessibilityAction(named: Text(verbatim: details)) { onExpand() }
-                .accessibilityIdentifier(entry.id.rawValue)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if expanded {
-                WordDetailView(
-                    note: entry.pronunciationNote,
-                    usage: entry.usage,
-                    hue: detailHue,
-                    saved: saved,
-                    saveAccent: accent,
-                    onSave: onToggle
-                )
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
         .id(SavedScrollAnchor.button(entry.id))
@@ -491,8 +513,8 @@ private struct SavedWordRow: View {
 
     /// The same Play control on every row. No clip draws it invisibly, so the
     /// words stay on the line of a row that can play. That empty control does not expand the row.
-    private var playSlot: some View {
-        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, action: onPlay)
+    private func playSlot(maxCircle: CGFloat?) -> some View {
+        PronunciationPlayButton(isPlaying: isPlaying, tint: accent, maxCircle: maxCircle, action: onPlay)
             .opacity(clipURL == nil ? 0 : 1)
             .allowsHitTesting(clipURL != nil)
             .accessibilityHidden(clipURL == nil)
