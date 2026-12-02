@@ -109,6 +109,7 @@ struct SavedScreen: View {
     var onBrowseLessons: () -> Void
 
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ScaledMetric(relativeTo: .subheadline) private var groupTitleSize: CGFloat = 15
     @State private var stored: Set<ItemID>
     @State private var filter: SavedFilter = .all
@@ -315,6 +316,7 @@ struct SavedScreen: View {
                         saved: stored.contains(entry.id),
                         expanded: expanded == entry.id,
                         accent: palette.accent,
+                        detailHue: Lapis.MenuCard.resolve(family: group.colorFamily).hue,
                         showsPlayColumn: showsPlayColumn,
                         clipURL: clipURL(for: entry.id),
                         isPlaying: clipPlayer.isPlaying(clipURL(for: entry.id)),
@@ -377,7 +379,16 @@ struct SavedScreen: View {
     }
 
     private func toggleExpanded(_ id: ItemID) {
-        expanded = expanded == id ? nil : id
+        let change = {
+            expanded = expanded == id ? nil : id
+        }
+        if reduceMotion {
+            change()
+        } else {
+            withAnimation(.easeInOut(duration: 0.2)) {
+                change()
+            }
+        }
     }
 
     private func toggle(_ id: ItemID) {
@@ -397,6 +408,7 @@ private struct SavedWordRow: View {
     var saved: Bool
     var expanded: Bool
     var accent: Color
+    var detailHue: Color
     var showsPlayColumn: Bool
     var clipURL: URL?
     var isPlaying: Bool
@@ -411,10 +423,13 @@ private struct SavedWordRow: View {
     @ScaledMetric(relativeTo: .body) private var pashtoLineSpacing: CGFloat = 8
     @ScaledMetric(relativeTo: .body) private var pashtoPadding: CGFloat = 4
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     private var stacksRow: Bool { dynamicTypeSize >= .xxxLarge }
 
     var body: some View {
-        HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
+        let details = expanded ? WordDetailCopy.hideDetails : WordDetailCopy.showDetails
+        return HStack(alignment: stacksRow ? .top : .center, spacing: 8) {
             if showsPlayColumn {
                 playSlot
             }
@@ -439,17 +454,35 @@ private struct SavedWordRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
                 .onTapGesture(perform: onExpand)
-                .accessibilityHint(Text(verbatim: saved ? SavedCopy.saved : SavedCopy.notSaved))
-                .accessibilityAction(named: Text(verbatim: "Show save"), onExpand)
+                .accessibilityElement(children: .combine)
+                .accessibilityHint(Text(verbatim: details))
+                .accessibilityValue(Text(verbatim: expanded ? WordDetailCopy.expanded : WordDetailCopy.collapsed))
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction(onExpand)
+                .accessibilityAction(named: Text(verbatim: details), onExpand)
                 .accessibilityIdentifier(entry.id.rawValue)
                 if expanded {
-                    SavedToggleButton(saved: saved, accent: accent, action: onToggle)
-                        .id(SavedScrollAnchor.button(entry.id))
+                    WordDetailView(
+                        note: entry.pronunciationNote,
+                        usage: entry.usage,
+                        hue: detailHue,
+                        saved: saved,
+                        saveAccent: accent,
+                        onSave: onToggle
+                    )
+                    .id(SavedScrollAnchor.button(entry.id))
                 }
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+        .background(expanded ? detailHue.opacity(WordDetailView.openFillOpacity) : Color.clear)
+        .background {
+            RevealOnOpen(active: expanded, animated: !reduceMotion)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .allowsHitTesting(false)
+                .accessibilityHidden(true)
+        }
     }
 
     /// The same Play control on every row. No clip draws it invisibly, so the
@@ -543,6 +576,8 @@ enum SavedScrollAnchor {
 /// Saved list, the empty state, or one expanded row. Screenshot capture only.
 struct SavedLibraryScreenshot: View {
     var mode: SavedScreenshotMode
+    /// Overrides the row opened for `.expanded`. Nil keeps Hello.
+    var expandedItem: ItemID? = nil
 
     private var bundle: ContentBundle? { SavedScreenshotCourse.bundle() }
 
@@ -555,7 +590,7 @@ struct SavedLibraryScreenshot: View {
             SavedScreen(
                 bundle: bundle,
                 previewIDs: mode == .empty ? [] : SavedScreenshotCourse.sampleIDs,
-                startsExpanded: mode == .expanded ? SavedScreenshotCourse.hello : nil,
+                startsExpanded: expandedItem ?? (mode == .expanded ? SavedScreenshotCourse.hello : nil),
                 onBack: {},
                 onBrowseLessons: {}
             )

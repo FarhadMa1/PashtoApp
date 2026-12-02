@@ -5,6 +5,26 @@ public enum ContentKind: String, Codable, Hashable, Sendable {
     case letter
 }
 
+/// Formality of a word. Missing and `neutral` stay hidden when this is drawn.
+///
+/// v1 stores the value and does not show it. `formal` and `informal` are the
+/// only cases a later version shows.
+public enum Register: String, Codable, Hashable, Sendable {
+    case formal
+    case informal
+    case neutral
+
+    /// Neutral is the same as a missing value: the later section stays hidden.
+    public var isShown: Bool {
+        switch self {
+        case .formal, .informal:
+            return true
+        case .neutral:
+            return false
+        }
+    }
+}
+
 /// The four shapes of one letter. Present only on letter items.
 public struct LetterForms: Codable, Hashable, Sendable {
     public let isolated: String
@@ -57,6 +77,14 @@ public struct ContentItem: Codable, Hashable, Sendable {
     public let enAlt: [String]?
     public let usage: String?
     public let pronunciationNote: String?
+    /// Id of an approved phrase used as an example. Nil until content adds one.
+    ///
+    /// The validator rejects an id that is not an existing phrase. v1 does not draw it.
+    public let exampleId: String?
+    /// Optional formality. Nil and `neutral` stay hidden. v1 does not draw it.
+    public let register: Register?
+    /// Optional dialect note. v1 does not draw it.
+    public let dialectNote: String?
     public let responseTo: ItemID?
     public let tokens: [String]?
     /// Pronunciation of each word-order tile, in the same order as `tokens`.
@@ -100,6 +128,9 @@ public struct ContentItem: Codable, Hashable, Sendable {
         enAlt: [String]? = nil,
         usage: String? = nil,
         pronunciationNote: String? = nil,
+        exampleId: String? = nil,
+        register: Register? = nil,
+        dialectNote: String? = nil,
         responseTo: ItemID? = nil,
         tokens: [String]? = nil,
         tokenPronunciations: [String]? = nil,
@@ -123,6 +154,9 @@ public struct ContentItem: Codable, Hashable, Sendable {
         self.enAlt = enAlt
         self.usage = usage
         self.pronunciationNote = pronunciationNote
+        self.exampleId = exampleId
+        self.register = register
+        self.dialectNote = dialectNote
         self.responseTo = responseTo
         self.tokens = tokens
         self.tokenPronunciations = tokenPronunciations
@@ -150,6 +184,9 @@ public struct ContentItem: Codable, Hashable, Sendable {
         enAlt = try StrictJSON.decodeIfPresent([String].self, forKey: CodingKeys.enAlt, from: container)
         usage = try StrictJSON.decodeIfPresent(String.self, forKey: CodingKeys.usage, from: container)
         pronunciationNote = try StrictJSON.decodeIfPresent(String.self, forKey: CodingKeys.pronunciationNote, from: container)
+        exampleId = try StrictJSON.decodeIfPresent(String.self, forKey: CodingKeys.exampleId, from: container)
+        register = try StrictJSON.decodeIfPresent(Register.self, forKey: CodingKeys.register, from: container)
+        dialectNote = try StrictJSON.decodeIfPresent(String.self, forKey: CodingKeys.dialectNote, from: container)
         responseTo = try StrictJSON.decodeIfPresent(ItemID.self, forKey: CodingKeys.responseTo, from: container)
         tokens = try StrictJSON.decodeIfPresent([String].self, forKey: CodingKeys.tokens, from: container)
         tokenPronunciations = try StrictJSON.decodeIfPresent([String].self, forKey: CodingKeys.tokenPronunciations, from: container)
@@ -177,6 +214,9 @@ public struct ContentItem: Codable, Hashable, Sendable {
         try container.encodeIfPresent(enAlt, forKey: .enAlt)
         try container.encodeIfPresent(usage, forKey: .usage)
         try container.encodeIfPresent(pronunciationNote, forKey: .pronunciationNote)
+        try container.encodeIfPresent(exampleId, forKey: .exampleId)
+        try container.encodeIfPresent(register, forKey: .register)
+        try container.encodeIfPresent(dialectNote, forKey: .dialectNote)
         try container.encodeIfPresent(responseTo, forKey: .responseTo)
         try container.encodeIfPresent(tokens, forKey: .tokens)
         try container.encodeIfPresent(tokenPronunciations, forKey: .tokenPronunciations)
@@ -203,6 +243,9 @@ public struct ContentItem: Codable, Hashable, Sendable {
         case enAlt
         case usage
         case pronunciationNote
+        case exampleId
+        case register
+        case dialectNote
         case responseTo
         case tokens
         case tokenPronunciations

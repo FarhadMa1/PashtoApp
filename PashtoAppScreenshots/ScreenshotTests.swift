@@ -569,6 +569,144 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    /// One open Learn row with both sections, a pronunciation-only row, a Save-only
+    /// row, and an expanded Saved row. SE and Pro Max, light, dark, and XL.
+    func testWordRowDetails() {
+        executionTimeAllowance = 760
+        let slug = requiredScreenshotDevice()
+        captureDetailShot(
+            flag: "-PashtoScreenshotWordDetailsBoth",
+            slug: slug,
+            name: "word-row-both",
+            probe: "word-detail"
+        ) { app in
+            XCTAssertTrue(shows("Pronunciation guide", in: app))
+            XCTAssertTrue(shows("Usage", in: app))
+            XCTAssertTrue(shows("Informal, to one person", in: app))
+            XCTAssertTrue(shows("The t is soft and dental: the tongue touches the back of the upper front teeth. It is not the English th. Short, weak vowel, like the a in about.", in: app))
+            let row = app.descendants(matching: .any)["e-ta"]
+            XCTAssertEqual(row.value as? String, "Expanded")
+            bringOnScreen(labeled("Pronunciation guide", in: app), in: app)
+            assertSaveButton("Save", in: app, reveal: false)
+            assertFutureSectionsStayHidden(in: app)
+            XCTAssertEqual(app.buttons.matching(identifier: "saved-toggle").count, 1)
+        }
+        captureDetailShot(
+            flag: "-PashtoScreenshotWordDetailsPronunciation",
+            slug: slug,
+            name: "word-row-pronunciation",
+            probe: "word-detail"
+        ) { app in
+            XCTAssertTrue(shows("Pronunciation guide", in: app))
+            XCTAssertTrue(shows("غ: gh, a voiced kh, close to French r.", in: app))
+            XCTAssertFalse(shows("Usage", in: app))
+            let row = app.descendants(matching: .any)["e-hagha"]
+            XCTAssertEqual(row.value as? String, "Expanded")
+            bringOnScreen(labeled("Pronunciation guide", in: app), in: app)
+            assertSaveButton("Save", in: app, reveal: false)
+            assertFutureSectionsStayHidden(in: app)
+            XCTAssertEqual(app.buttons.matching(identifier: "saved-toggle").count, 1)
+        }
+        captureDetailShot(
+            flag: "-PashtoScreenshotWordDetailsSave",
+            slug: slug,
+            name: "word-row-save",
+            probe: "word-detail"
+        ) { app in
+            XCTAssertFalse(shows("Pronunciation guide", in: app))
+            XCTAssertFalse(shows("Usage", in: app))
+            let row = app.descendants(matching: .any)["e-num"]
+            XCTAssertEqual(row.value as? String, "Expanded")
+            assertSaveButton("Save", in: app, reveal: true)
+            assertFutureSectionsStayHidden(in: app)
+            XCTAssertEqual(app.buttons.matching(identifier: "saved-toggle").count, 1)
+        }
+        captureDetailShot(
+            flag: "-PashtoScreenshotWordDetailsSaved",
+            slug: slug,
+            name: "word-row-saved",
+            probe: "word-detail"
+        ) { app in
+            XCTAssertTrue(shows("Pronunciation guide", in: app))
+            XCTAssertTrue(shows("Usage", in: app))
+            XCTAssertTrue(shows("Formal greeting", in: app))
+            let row = app.descendants(matching: .any)["e-assalamu-alaykum"]
+            XCTAssertEqual(row.value as? String, "Expanded")
+            bringOnScreen(labeled("Pronunciation guide", in: app), in: app)
+            assertSaveButton("Saved", in: app, reveal: false)
+            assertFutureSectionsStayHidden(in: app)
+            XCTAssertEqual(app.buttons.matching(identifier: "saved-toggle").count, 1)
+        }
+    }
+
+    /// Scrolls until the element overlaps the window, then stops.
+    private func bringOnScreen(_ element: XCUIElement, in app: XCUIApplication) {
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "missing \(element)")
+        let scroll = app.scrollViews.firstMatch
+        for _ in 0..<20 {
+            if showsOnScreen(element.frame, in: app.frame) { return }
+            let lower = element.frame == .zero || element.frame.minY >= app.frame.midY
+            if scroll.exists {
+                nudgeScroll(scroll, revealingLower: lower, portion: 0.2)
+            } else if lower {
+                app.swipeUp(velocity: .slow)
+            } else {
+                app.swipeDown(velocity: .slow)
+            }
+        }
+    }
+
+    private func assertSaveButton(_ label: String, in app: XCUIApplication, reveal: Bool) {
+        let toggle = app.buttons["saved-toggle"]
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "Save button is missing")
+        if reveal {
+            revealInside(toggle, in: app)
+        }
+        XCTAssertTrue(
+            toggle.label == label || toggle.label.hasPrefix(label),
+            "Save button reads \(toggle.label)"
+        )
+        XCTAssertGreaterThanOrEqual(toggle.frame.height, 44, "Save button is under 44 pt")
+    }
+
+    private func assertFutureSectionsStayHidden(in app: XCUIApplication) {
+        XCTAssertFalse(shows("Example", in: app))
+        XCTAssertFalse(shows("Formal / informal", in: app))
+        XCTAssertFalse(shows("Dialect note", in: app))
+    }
+
+    private func captureDetailShot(
+        flag: String,
+        slug: String,
+        name: String,
+        probe: String,
+        check: (XCUIApplication) -> Void
+    ) {
+        let app = XCUIApplication()
+        for variant in ["light", "dark", "xl"] {
+            if app.state == .runningForeground {
+                app.terminate()
+            }
+            let filename = "\(name)-\(slug)-\(variant)"
+            app.launchArguments = launchArguments(for: variant) + [flag]
+            XCUIDevice.shared.appearance = variant == "dark" ? .dark : .light
+            app.launch()
+            let marker = app.descendants(matching: .any)[probe]
+            guard marker.waitForExistence(timeout: 20) else {
+                XCTFail("Missing shot \(filename). \(probe) did not appear. buttons: \(buttonDump(app))")
+                continue
+            }
+            if app.descendants(matching: .any)["word-details-missing"].exists || app.descendants(matching: .any)["saved-missing"].exists {
+                XCTFail("Missing shot \(filename). The course did not load.")
+                continue
+            }
+            settle(0.3)
+            check(app)
+            settle(0.4)
+            shot(filename)
+        }
+    }
+
     private func shows(_ label: String, in app: XCUIApplication) -> Bool {
         app.descendants(matching: .any)[label].exists
     }

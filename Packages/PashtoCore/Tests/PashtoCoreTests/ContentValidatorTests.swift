@@ -718,6 +718,28 @@ struct ContentValidatorTests {
         #expect(wordIssues.contains { $0.field == "contrastHint" && $0.message == "contrastHint is only used on letters." })
     }
 
+    @Test func exampleIdMustBeAnExistingPhrase() {
+        let phrase = makeItem("e-phrase", kind: .phrase, en: "A short phrase")
+        let pointing = makeItem(exampleId: "e-phrase")
+        #expect(validate(makeBundle(items: [pointing, phrase])).isEmpty)
+
+        let omitted = makeItem()
+        #expect(omitted.exampleId == nil)
+        #expect(omitted.register == nil)
+        #expect(omitted.dialectNote == nil)
+        #expect(validate(makeBundle(items: [omitted])).isEmpty)
+
+        let unknown = validate(makeBundle(items: [makeItem(exampleId: "e-missing")]))
+        #expect(unknown.contains { $0.field == "exampleId" && $0.message.contains("e-missing") && $0.message.contains("does not exist") })
+
+        let blank = validate(makeBundle(items: [makeItem(exampleId: "  ")]))
+        #expect(blank.contains { $0.field == "exampleId" && $0.message.contains("empty") })
+
+        let wordTarget = makeItem("e-other", en: "Other")
+        let notPhrase = validate(makeBundle(items: [makeItem(exampleId: "e-other"), wordTarget]))
+        #expect(notPhrase.contains { $0.field == "exampleId" && $0.message.contains("not a phrase") })
+    }
+
     private func letterItem(_ id: String, pashto: String, hint: String?) -> ContentItem {
         makeItem(
             id,

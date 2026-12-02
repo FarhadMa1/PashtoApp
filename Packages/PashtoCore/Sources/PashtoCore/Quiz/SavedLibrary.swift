@@ -103,6 +103,10 @@ public struct SavedEntry: Equatable, Sendable, Identifiable {
     public var categoryTitle: String
     public var colorFamily: String
     public var symbolName: String
+    /// Trimmed pronunciation note. Nil when the item has none.
+    public var pronunciationNote: String?
+    /// Trimmed usage. Nil when the item has none.
+    public var usage: String?
 
     public init(
         id: ItemID,
@@ -113,7 +117,9 @@ public struct SavedEntry: Equatable, Sendable, Identifiable {
         categoryNumber: Int,
         categoryTitle: String,
         colorFamily: String,
-        symbolName: String
+        symbolName: String,
+        pronunciationNote: String? = nil,
+        usage: String? = nil
     ) {
         self.id = id
         self.english = english
@@ -124,6 +130,8 @@ public struct SavedEntry: Equatable, Sendable, Identifiable {
         self.categoryTitle = categoryTitle
         self.colorFamily = colorFamily
         self.symbolName = symbolName
+        self.pronunciationNote = pronunciationNote
+        self.usage = usage
     }
 }
 
@@ -270,6 +278,7 @@ public enum SavedLibrary {
         for id in stored {
             guard let item = items[id], let placed = place(item, in: bundle) else { continue }
             let english = item.en?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let detail = WordDetailContent(pronunciationNote: item.pronunciationNote, usage: item.usage)
             built.append(SavedEntry(
                 id: item.id,
                 english: english,
@@ -279,7 +288,9 @@ public enum SavedLibrary {
                 categoryNumber: placed.category.number,
                 categoryTitle: placed.category.title,
                 colorFamily: placed.category.colorFamily,
-                symbolName: CategoryMark.symbol(number: placed.category.number, colorFamily: placed.category.colorFamily)
+                symbolName: CategoryMark.symbol(number: placed.category.number, colorFamily: placed.category.colorFamily),
+                pronunciationNote: detail.pronunciationNote,
+                usage: detail.usage
             ))
         }
         built.sort { lhs, rhs in
