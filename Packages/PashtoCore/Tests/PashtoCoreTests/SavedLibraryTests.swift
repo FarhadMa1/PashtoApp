@@ -200,7 +200,7 @@ struct SavedLibraryTests {
                 }
             }
         }
-        #expect(workflow.contains("timeout-minutes: 120"))
+        #expect(workflow.contains("timeout-minutes: 150"))
         #expect(exporter.contains("word-row-{kind}-{device}-{variant}.png"))
         #expect(exporter.contains("\"both\", \"pronunciation\", \"save\", \"saved\""))
         #expect(workflow.contains("testSavedRowAndEmpty"))

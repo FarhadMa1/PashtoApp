@@ -34,8 +34,9 @@ name: Screenshots
 # SE and Pro Max home cards run after the main set. A slow simulator boot
 # used the whole hour before those Pro Max shots. Home & Household,
 # Shopping & Money, and the open word row are captured on the same two
-# phones. The word-row test takes about ten minutes on each phone, so the
-# job allows 120 minutes.
+# phones. The word-row test takes about ten minutes on each phone. A 120
+# minute job was cancelled while Pro Max was still writing its bundle,
+# so the job allows 150 minutes.
 on:
   pull_request:
   workflow_dispatch:
@@ -51,7 +52,7 @@ jobs:
   screenshots:
     name: iOS screenshots
     runs-on: macos-15
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - name: Checkout
         uses: actions/checkout@v4
